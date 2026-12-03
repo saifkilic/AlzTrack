@@ -1,0 +1,4 @@
+comparison,auc_diff_pts,ci_lo,ci_hi,excludes_zero
+"LogReg vs SVC (baseline features, class_weight)",-3.0,-9.3,2.7,False
+"SVC vs LightGBM (baseline features, class_weight)",14.7,4.0,25.1,True
+"LogReg vs LightGBM (baseline features, class_weight)",11.7,0.6,23.6,True

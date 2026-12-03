@@ -1,0 +1,9 @@
+model,rung,n_features,auc,ci_low,ci_high,brier,delta_vs_prev,delta_ci_low,delta_ci_high,delta_significant
+LogReg,1 MMSE only,1,0.616,0.578,0.652,0.235,,,,
+LogReg,2 + demographics,4,0.62,0.583,0.656,0.2354,0.004,-0.006,0.015,False
+LogReg,3 + baseline volumes,7,0.658,0.624,0.689,0.2289,0.038,0.011,0.068,True
+LogReg,4 + deltas/rates/interval,16,0.807,0.782,0.829,0.165,0.149,0.118,0.179,True
+GBM,1 MMSE only,1,0.592,0.552,0.631,0.2351,,,,
+GBM,2 + demographics,4,0.59,0.552,0.624,0.2305,-0.002,-0.037,0.037,False
+GBM,3 + baseline volumes,7,0.611,0.576,0.647,0.214,0.021,-0.018,0.057,False
+GBM,4 + deltas/rates/interval,16,0.785,0.761,0.811,0.1541,0.174,0.142,0.207,True

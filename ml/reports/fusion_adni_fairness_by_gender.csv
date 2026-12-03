@@ -1,0 +1,5 @@
+threshold,threshold_value,group,n,n_positive,accuracy,precision,sensitivity,specificity,f1,roc_auc
+f1_tuned (shipped),0.2664,PTGENDER_encoded=0,520,111,78.65,50.0,54.95,85.09,52.36,79.8
+f1_tuned (shipped),0.2664,PTGENDER_encoded=1,368,73,82.61,55.06,67.12,86.44,60.49,86.19
+sensitivity_targeted,0.1223,PTGENDER_encoded=0,520,111,57.88,32.0,86.49,50.12,46.72,79.8
+sensitivity_targeted,0.1223,PTGENDER_encoded=1,368,73,63.04,33.68,89.04,56.61,48.87,86.19

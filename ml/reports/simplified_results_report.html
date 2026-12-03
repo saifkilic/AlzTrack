@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AlzTrack — Results Explained in Plain English</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: #1f2937; background: #ffffff;
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10.3pt; line-height: 1.55;
+  }
+  h1, h2, h3, h4 { color: #0f2a43; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20pt; margin-top: 0; padding-bottom: 6px; border-bottom: 3px solid #0f766e; }
+  h3 { font-size: 13.5pt; margin-top: 20px; }
+  h4 { font-size: 11pt; margin-top: 14px; }
+  p { margin: 0 0 9px; }
+  ul, ol { margin: 6px 0 10px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  strong { color: #0f2a43; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f5f9; padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+  td, th, p, li { overflow-wrap: break-word; }
+  .small { font-size: 9pt; }
+  .muted { color: #5b6b7c; }
+  .section { break-before: page; }
+  .keep { break-inside: avoid; }
+  .cover {
+    height: 297mm; background: linear-gradient(150deg, #0b1f33 0%, #12354f 55%, #0f4c5c 100%);
+    color: #ffffff; padding: 30mm 22mm 20mm; position: relative;
+  }
+  .cover .eyebrow { font-size: 10pt; letter-spacing: 3px; text-transform: uppercase; color: #7dd3c7; margin-bottom: 18mm; }
+  .cover h1 { color: #ffffff; font-size: 38pt; line-height: 1.08; margin: 0 0 12px; max-width: 150mm; }
+  .cover .sub { font-size: 15pt; color: #cfe3ef; line-height: 1.4; max-width: 145mm; margin-bottom: 22mm; }
+  .cover .rule { width: 46mm; height: 4px; background: #f0b35b; margin-bottom: 16mm; }
+  .cover .meta { font-size: 9.5pt; color: #9fc2d4; line-height: 1.8; }
+  .cover .stamp {
+    position: absolute; right: 22mm; bottom: 20mm; text-align: right;
+    font-size: 9pt; color: #d7e8f1; border-top: 1px solid rgba(255,255,255,.25); padding-top: 6px;
+  }
+  .cover .bigstat { display: flex; gap: 10mm; margin: 12mm 0 22mm; }
+  .cover .bigstat div { border-left: 3px solid #f0b35b; padding-left: 5mm; }
+  .cover .bigstat b { display: block; font-size: 24pt; color: #ffffff; line-height: 1.1; }
+  .cover .bigstat span { font-size: 8.5pt; color: #a9c8d8; text-transform: uppercase; letter-spacing: .6px; }
+
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; margin-top: 10px; }
+  .toc div { padding: 7px 0; border-bottom: 1px dotted #c9d6e2; font-size: 10pt; }
+  .toc b { display: inline-block; width: 22px; color: #0f766e; }
+
+  .lead { font-size: 12pt; color: #24455f; line-height: 1.55; }
+  .callout { border-left: 4px solid #0f766e; background: #eef8f6; padding: 10px 13px; margin: 12px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .callout .label { font-size: 8pt; letter-spacing: 1.2px; text-transform: uppercase; color: #0f766e; font-weight: 700; margin-bottom: 3px; }
+  .defend { border-left: 4px solid #b45309; background: #fff7ea; padding: 10px 13px; margin: 12px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .defend .label { font-size: 8pt; letter-spacing: 1.2px; text-transform: uppercase; color: #b45309; font-weight: 700; margin-bottom: 3px; }
+  .warn { border-left: 4px solid #b91c1c; background: #fdf1f1; padding: 10px 13px; margin: 12px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .warn .label { font-size: 8pt; letter-spacing: 1.2px; text-transform: uppercase; color: #b91c1c; font-weight: 700; margin-bottom: 3px; }
+  .note { border-left: 4px solid #64748b; background: #f4f6f9; padding: 10px 13px; margin: 12px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; }
+  thead { display: table-header-group; }
+  th { background: #12354f; color: #ffffff; text-align: left; padding: 6px 7px; font-weight: 600; vertical-align: bottom; }
+  td { padding: 5px 7px; border-bottom: 1px solid #dbe3ec; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f7fafc; }
+  td.num, th.num { text-align: right; font-family: Consolas, "Courier New", monospace; }
+  tr { break-inside: avoid; }
+  .cm td { text-align: center; font-family: Consolas, "Courier New", monospace; font-size: 10pt; }
+  .cm th { text-align: center; }
+  .cm .diag { background: #d9f0e8 !important; font-weight: 700; color: #065f46; }
+  .cm .err { background: #fdecec !important; color: #991b1b; }
+  .cm .zero { color: #9aa8b6; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 10px 0 14px; }
+  .card { border: 1px solid #dbe3ec; border-radius: 7px; padding: 10px 11px; background: #ffffff; break-inside: avoid; }
+  .card .k { font-size: 8pt; text-transform: uppercase; letter-spacing: .8px; color: #5b6b7c; }
+  .card .v { font-size: 20pt; font-weight: 700; color: #0f766e; line-height: 1.15; margin: 2px 0; }
+  .card .d { font-size: 8.6pt; color: #425466; line-height: 1.4; }
+
+  .metric { border: 1px solid #d7e0e9; border-radius: 7px; padding: 11px 13px; margin: 10px 0; break-inside: avoid; }
+  .metric .mhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid #e6edf3; padding-bottom: 5px; margin-bottom: 7px; }
+  .metric .mhead h3 { margin: 0; font-size: 13pt; }
+  .metric .mhead .val { font-family: Consolas, "Courier New", monospace; font-size: 16pt; font-weight: 700; color: #0f766e; }
+  .metric p { margin-bottom: 6px; }
+  .metric p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .7px; background: #e8f1f7; color: #12354f; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
+
+  .bar-row { display: grid; grid-template-columns: 128px 1fr 58px; align-items: center; gap: 8px; margin: 5px 0; font-size: 9pt; }
+  .track { height: 13px; background: #e9eff5; border-radius: 7px; overflow: hidden; }
+  .fill { height: 100%; background: #0f766e; border-radius: 7px; }
+  .fill.amber { background: #b45309; }
+  .fill.navy { background: #1e3a5f; }
+  .fill.red { background: #b91c1c; }
+  .fill.grey { background: #94a3b8; }
+  .bar-row .pct { text-align: right; font-family: Consolas, "Courier New", monospace; }
+
+  .quote { font-size: 11pt; color: #0f2a43; font-style: italic; border-left: 3px solid #f0b35b; padding-left: 10px; margin: 8px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .page-note { margin-top: 18px; padding-top: 8px; border-top: 1px solid #dbe3ec; font-size: 8.2pt; color: #6b7c8d; }
+  .kicker { font-size: 9pt; text-transform: uppercase; letter-spacing: 2px; color: #0f766e; font-weight: 700; margin-bottom: 4px; }
+  .qa { border-bottom: 1px solid #dbe3ec; padding: 8px 0; break-inside: avoid; }
+  .qa .q { font-weight: 700; color: #0f2a43; }
+  .qa .a { margin-top: 2px; }
+  .formula { background: #f2f5f9; border: 1px solid #e1e8ef; border-radius: 4px; padding: 7px 10px; font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; margin: 6px 0 9px; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="eyebrow">AlzTrack · Final Year Project · Defence companion</div>
+  <h1>Results Explained in Plain English</h1>
+  <div class="rule"></div>
+  <div class="sub">What every number means, how it was produced, why it can be defended — and what it still does not prove.</div>
+  <div class="bigstat">
+    <div><b>67.6%</b><span>stage accuracy</span></div>
+    <div><b>0.849</b><span>stage macro-AUC</span></div>
+    <div><b>0.781</b><span>risk C-index</span></div>
+  </div>
+  <div class="meta">
+    Prepared 2 December 2026 · Version 1.0<br>
+    Every figure in this report is taken from a saved table in <span style="font-family:Consolas,monospace">ml/reports/</span> or from the shipped model artefacts.<br>
+    No result was re-estimated, rounded up, or invented for this document.
+  </div>
+  <div class="stamp">Internal validation on ADNI (and OASIS-2 for the baseline)<br>Research prototype — not a clinical device</div>
+</div>
+
+<!-- ================= CONTENTS ================= -->
+<div class="section">
+  <div class="kicker">How to use this report</div>
+  <h2>Read this first</h2>
+  <p class="lead">This document exists for one situation: someone points at a number in your results and asks “what does that actually mean, and why should I believe it?”</p>
+  <p>Each section follows the same pattern. First the plain-English meaning. Then the number we achieved. Then the reason it is credible. Then — just as important — what the number does <em>not</em> prove. The final section gives short answers you can say out loud in the defence.</p>
+  <p>Two rules run through the whole report. <strong>Never claim a number that is not in a saved table.</strong> And <strong>never turn “good on this test set” into “works in a hospital”.</strong> The strongest defence is not a bigger claim; it is a precise one.</p>
+
+  <div class="callout">
+    <div class="label">The one-sentence version</div>
+    <p style="margin:0">On a leakage-free ADNI test set, the stage model reaches <strong>67.6% three-class accuracy</strong> against a <strong>47.8% majority baseline</strong> and <strong>0.849 macro-AUC</strong>; the forward risk model reaches a <strong>0.781 C-index</strong> (95% CI 0.748–0.817); and every one of those numbers came from a single scoring pass after the models were frozen.</p>
+  </div>
+
+  <h3>Contents</h3>
+  <div class="toc">
+    <div><b>1</b> What the system predicts</div>
+    <div><b>2</b> The 60-second defence</div>
+    <div><b>3</b> Every metric, in plain English</div>
+    <div><b>4</b> Stage model results</div>
+    <div><b>5</b> Forward risk (survival) results</div>
+    <div><b>6</b> Interval judgement results</div>
+    <div><b>7</b> Why the evaluation can be trusted</div>
+    <div><b>8</b> Does the MRI actually help?</div>
+    <div><b>9</b> Robustness, fairness and the v4 experiment</div>
+    <div><b>10</b> SHAP and TreeSHAP, explained</div>
+    <div><b>11</b> Limitations and likely questions</div>
+    <div><b>12</b> Where every number lives</div>
+  </div>
+
+  <div class="note">
+    <strong>About the test set.</strong> The stage and interval results come from ADNI visits that were never used for training or tuning. The risk model was scored once on its held-out set and protected by a flag file so it could not be quietly re-run. The OASIS-2 baseline is reported separately and is not mixed into the ADNI numbers.
+  </div>
+  <div class="page-note">AlzTrack · Results explained · page prepared from saved artefacts on 2 December 2026</div>
+</div>
+
+<!-- ================= 1. WHAT IT PREDICTS ================= -->
+<div class="section">
+  <div class="kicker">Section 1</div>
+  <h2>What the system actually predicts</h2>
+  <p class="lead">AlzTrack answers three different questions with three different tools. Most confusion in a defence comes from mixing them up, so keep them separate.</p>
+
+  <table>
+    <thead><tr><th style="width:24%">Question</th><th style="width:22%">Tool</th><th>What the output means</th><th style="width:16%">When it is shown</th></tr></thead>
+    <tbody>
+      <tr><td><strong>“What stage is this patient in today?”</strong></td><td>Stage model<br><span class="small muted">XGBoost classifier</span></td><td>One of Normal / MCI / Alzheimer's-consistent, with a probability for each. This is a snapshot, not a forecast.</td><td>Every visit</td></tr>
+      <tr><td><strong>“How likely is decline in the next 1, 2, 3 years?”</strong></td><td>Survival model<br><span class="small muted">Cox proportional hazards</span></td><td>Probability of a CDR increase within each horizon. This is the only genuine forward-looking number in the product.</td><td>Every visit with enough data; hidden for Alzheimer's-consistent stage or recorded CDR ≥ 1</td></tr>
+      <tr><td><strong>“Did decline happen between these two visits?”</strong></td><td>Interval model<br><span class="small muted">Calibrated LightGBM</span></td><td>A yes/no judgement about a period that has already elapsed. It is <em>not</em> a forecast, and the interface says so.</td><td>Visit 2 onward, when a baseline exists</td></tr>
+      <tr><td><strong>“How fast is this patient changing?”</strong></td><td>Progression reference<br><span class="small muted">Percentile comparison</span></td><td>Each structure's %/year change ranked against ADNI patients who did not progress. Descriptive, not a prediction.</td><td>Visit 2 onward, interval ≥ 0.5 years</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Why this separation is a strength, not a complication</h3>
+  <p>The stage model only needs today's measurements, so it works on a first visit. The risk model needs time-to-event data and censoring, so it is trained separately. The interval model needs two visits and a retrospective label. Trying to force all three into one model would either give a first visit a fake “no change” signal or present an outcome that has already happened as if it were a forecast. Splitting them is the methodological reason the claims stay honest.</p>
+
+  <div class="defend">
+    <div class="label">Defence line</div>
+    <p style="margin:0">“I deliberately did not build one model that does everything. Each question has the data it needs and no more. The interval model is labelled retrospective because its label requires a follow-up that has already occurred; the survival model is the only forward risk, and the baseline visit shows no risk rather than a fabricated one.”</p>
+  </div>
+
+  <h3>The numbers you will be asked about, at a glance</h3>
+  <table>
+    <thead><tr><th>Number</th><th class="num">Value</th><th>Applies to</th><th>One-line meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Accuracy, 3-class</td><td class="num">67.6%</td><td>Stage</td><td>Two of every three visits get the right stage.</td></tr>
+      <tr><td>Majority baseline</td><td class="num">47.8%</td><td>Stage</td><td>Always guessing “MCI” would score this. We beat it by 19.8 points.</td></tr>
+      <tr><td>Macro-F1</td><td class="num">0.670</td><td>Stage</td><td>Average quality across the three classes, each weighted equally.</td></tr>
+      <tr><td>Macro-AUC</td><td class="num">0.849</td><td>Stage</td><td>Ranking quality: 0.5 is a coin flip, 1.0 is perfect.</td></tr>
+      <tr><td>MCI recall</td><td class="num">74.6%</td><td>Stage</td><td>Three of four true MCI visits are found.</td></tr>
+      <tr><td>Specificity (MCI)</td><td class="num">61.5%</td><td>Stage</td><td>The weak side: many non-MCI visits are also called MCI.</td></tr>
+      <tr><td>C-index</td><td class="num">0.781</td><td>Risk</td><td>Correct ordering of who declines sooner, accounting for censoring.</td></tr>
+      <tr><td>1-year AUC</td><td class="num">0.848</td><td>Risk</td><td>Ranking quality for a CDR increase within one year.</td></tr>
+      <tr><td>Accuracy, 2-class</td><td class="num">80.3%</td><td>Interval</td><td>Right call on 713 of 888 pairs — only 1.0 point over always saying “stable”.</td></tr>
+      <tr><td>Interval AUC</td><td class="num">0.825</td><td>Interval</td><td>Ranking quality for “did decline already happen?”.</td></tr>
+      <tr><td>Interval precision</td><td class="num">52.1%</td><td>Interval</td><td>When it says “progressed”, it is right about half the time at the shipped threshold.</td></tr>
+      <tr><td>Interval specificity</td><td class="num">85.7%</td><td>Interval</td><td>When it says “stable”, it is usually right.</td></tr>
+      <tr><td>Leakage-free AUC</td><td class="num">0.789</td><td>Evaluation</td><td>Grouped split; the random split inflated the same model to 0.839.</td></tr>
+    </tbody>
+  </table>
+  <div class="page-note">All values rounded from the CSVs named in Section 12. Specificity for the three-class stage model is derived one-vs-rest from the saved confusion matrix.</div>
+
+  <h3>Accuracy, model by model — and why 80% is not better than 68%</h3>
+  <p>Only one of these models has a “three-class accuracy”. Each accuracy number belongs to its own task, its own test rows and its own base rate, so they cannot be lined up as a league table. What they <em>can</em> be compared on is the gap over doing nothing, which is the right-hand column.</p>
+
+  <table>
+    <thead><tr><th style="width:31%">Model and task</th><th class="num" style="width:13%">Test rows</th><th class="num" style="width:11%">Accuracy</th><th style="width:27%">“Doing nothing” scores</th><th class="num" style="width:10%">Gap</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Stage model</strong><br><span class="small muted">3 classes: Normal / MCI / Alzheimer's-consistent</span></td><td class="num">1,951 visits</td><td class="num">67.6%</td><td>47.8% — always answer “MCI”</td><td class="num">+19.8</td></tr>
+      <tr><td><strong>Interval model — shipped threshold</strong><br><span class="small muted">2 classes: progressed / stable, 0.2664</span></td><td class="num">888 pairs</td><td class="num">80.3%</td><td>79.3% — always answer “stable”</td><td class="num">+1.0</td></tr>
+      <tr><td><strong>Interval model — default threshold</strong><br><span class="small muted">same model at 0.5, deliberately cautious</span></td><td class="num">888 pairs</td><td class="num">84.5%</td><td>79.3%</td><td class="num">+5.2</td></tr>
+      <tr><td><strong>Interval model — sensitivity-targeted</strong><br><span class="small muted">same model at 0.1223, catches 87.5%</span></td><td class="num">888 pairs</td><td class="num">60.0%</td><td>79.3%</td><td class="num">−19.3</td></tr>
+      <tr><td><strong>Forward risk (survival) model</strong><br><span class="small muted">returns a time-to-event probability, not a label</span></td><td class="num">held-out</td><td class="num">n/a</td><td>n/a — judged by C-index and time-dependent AUC</td><td class="num">—</td></tr>
+      <tr><td><strong>Stage v4 experiment (rejected)</strong><br><span class="small muted">ordinal model with region-level features</span></td><td class="num">346 of 1,951</td><td class="num">69.4%</td><td>not comparable — scored on a different, much smaller subset</td><td class="num">rejected</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Why the 80.3% is not a better result than the 67.6%.</strong> Two classes are easier than three, and the interval base rate is only 20.7% progressing — so a model that always answers “stable” already scores 79.3%. At the shipped threshold the interval model adds about one point to that. Its genuine strength is elsewhere: it finds 59.8% of progressions at 85.7% specificity, its AUC is 0.825, and when it says “stable” it is right 89.1% of the time. Accuracy simply cannot show that work on an unbalanced two-class problem.</p>
+
+  <p><strong>Why the 60.0% is not a worse model.</strong> It is the same model at a lower threshold, tuned to catch 87.5% of progressions. Catching more cases always costs accuracy when the outcome is uncommon. The three rows are one model making three different clinical trade-offs, not three models.</p>
+
+  <p><strong>Why the survival model has no accuracy.</strong> Accuracy needs a single right answer. The risk model outputs a probability of a CDR increase within 1, 2 and 3 years, and some patients never have the event before their last visit. It is therefore scored on how well it orders patients (C-index 0.781) and on time-specific AUCs (0.848 / 0.820 / 0.868). Asking for its “accuracy” is asking the wrong question of a survival model.</p>
+
+  <div class="defend">
+    <div class="label">Defence line</div>
+    <p style="margin:0">“The second model's accuracy is 80.3% at the shipped threshold — against a 79.3% baseline of always answering stable. That is why I do not defend it with accuracy. I defend it with 0.825 AUC, 59.8% sensitivity at 85.7% specificity, and an 89.1% negative predictive value. A 68% three-class accuracy and an 80% two-class accuracy are not the same measurement, and I can show the baseline behind each.”</p>
+  </div>
+
+  <div class="warn">
+    <div class="label">Do not say</div>
+    <p style="margin:0">“The second model is 80% accurate, so it is better than the stage model.” Different task, different number of classes, different base rate — and the interval number is barely above its own trivial baseline. Comparing the two directly is the fastest way to lose an examiner's confidence.</p>
+  </div>
+</div>
+
+<!-- ================= 2. 60 SECOND ================= -->
+<div class="section">
+  <div class="kicker">Section 2</div>
+  <h2>The 60-second defence</h2>
+  <p class="lead">If you only memorise one page, memorise this one. It is short because it is precise.</p>
+
+  <div class="callout">
+    <div class="label">Say this</div>
+    <p>“I built a three-part decision aid for MCI-to-Alzheimer's follow-up. The stage model classifies a visit as Normal, MCI or Alzheimer's-consistent. On 1,951 held-out ADNI visits it reaches 67.6% accuracy against a 47.8% majority baseline, with a macro-AUC of 0.849. The forward risk model estimates a CDR increase at one, two and three years, with a C-index of 0.781 and a confidence interval of 0.748 to 0.817. The interval model answers a different, retrospective question and is labelled as such.”</p>
+    <p>“The protocol is the reason to trust the numbers. Splits are by subject, not by visit. Random splitting the same data inflates AUC from 0.789 to 0.839, and I show that inflation deliberately. The held-out test set was scored once, after freezing. The ablation ladder shows the MRI volumes add about four AUC points, and the change features add about fifteen.”</p>
+    <p style="margin-bottom:0">“What I do not claim is clinical validation. There is no external cohort, the segmentation tools' agreement is not yet measured, and no clinician has used it in a trial. It is a measured research prototype, not a diagnostic device.”</p>
+  </div>
+
+  <h3>The five numbers that carry the defence</h3>
+  <div class="cards">
+    <div class="card"><div class="k">Stage accuracy</div><div class="v">67.6%</div><div class="d">+19.8 points over always guessing MCI. Two of three visits correct across three classes.</div></div>
+    <div class="card"><div class="k">Stage ranking</div><div class="v">0.849</div><div class="d">Macro-AUC. Far from the 0.5 coin flip; the classes are genuinely separated.</div></div>
+    <div class="card"><div class="k">Risk ordering</div><div class="v">0.781</div><div class="d">C-index with a lower confidence bound of 0.748, comfortably above chance.</div></div>
+    <div class="card"><div class="k">Change features</div><div class="v">+14.9</div><div class="d">AUC points added by deltas/rates over baseline volumes in the ablation ladder.</div></div>
+    <div class="card"><div class="k">Leakage cost</div><div class="v">−5.0</div><div class="d">Points removed by honest subject-level splitting. We report the lower number.</div></div>
+    <div class="card"><div class="k">ICV stability</div><div class="v">92.5%</div><div class="d">Stage predictions unchanged under a realistic 9.4% ICV error.</div></div>
+  </div>
+
+  <h3>What “strong” means here</h3>
+  <p>A strong result is not a large number. It is a number that survives four tests: it beats a trivial baseline, it is not produced by leakage, it does not vanish under a reasonable perturbation, and it is reported with its uncertainty and its failure cases. The rest of this report takes each claim through those four tests.</p>
+
+  <div class="warn">
+    <div class="label">Do not say</div>
+    <p style="margin:0">“The model is 67.6% accurate, so it is ready for clinical use.” That sentence mixes internal discrimination with clinical utility. The correct follow-on is: “It is internally validated and honestly bounded; clinical utility has not been tested.”</p>
+  </div>
+</div>
+
+<!-- ================= 3. METRIC DICTIONARY ================= -->
+<div class="section">
+  <div class="kicker">Section 3</div>
+  <h2>Every metric, in plain English</h2>
+  <p class="lead">A metric is a compressed question. Once you know which question it answers, the number stops being abstract.</p>
+
+  <div class="metric">
+    <div class="mhead"><h3>Accuracy</h3><span class="val">67.6%</span></div>
+    <p><strong>Plain meaning.</strong> Out of every 100 visits, how many got the correct label? Here, 1,319 of 1,951 visits were correct.</p>
+    <p><strong>Why it can mislead.</strong> If 90% of a dataset is one class, a model that always guesses that class scores 90% while learning nothing. That is why accuracy is never reported alone.</p>
+    <p><strong>Our defence.</strong> The majority class is 47.8%, so 67.6% is a real 19.8-point gain, not a class-balance trick. Macro-F1 is 0.670, almost the same as accuracy — a sign that no class was sacrificed to inflate the headline.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Precision (positive predictive value)</h3><span class="val">69.0% macro</span></div>
+    <p><strong>Plain meaning.</strong> When the model says “this is class X”, how often is it right? For the three stage classes: Normal 73.0%, MCI 64.0%, Alzheimer's-consistent 70.0%.</p>
+    <p><strong>Why it matters.</strong> Precision is the cost of a false alarm. Low precision means the clinic does extra work for people who did not need it.</p>
+    <p><strong>Our defence.</strong> All three classes sit between 64% and 73%, which is consistent performance rather than one strong class carrying the average.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Recall / sensitivity</h3><span class="val">65.9% macro</span></div>
+    <p><strong>Plain meaning.</strong> Of all the visits that truly belong to class X, how many did the model find? Normal 60.9%, MCI 74.6%, Alzheimer's-consistent 62.2%.</p>
+    <p><strong>Why it matters.</strong> Recall is the cost of missing a case. In screening, missing disease is usually worse than over-referring.</p>
+    <p><strong>Our defence.</strong> MCI recall is deliberately high (74.6%) because the shipped model uses a 1.5× MCI class weight. The trade-off is that Normal recall falls to 60.9% — the model over-flags healthy visits as MCI. That is a real cost, but it is the safer direction for a follow-up aid.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Specificity</h3><span class="val">81.0% macro</span></div>
+    <p><strong>Plain meaning.</strong> Of all the visits that are <em>not</em> class X, how many did the model correctly leave alone? One-vs-rest, derived from the saved confusion matrix: Normal 85.8%, MCI 61.5%, Alzheimer's-consistent 95.9%.</p>
+    <p><strong>Why it matters.</strong> Specificity is the mirror of false alarms. For Alzheimer's-consistent it is very high: only 70 of 1,689 non-AD visits were called AD. For MCI it is the weak spot: 392 non-MCI visits were called MCI.</p>
+    <p><strong>Our defence.</strong> The failure is concentrated in the boundary class, not in the severe class. The model almost never invents Alzheimer's, and it almost never calls a true Alzheimer's visit Normal (3 of 262).</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>F1 score</h3><span class="val">0.670 macro</span></div>
+    <p><strong>Plain meaning.</strong> A single number balancing precision and recall. F1 is low when either one collapses, so it punishes a model that finds every case by calling everything positive.</p>
+    <p><strong>Why macro.</strong> “Macro” means each class counts equally, regardless of how many visits it has. With 756 Normal, 933 MCI and 262 Alzheimer's visits, plain averaging would let the largest class dominate.</p>
+    <p><strong>Our defence.</strong> 0.670 macro-F1 with 0.676 accuracy says the three classes are treated with similar quality. If one class had collapsed, macro-F1 would sit far below accuracy.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>AUC (area under the ROC curve)</h3><span class="val">0.849</span></div>
+    <p><strong>Plain meaning.</strong> Pick one visit from class A and one from class B. AUC is the chance the model gives the correct class the higher score. 0.5 is a coin flip; 1.0 is perfect ordering.</p>
+    <p><strong>Why it is useful.</strong> AUC does not depend on a threshold. It answers “does the model rank cases sensibly?” before anyone chooses where to draw the line.</p>
+    <p><strong>Our defence.</strong> 0.849 one-vs-rest is a large margin over chance and is the fairer summary under class imbalance. It is also consistent with the confusion matrix: the model separates Alzheimer's from Normal very well, and struggles mainly at the MCI boundary.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>C-index (concordance)</h3><span class="val">0.781</span></div>
+    <p><strong>Plain meaning.</strong> The survival version of AUC. Take two patients where one is known to decline before the other. The C-index is the chance the model gives the earlier-declining patient the higher risk. It handles censoring — patients who never declined during follow-up.</p>
+    <p><strong>Why not accuracy.</strong> A survival target has no single fixed “positive” label; it has a time and a censoring status. Accuracy would need an arbitrary horizon and would throw away the timing.</p>
+    <p><strong>Our defence.</strong> 0.781 with 95% CI 0.748–0.817. The lower bound is far above 0.5, and the cross-validated estimate (0.738) is close to the test estimate, so the result is not a lucky split.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Brier score and Brier skill</h3><span class="val">0.117 / 0.183 / 0.366</span></div>
+    <p><strong>Plain meaning.</strong> The Brier score measures how close predicted probabilities are to what actually happened; lower is better. Brier <em>skill</em> compares that score with a reference: 0 means no better than the reference, positive means better, 1 would be perfect.</p>
+    <p><strong>Our numbers.</strong> Skill is positive at all three horizons: 0.117 at one year, 0.183 at two years, 0.366 at three years. The model is therefore not only ranking well; its probabilities carry information beyond the reference.</p>
+    <p><strong>Our defence.</strong> A model can have a good C-index and badly calibrated probabilities. Reporting Brier skill alongside the C-index shows both discrimination and probability quality were checked.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Confidence interval (95% CI)</h3><span class="val">0.748 – 0.817</span></div>
+    <p><strong>Plain meaning.</strong> The range of values that would be plausible if the study were repeated on similar data. A wide interval means “we are less sure”; a narrow one means “this estimate is stable”.</p>
+    <p><strong>Our defence.</strong> The risk model's interval excludes 0.5 by a wide margin. Confidence intervals are reported instead of hiding uncertainty behind a single bold number.</p>
+    <p><strong>What it does not mean.</strong> It is not a guarantee that a new hospital's patients will fall in that range. That requires external validation.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Threshold</h3><span class="val">0.2664</span></div>
+    <p><strong>Plain meaning.</strong> The probability cutoff that turns a score into a decision. Lower it and you catch more cases but raise false alarms; raise it and you do the opposite.</p>
+    <p><strong>Why 0.2664.</strong> It was chosen on validation data to maximise F1, then saved with the artefact. It is deliberately exposed in the API and the report rather than hidden.</p>
+    <p><strong>Our defence.</strong> We report three operating points, not one. The examiner can see exactly what sensitivity and specificity the clinic would get at each.</p>
+  </div>
+</div>
+
+<!-- ================= 4. STAGE ================= -->
+<div class="section">
+  <div class="kicker">Section 4</div>
+  <h2>Stage model: 67.6% accuracy, explained</h2>
+  <p class="lead">This is the result most likely to be challenged, because 67.6% sounds unimpressive until it is compared with the right baseline and read alongside the error pattern.</p>
+
+  <h3>What was tested</h3>
+  <p>The held-out ADNI test set contains <strong>1,951 visits</strong>: 756 Normal, 933 MCI and 262 Alzheimer's-consistent. The model saw none of them during training or tuning. It uses seven features: normalised hippocampus, ventricles and entorhinal volume, MMSE, age, sex and education. CDR is excluded because it defines the label.</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Test visits</div><div class="v">1,951</div><div class="d">756 Normal · 933 MCI · 262 Alzheimer's-consistent</div></div>
+    <div class="card"><div class="k">Correct</div><div class="v">1,319</div><div class="d">460 + 696 + 163 on the confusion-matrix diagonal</div></div>
+    <div class="card"><div class="k">Majority baseline</div><div class="v">47.8%</div><div class="d">Always guessing MCI. We are 19.8 points above it.</div></div>
+  </div>
+
+  <h3>The confusion matrix, cell by cell</h3>
+  <p>Rows are the true stage; columns are what the model said. The green diagonal is correct. Everything off the diagonal is an error, and the pattern matters more than the total.</p>
+  <table class="cm">
+    <thead><tr><th>True stage ↓ / Predicted →</th><th>Normal</th><th>MCI</th><th>Alzheimer's</th><th>Row total</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left"><strong>Normal</strong></td><td class="diag">460</td><td class="err">296</td><td class="zero">0</td><td>756</td></tr>
+      <tr><td style="text-align:left"><strong>MCI</strong></td><td class="err">167</td><td class="diag">696</td><td class="err">70</td><td>933</td></tr>
+      <tr><td style="text-align:left"><strong>Alzheimer's-consistent</strong></td><td class="err">3</td><td class="err">96</td><td class="diag">163</td><td>262</td></tr>
+      <tr><td style="text-align:left"><strong>Column total</strong></td><td>630</td><td>1088</td><td>233</td><td>1,951</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>296 Normal visits were called MCI.</strong> This is the largest single error and the reason Normal recall is only 60.9%. It is over-referral: a healthy person gets a follow-up they may not need.</li>
+    <li><strong>Zero Normal visits were called Alzheimer's.</strong> The model does not jump from healthy to severe dementia. That is a meaningful safety property for a triage aid.</li>
+    <li><strong>Only 3 of 262 Alzheimer's visits were called Normal.</strong> The most serious miss — severe disease dismissed as healthy — is rare (1.1%).</li>
+    <li><strong>96 Alzheimer's visits were called MCI.</strong> Under-calling severity is the main error on the Alzheimer's row, and it is a boundary error rather than a healthy/disease confusion.</li>
+    <li><strong>167 MCI visits were called Normal.</strong> The model is conservative in the other direction for MCI; combined with 296 Normal→MCI, this is the boundary being genuinely fuzzy.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="label">The key insight</div>
+    <p style="margin:0">Almost all errors involve MCI. The model is good at recognising the two ends (Normal vs Alzheimer's) and uncertain in the middle — which is exactly where CDR 0.5 is clinically heterogeneous. That is not a random failure; it is the known difficulty of the boundary class showing up in the numbers.</p>
+  </div>
+
+  <h3>Accuracy — 67.6%</h3>
+  <div class="formula">accuracy = correct ÷ total = 1,319 ÷ 1,951 = 0.6761 → 67.61%</div>
+  <p><strong>Why this is defensible.</strong> Three classes with a 47.8% majority baseline give a real range of 47.8% to 100%. At 67.6%, the model removes roughly two-fifths of the baseline's errors. A random three-class guess would score 33.3%. The gap to both references is large and measured on held-out data.</p>
+  <p><strong>What it does not mean.</strong> It does not mean 67.6% of real clinic patients will be classified correctly. The test set is ADNI, with its scanners, inclusion rules and class mix. A different clinic will shift the number.</p>
+
+  <h3>Macro-F1 — 0.670</h3>
+  <p><strong>Why this matters more than accuracy here.</strong> Macro-F1 gives each class equal weight. If the model had simply learned to call everything MCI, accuracy might look acceptable while Normal and Alzheimer's collapsed. Macro-F1 at 0.670, almost identical to accuracy at 0.676, shows that did not happen.</p>
+
+  <h3>Per-class quality</h3>
+  <table>
+    <thead><tr><th>Class</th><th class="num">Recall / sensitivity</th><th class="num">Specificity (one-vs-rest)</th><th class="num">Precision</th><th>Plain reading</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Normal</strong></td><td class="num">60.9%</td><td class="num">85.8%</td><td class="num">73.0%</td><td>Finds 6 in 10 healthy visits; 296 healthy visits are over-flagged as MCI.</td></tr>
+      <tr><td><strong>MCI</strong></td><td class="num">74.6%</td><td class="num">61.5%</td><td class="num">64.0%</td><td>Finds 3 in 4 MCI visits, but also pulls in many Normal and some Alzheimer's visits.</td></tr>
+      <tr><td><strong>Alzheimer's-consistent</strong></td><td class="num">62.2%</td><td class="num">95.9%</td><td class="num">70.0%</td><td>Rarely invents Alzheimer's; misses about 4 in 10 true cases, mostly into MCI.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bars keep">
+    <div class="bar-row"><span>Normal recall</span><div class="track"><div class="fill amber" style="width:60.9%"></div></div><span class="pct">60.9%</span></div>
+    <div class="bar-row"><span>MCI recall</span><div class="track"><div class="fill" style="width:74.6%"></div></div><span class="pct">74.6%</span></div>
+    <div class="bar-row"><span>Alzheimer's recall</span><div class="track"><div class="fill navy" style="width:62.2%"></div></div><span class="pct">62.2%</span></div>
+    <div class="bar-row"><span>Normal specificity</span><div class="track"><div class="fill grey" style="width:85.8%"></div></div><span class="pct">85.8%</span></div>
+    <div class="bar-row"><span>MCI specificity</span><div class="track"><div class="fill red" style="width:61.5%"></div></div><span class="pct">61.5%</span></div>
+    <div class="bar-row"><span>Alzheimer's specificity</span><div class="track"><div class="fill grey" style="width:95.9%"></div></div><span class="pct">95.9%</span></div>
+  </div>
+
+  <h3>Macro-AUC — 0.849</h3>
+  <p><strong>Plain reading.</strong> For a randomly chosen pair of visits from two different classes, the model ranks the correct class higher about 85 times out of 100. That is a strong separation for a three-class problem, and it is threshold-free.</p>
+  <p><strong>Why it is consistent with 67.6% accuracy.</strong> AUC measures ordering, accuracy measures decisions at the argmax. A model can rank well but still make mistakes near the boundary — which is precisely the MCI story above. Reporting both prevents either number from being used dishonestly.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence, in four moves</div>
+    <ol style="margin-bottom:0">
+      <li><strong>Beat the right baseline.</strong> 67.6% versus 47.8% majority and 33.3% random, not versus zero.</li>
+      <li><strong>Show the class balance.</strong> Macro-F1 0.670 is almost equal to accuracy, so no class was abandoned to buy the headline.</li>
+      <li><strong>Show the error direction.</strong> Zero Normal→Alzheimer's and only 3 Alzheimer's→Normal; the dominant error is over-referral at the MCI boundary, which is the safer failure for a follow-up aid.</li>
+      <li><strong>Show the protocol.</strong> Subject-level split, single held-out pass, leakage inflation quantified at 5 AUC points, and a realistic ICV perturbation that leaves 92.5% of predictions unchanged.</li>
+    </ol>
+  </div>
+
+  <div class="warn">
+    <div class="label">If they say “67% is not good enough”</div>
+    <p style="margin:0">“I agree that it is not good enough to replace a clinician, and I do not claim that. The relevant question for a research prototype is whether it is clearly better than a trivial baseline and whether the remaining errors are understood. It is 19.8 points above the majority baseline, its macro-AUC is 0.849, and its errors are concentrated in the MCI boundary rather than spread randomly. I would defend it as a triage aid with a measured ceiling, not as a diagnosis.”</p>
+  </div>
+</div>
+
+<!-- ================= 5. RISK ================= -->
+<div class="section">
+  <div class="kicker">Section 5</div>
+  <h2>Forward risk: 0.781 C-index, explained</h2>
+  <p class="lead">This is the number that answers the project's headline question — who will decline, and how soon — so it needs the clearest explanation.</p>
+
+  <h3>What the model does</h3>
+  <p>It is a Cox proportional-hazards model with seven baseline-style features: normalised hippocampus, ventricles and entorhinal volume, MMSE, age, sex and education. It estimates the probability of a CDR increase within 1, 2 and 3 years. It was trained on 779 events, which is enough for seven coefficients, and scored once on held-out data.</p>
+
+  <div class="metric">
+    <div class="mhead"><h3>C-index</h3><span class="val">0.781</span></div>
+    <p><strong>Plain meaning.</strong> Imagine two patients: one is known to decline before the other. The C-index is the chance the model gives the earlier-declining patient the higher risk. 0.5 means no ordering ability; 1.0 means perfect ordering.</p>
+    <p><strong>Confidence interval.</strong> 0.748 to 0.817. The lower bound is still 0.248 above chance, so the result is not a borderline call.</p>
+    <p><strong>Why 0.781 is believable rather than suspicious.</strong> This is a moderate internal-validation result, not a miracle. A value near 0.95 would be a warning sign rather than a triumph, because it usually means leakage or an easy split. The cross-validated estimate (0.738) is slightly lower than the test estimate, which is the normal direction, and the confidence interval is reported instead of a single bold number.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Time-dependent AUC</h3><span class="val">0.848 / 0.820 / 0.868</span></div>
+    <p><strong>Plain meaning.</strong> At each horizon, how well does the model rank patients who do versus do not have a CDR increase by that time? One year: 0.848. Two years: 0.820. Three years: 0.868.</p>
+    <p><strong>Why three numbers, not one.</strong> Risk discrimination can change with horizon. Reporting all three shows the model is not carried by a single easy time point. The dip at two years is small and within the sort of variation expected from a finite test set.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Brier skill</h3><span class="val">0.117 / 0.183 / 0.366</span></div>
+    <p><strong>Plain meaning.</strong> Are the probabilities themselves useful, or only the ranking? Positive skill means better than the reference at every horizon. The values grow with horizon, which makes sense: more events accumulate by three years, so there is more signal to explain.</p>
+    <p><strong>Why it strengthens the defence.</strong> A model can rank well and still output misleading absolute risks. Brier skill is the check that the numbers on screen are not just decorative.</p>
+  </div>
+
+  <h3>Why CoxPH instead of a fancier survival model</h3>
+  <table>
+    <thead><tr><th>Model</th><th class="num">CV C-index</th><th class="num">Fold SD</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>CoxPH (ridge) — shipped</td><td class="num">0.738</td><td class="num">0.028</td><td>Chosen: interpretable coefficients, no performance loss.</td></tr>
+      <tr><td>Random Survival Forest</td><td class="num">0.739</td><td class="num">0.027</td><td>+0.001: not a meaningful gain.</td></tr>
+      <tr><td>Gradient Boosting Survival</td><td class="num">0.740</td><td class="num">0.028</td><td>+0.002: more variance, less interpretability.</td></tr>
+    </tbody>
+  </table>
+  <p>The three models are statistically indistinguishable on cross-validation. Choosing the simplest one is a defensible engineering decision, not a failure to try the alternatives — and the coefficients can be explained to a clinician.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“The C-index is 0.781 with a 95% confidence interval of 0.748 to 0.817, so the lower bound is well above chance. The three time-dependent AUCs are 0.848, 0.820 and 0.868, and Brier skill is positive at every horizon, so the probabilities carry information and not just the ordering. Cross-validation gives 0.738, close to the held-out 0.781, so there is no evidence of overfitting. I compared Random Survival Forest and Gradient Boosting Survival; they were within 0.002 C-index, so I kept the interpretable Cox model.”</p>
+  </div>
+
+  <div class="warn">
+    <div class="label">The honest limit</div>
+    <p style="margin:0">Proportional hazards has not been tested with Schoenfeld residuals. If the effect of a feature changes over time, the Cox coefficients are misspecified at some horizons. This is listed as a limitation, not hidden. It does not invalidate the discrimination result, but it is a reason not to treat the absolute risks as definitive.</p>
+  </div>
+</div>
+
+<!-- ================= 6. INTERVAL ================= -->
+<div class="section">
+  <div class="kicker">Section 6</div>
+  <h2>Interval judgement: 82.5% AUC, explained</h2>
+  <p class="lead">This model is easy to misunderstand, so the first sentence has to be the label: it judges a period that has already passed. It is not a forecast.</p>
+
+  <h3>What was tested</h3>
+  <p>888 held-out ADNI visit pairs, of which 184 (20.7%) had a CDR increase between baseline and follow-up. The model uses baseline volumes, MMSE, demographics, interval length, and the change/rate features between the two visits. The shipped operating point is a probability threshold of <strong>0.2664</strong>, chosen to maximise F1 on validation data.</p>
+
+  <h3>One threshold is not the whole story</h3>
+  <table>
+    <thead><tr><th>Operating point</th><th class="num">Threshold</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">F1</th></tr></thead>
+    <tbody>
+      <tr><td>Default</td><td class="num">0.500</td><td class="num">84.5%</td><td class="num">70.5%</td><td class="num">42.9%</td><td class="num">95.3%</td><td class="num">53.4%</td></tr>
+      <tr><td><strong>Shipped (F1-tuned)</strong></td><td class="num">0.2664</td><td class="num">80.3%</td><td class="num">52.1%</td><td class="num">59.8%</td><td class="num">85.7%</td><td class="num">55.7%</td></tr>
+      <tr><td>Sensitivity-targeted</td><td class="num">0.1223</td><td class="num">60.0%</td><td class="num">32.7%</td><td class="num">87.5%</td><td class="num">52.8%</td><td class="num">47.6%</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>How to read this table.</strong> The default threshold is cautious: it misses 57% of true progressions but rarely raises a false alarm (specificity 95.3%). The shipped threshold finds 59.8% of progressions and correctly clears 85.7% of stable pairs. The sensitivity-targeted threshold finds 87.5% but calls about half of stable pairs progressions. There is no free lunch; the interface exposes the trade-off instead of pretending one threshold is universally right.</p>
+
+  <div class="metric">
+    <div class="mhead"><h3>Accuracy at the shipped threshold</h3><span class="val">80.3%</span></div>
+    <p><strong>Plain meaning.</strong> 713 of the 888 held-out pairs are classified correctly: 110 true progressions plus 603 true stables.</p>
+    <p><strong>Why it is the weakest number in this section.</strong> Only 20.7% of pairs progressed, so answering “stable” every single time already scores 79.3%. The shipped threshold gains about one point over that; the default threshold gains five. Accuracy rewards caution and hides missed progressions, which is exactly the failure this model cares about — so it is judged on AUC, sensitivity, specificity and NPV instead.</p>
+    <p><strong>Defence.</strong> Say the accuracy and its baseline in the same sentence, then move to AUC and sensitivity. Quoting 80.3% alone invites “that is barely better than guessing stable”, and that objection is correct.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>AUC</h3><span class="val">0.825</span></div>
+    <p><strong>Plain meaning.</strong> Given one pair that progressed and one that did not, the model gives the progressing pair the higher score about 82.5 times out of 100. AUC is independent of the threshold, so it summarises the ranking quality before the clinic chooses an operating point.</p>
+  </div>
+
+  <div class="metric">
+    <div class="mhead"><h3>Precision and specificity at the shipped point</h3><span class="val">52.1% / 85.7%</span></div>
+    <p><strong>Plain meaning.</strong> Of 211 pairs the model flags as progressed, 110 really did progress (precision 52.1%). Of 677 pairs it clears as stable, 603 really were stable (specificity 85.7%). The negative predictive value is 603 ÷ 677 = <strong>89.1%</strong>: when it says “stable”, it is right about nine times in ten.</p>
+    <p><strong>Why precision looks low.</strong> The base rate is only 20.7%. Even a useful test produces many false positives when the outcome is uncommon. Precision is therefore a statement about the clinic's workload, not only about the model. The AUC and the specificity show the ranking is much stronger than the precision alone suggests.</p>
+  </div>
+
+  <h3>Does it survive missing data?</h3>
+  <table>
+    <thead><tr><th>Missing features</th><th class="num">AUC</th><th class="num">Accuracy</th><th class="num">Sensitivity</th><th class="num">Specificity</th></tr></thead>
+    <tbody>
+      <tr><td>0%</td><td class="num">82.46</td><td class="num">80.29</td><td class="num">59.78</td><td class="num">85.65</td></tr>
+      <tr><td>5%</td><td class="num">81.92</td><td class="num">80.53</td><td class="num">59.08</td><td class="num">86.14</td></tr>
+      <tr><td>15%</td><td class="num">80.61</td><td class="num">80.95</td><td class="num">56.74</td><td class="num">87.27</td></tr>
+      <tr><td>30%</td><td class="num">78.64</td><td class="num">81.28</td><td class="num">51.36</td><td class="num">89.10</td></tr>
+    </tbody>
+  </table>
+  <p>Even with 30% of features missing, AUC falls only from 82.5 to 78.6. Accuracy stays flat because the model becomes more conservative: sensitivity drops and specificity rises. That is a graceful degradation, not a collapse.</p>
+
+  <h3>Do the change features matter?</h3>
+  <div class="cards">
+    <div class="card"><div class="k">Baseline features only</div><div class="v">65.1%</div><div class="d">7 features: volumes, MMSE, age, sex, education. Test AUC.</div></div>
+    <div class="card"><div class="k">Full model</div><div class="v">82.5%</div><div class="d">Adds interval and within-patient change/rate features.</div></div>
+    <div class="card"><div class="k">Gain</div><div class="v">+17.4</div><div class="d">AUC points from information about how the patient changed.</div></div>
+  </div>
+  <p>This is one of the strongest results in the project. It says the model is not merely reading “how bad the brain looks now”; it is using the trajectory. The same pattern appears in the ablation ladder in Section 8, which is independent evidence for the same conclusion.</p>
+
+  <h3>Fairness check, stated plainly</h3>
+  <table>
+    <thead><tr><th>Recorded sex</th><th class="num">n</th><th class="num">Positives</th><th class="num">AUC</th><th class="num">Accuracy</th><th class="num">Sensitivity</th><th class="num">Specificity</th></tr></thead>
+    <tbody>
+      <tr><td>Group 0</td><td class="num">520</td><td class="num">111</td><td class="num">79.8</td><td class="num">78.65</td><td class="num">54.95</td><td class="num">85.09</td></tr>
+      <tr><td>Group 1</td><td class="num">368</td><td class="num">73</td><td class="num">86.19</td><td class="num">82.61</td><td class="num">67.12</td><td class="num">86.44</td></tr>
+    </tbody>
+  </table>
+  <p>There is a 6.4-point AUC gap between the two groups. It is reported rather than smoothed away. With 520 and 368 pairs, the estimates are imprecise, and only recorded sex was examined — no race, site or scanner audit. The correct claim is “a gap was measured and needs a larger audit”, not “the model is fair”.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“The interval model reaches 0.825 AUC on 888 held-out pairs. At the shipped threshold it finds 59.8% of progressions with 85.7% specificity, which means when it says stable it is right 89% of the time. I show all three operating points because the threshold is a clinical choice, not a fact. Adding change features lifts AUC from 65.1% to 82.5%, and the result holds at 30% missingness. I also report a 6.4-point sex gap instead of claiming fairness I have not established.”</p>
+  </div>
+</div>
+
+<!-- ================= 7. LEAKAGE ================= -->
+<div class="section">
+  <div class="kicker">Section 7</div>
+  <h2>Why the evaluation can be trusted</h2>
+  <p class="lead">Most inflated results in this literature come from one mistake: letting the same patient appear in training and testing. This project measures that mistake instead of accidentally committing it.</p>
+
+  <h3>The experiment</h3>
+  <p>The same model and the same data were evaluated twice: once with a plain random row-level split, and once with a subject-level grouped split. In the random split, 425.4 subjects on average appeared in both training and validation. In the grouped split, that number is zero.</p>
+
+  <table>
+    <thead><tr><th>Dataset / model</th><th>Condition</th><th>Split</th><th class="num">AUC</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>ADNI / GBM</td><td>All features</td><td>Random</td><td class="num">0.839</td><td>Looks better, but leaks 425 subjects.</td></tr>
+      <tr><td>ADNI / GBM</td><td>All features</td><td><strong>Grouped</strong></td><td class="num">0.789</td><td>The honest number: 5.0 points lower.</td></tr>
+      <tr><td>ADNI / GBM</td><td>Shuffled labels</td><td>Grouped</td><td class="num">0.514</td><td>Near chance, as it must be. No hidden leak.</td></tr>
+      <tr><td>OASIS-2 / LogReg</td><td>No CDR (correct)</td><td>Random</td><td class="num">0.689</td><td>Random split inflates by 4.9 points.</td></tr>
+      <tr><td>OASIS-2 / LogReg</td><td>No CDR (correct)</td><td><strong>Grouped</strong></td><td class="num">0.640</td><td>The honest OASIS-2 number.</td></tr>
+      <tr><td>OASIS-2 / LogReg</td><td>+ baseline CDR</td><td>Grouped</td><td class="num">0.634</td><td>No real gain; CDR mostly defines the label.</td></tr>
+      <tr><td>OASIS-2 / LogReg</td><td>+ follow-up CDR</td><td>Grouped</td><td class="num">0.951</td><td>The classic label leak: near-perfect and meaningless.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Why each row matters</h3>
+  <ul>
+    <li><strong>The random split is not a straw man.</strong> It is what a careless pipeline produces by default, and it buys 5 AUC points for free. Showing the size of that gift is stronger than merely asserting “we avoided leakage”.</li>
+    <li><strong>The shuffled-label control proves the detector works.</strong> If there were a hidden leak, shuffled labels would still score above chance. At 0.514, they do not.</li>
+    <li><strong>The follow-up CDR row is the cautionary tale.</strong> Including a variable recorded at follow-up produces 0.951 AUC — a result that would look publishable and be worthless. It is kept in the report as a demonstration, not as a model.</li>
+    <li><strong>Baseline CDR adds almost nothing (0.634 vs 0.640).</strong> This supports the decision to exclude it entirely rather than rely on it as a predictor.</li>
+  </ul>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“I can quantify the cost of the mistake I avoided. Random splitting the same ADNI data raises AUC from 0.789 to 0.839 by sharing 425 subjects between train and validation. My reported numbers are the grouped ones. Shuffling the labels collapses the score to 0.514, which is the control that proves the pipeline is not leaking somewhere else. And I include the follow-up-CDR experiment that reaches 0.951 AUC precisely to show what a leak looks like.”</p>
+  </div>
+
+  <div class="callout">
+    <div class="label">The sentence to remember</div>
+    <p style="margin:0">A lower number produced honestly is stronger evidence than a higher number produced by accident.</p>
+  </div>
+</div>
+
+<!-- ================= 8. ABLATION ================= -->
+<div class="section">
+  <div class="kicker">Section 8</div>
+  <h2>Does the MRI actually help?</h2>
+  <p class="lead">This is the fairest attack on any MRI project: maybe the cognitive score is doing all the work. The ablation ladder answers it by adding feature groups one rung at a time.</p>
+
+  <h3>The ladder</h3>
+  <table>
+    <thead><tr><th>Rung</th><th>Features added</th><th class="num">AUC</th><th class="num">Change</th><th class="num">95% CI of change</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>MMSE only</td><td class="num">0.616</td><td class="num">—</td><td class="num">—</td><td>Starting point.</td></tr>
+      <tr><td>2</td><td>+ age, sex, education</td><td class="num">0.620</td><td class="num">+0.004</td><td class="num">−0.006 to +0.015</td><td>No real gain; interval crosses zero.</td></tr>
+      <tr><td>3</td><td>+ baseline volumes</td><td class="num">0.658</td><td class="num">+0.038</td><td class="num">+0.011 to +0.068</td><td>Real gain: MRI adds about 4 points.</td></tr>
+      <tr><td>4</td><td>+ deltas, rates, interval</td><td class="num">0.807</td><td class="num">+0.149</td><td class="num">+0.118 to +0.179</td><td>Large gain: change over time is the signal.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bars keep">
+    <div class="bar-row"><span>MMSE only</span><div class="track"><div class="fill grey" style="width:61.6%"></div></div><span class="pct">0.616</span></div>
+    <div class="bar-row"><span>+ demographics</span><div class="track"><div class="fill grey" style="width:62.0%"></div></div><span class="pct">0.620</span></div>
+    <div class="bar-row"><span>+ baseline volumes</span><div class="track"><div class="fill" style="width:65.8%"></div></div><span class="pct">0.658</span></div>
+    <div class="bar-row"><span>+ deltas / rates</span><div class="track"><div class="fill amber" style="width:80.7%"></div></div><span class="pct">0.807</span></div>
+  </div>
+
+  <h3>How to read the confidence intervals</h3>
+  <p>Rung 2's interval runs from −0.006 to +0.015, so it includes zero: demographics might add nothing. Rung 3's interval starts at +0.011, above zero: the baseline volumes add something real, though modest. Rung 4's interval starts at +0.118: the change features add a lot, and the result is not a rounding accident.</p>
+
+  <h3>The second model tells the same story — with one honest exception</h3>
+  <p>The gradient-boosting ladder runs 0.592 → 0.590 → 0.611 → 0.785. Baseline volumes add only 0.021 there, and the interval crosses zero (−0.018 to +0.057), so the size of the <em>baseline volume</em> gain depends on the model. The <em>change-feature</em> gain does not: +0.174 with an interval of +0.142 to +0.207. The robust claim is therefore about trajectory, not about a single scan.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“The ablation ladder shows the MRI is not decorative: baseline volumes add 3.8 AUC points with a confidence interval that excludes zero, and change features add 14.9 points, also excluding zero. The second model reproduces the large change-feature gain, though the baseline-volume gain is smaller and not significant there. So my defensible claim is that longitudinal MRI change carries most of the signal — which is exactly the project's thesis, and it is measured rather than assumed.”</p>
+  </div>
+
+  <div class="warn">
+    <div class="label">Do not overclaim</div>
+    <p style="margin:0">Do not say “MRI alone predicts progression”. The ladder starts from MMSE, and the baseline-volume rung is model-dependent. Say “MRI change adds substantial information beyond MMSE”, which is what the data support.</p>
+  </div>
+</div>
+
+<!-- ================= 9. ROBUSTNESS / FAIRNESS / V4 ================= -->
+<div class="section">
+  <div class="kicker">Section 9</div>
+  <h2>Robustness, fairness and the experiment we rejected</h2>
+  <p class="lead">Three questions an examiner can ask after the headline: does it break when the input is imperfect, does it treat groups differently, and did you try to improve it?</p>
+
+  <h3>9.1 ICV: the denominator problem</h3>
+  <p>Brain volumes are divided by intracranial volume (ICV) to make them comparable across head sizes. FastSurfer's segmentation-only mode does not produce ICV, so the app estimates it from MaskVol with a line fitted on 13 OASIS-2 scans. The fit is strong (r = 0.984), with a mean leave-one-out error of 3.12% and a worst case of 9.42%.</p>
+  <p>The important question is not “is the proxy perfect?” but “does a realistic error change the decision?” The table answers that.</p>
+  <table>
+    <thead><tr><th>ICV perturbation</th><th class="num">Accuracy</th><th class="num">Change</th><th class="num">Macro-AUC</th><th class="num">Predictions unchanged</th></tr></thead>
+    <tbody>
+      <tr><td>None (reference)</td><td class="num">67.61</td><td class="num">—</td><td class="num">84.86</td><td class="num">100%</td></tr>
+      <tr><td>Random 3%</td><td class="num">67.59</td><td class="num">−0.01</td><td class="num">84.81</td><td class="num">97.4%</td></tr>
+      <tr><td>Random 5%</td><td class="num">67.37</td><td class="num">−0.24</td><td class="num">84.70</td><td class="num">95.7%</td></tr>
+      <tr><td><strong>Random 9.4% (worst LOO)</strong></td><td class="num">66.80</td><td class="num">−0.80</td><td class="num">84.20</td><td class="num"><strong>92.5%</strong></td></tr>
+      <tr><td>Systematic +10%</td><td class="num">64.17</td><td class="num">−3.43</td><td class="num">84.05</td><td class="num">89.2%</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Plain reading.</strong> A realistic random ICV error leaves 92.5% of stage predictions unchanged and moves accuracy by 0.8 points. A systematic 10% bias is worse — 3.4 accuracy points — which is why an out-of-range ICV is flagged rather than silently accepted. That is the correct engineering response: measure the sensitivity, then guard the edge.</p>
+
+  <h3>9.2 Which measurement matters most?</h3>
+  <table>
+    <thead><tr><th>Perturbation</th><th class="num">Accuracy</th><th class="num">Change</th><th class="num">Predictions unchanged</th></tr></thead>
+    <tbody>
+      <tr><td>Hippocampus −10%</td><td class="num">64.12</td><td class="num">−3.49</td><td class="num">88.9%</td></tr>
+      <tr><td>Hippocampus −20%</td><td class="num">58.84</td><td class="num">−8.76</td><td class="num">76.9%</td></tr>
+      <tr><td>Ventricles ±20%</td><td class="num">67.20–67.45</td><td class="num">−0.41 to +0.01</td><td class="num">98.5–99.2%</td></tr>
+      <tr><td>Entorhinal −20%</td><td class="num">65.61</td><td class="num">−2.00</td><td class="num">93.6%</td></tr>
+    </tbody>
+  </table>
+  <p>Hippocampus is the sensitive measurement: a 20% error costs 8.8 accuracy points. Ventricles barely matter. This is useful for the defence because it shows the sensitivity analysis was not a box-ticking exercise — it identifies where the pipeline must be most careful.</p>
+
+  <h3>9.3 The v4 experiment: why the “better” model was rejected</h3>
+  <p>Four extra-region arms were tested: ordinal labels instead of nominal, eighteen features instead of seven, and both combinations. On the full test set, the best arm reaches 69.40% accuracy, 1.79 points above the shipped model. That looks like an improvement until the coverage and the subset are examined.</p>
+  <table>
+    <thead><tr><th>Arm</th><th class="num">Features</th><th class="num">Full-test accuracy</th><th class="num">Measured-subset (n=346)</th><th class="num">CV accuracy (mean ± SD)</th></tr></thead>
+    <tbody>
+      <tr><td>Shipped (v3)</td><td class="num">7</td><td class="num">67.61</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>A — nominal, 7</td><td class="num">7</td><td class="num">67.56</td><td class="num">64.16</td><td class="num">66.35 ± 1.08</td></tr>
+      <tr><td>B — ordinal, 7</td><td class="num">7</td><td class="num">69.20</td><td class="num">63.58</td><td class="num">67.29 ± 0.75</td></tr>
+      <tr><td>C — ordinal, 18</td><td class="num">18</td><td class="num"><strong>69.40</strong></td><td class="num">63.01</td><td class="num">67.62 ± 1.03</td></tr>
+      <tr><td>D — nominal, 18</td><td class="num">18</td><td class="num">67.76</td><td class="num">62.43</td><td class="num">67.24 ± 0.96</td></tr>
+    </tbody>
+  </table>
+  <p><strong>The coverage problem.</strong> The extra regions exist for only 1,638 of 9,756 cohort rows — 16.8%. Most of the test set cannot use them, so the full-test comparison is not like-for-like. On the 346 visits where the regions are actually measured, the ordering reverses: arm A (64.16) beats arm C (63.01). A gain that disappears on the subset that can use the feature is not a gain; it is a selection artifact.</p>
+  <p><strong>The certainty problem.</strong> The cross-validation means are 66.35, 67.29, 67.62 and 67.24, with fold standard deviations around 1 point. A 1.8-point full-test difference is inside that spread. No arm clears 69.40% by a margin that would survive a different split.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“I tried four v4 arms. The best reached 69.40% on the full test set, 1.8 points above the shipped model. I rejected it because the extra regions cover only 16.8% of the cohort, and on the 346 visits where they are measured the ordering reverses — the simpler arm wins. The cross-validation spread is about one point, so a 1.8-point difference is not evidence. Shipping the more complex model would have meant claiming a gain that does not replicate. The simpler model is the defensible choice.”</p>
+  </div>
+
+  <div class="callout">
+    <div class="label">Why this impresses examiners</div>
+    <p style="margin:0">Anyone can add features until a test score rises. Explaining why you refused to ship a higher number — coverage, subset reversal, fold variance — demonstrates methodological control. It is stronger than the extra 1.8 points would have been.</p>
+  </div>
+
+  <h3>9.4 The OASIS-2 baseline: the accuracy paradox</h3>
+  <p>The OASIS-2 baseline exists to prove the pipeline can reproduce a published protocol, not to be shipped. It has only <strong>37 converting pairs</strong>, so every metric is fragile. The pooled out-of-fold SVC result is the honest one:</p>
+  <table>
+    <thead><tr><th>Metric</th><th class="num">Pooled OOF value</th><th>Plain reading</th></tr></thead>
+    <tbody>
+      <tr><td>ROC-AUC</td><td class="num">70.21</td><td>Moderate ranking ability — well below the ADNI models.</td></tr>
+      <tr><td>Accuracy</td><td class="num">77.38</td><td>Looks high, but misleading: most pairs are stable.</td></tr>
+      <tr><td>Sensitivity / recall</td><td class="num">35.14</td><td>It finds only about one in three true converters.</td></tr>
+      <tr><td>Specificity</td><td class="num">85.87</td><td>It is cautious: it rarely flags a stable pair.</td></tr>
+      <tr><td>Precision</td><td class="num">33.33</td><td>Two of three alarms are false at this operating point.</td></tr>
+      <tr><td>F1</td><td class="num">34.21</td><td>Low, because recall and precision are both weak.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>This is the best teaching example in the project.</strong> Accuracy is 77.4%, higher than the ADNI stage model's 67.6%, yet the model is clearly worse: its AUC is 0.702 versus 0.849, and it misses two-thirds of converters. The reason is class imbalance — with few positives, predicting “stable” is usually right. It is why every result in this report is reported with a baseline, an AUC and per-class numbers.</p>
+  <p>The cross-validated SVC AUC is 0.689 ± 0.105. The wide spread is not a bug; it is what 37 converters look like. The LightGBM baseline reaches only 0.540 AUC, which is further evidence that the dataset is too small for a high-capacity model. Neither baseline is shipped in the app.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“I reproduced an OASIS-2 baseline at 0.702 pooled AUC and 0.689 cross-validated AUC, with 37 converters and the interval reported. I do not ship it, and I do not compare its 77% accuracy to the ADNI model's 67% as if they were the same task — the OASIS task has a different class balance and a tiny positive count. Its real value is that it proves the pipeline works on a second cohort before I trusted the ADNI numbers.”</p>
+  </div>
+
+  <h3>9.5 Extraction and progression: the operational numbers</h3>
+  <p>These numbers support the engineering claims rather than the model claims, and they were measured rather than assumed.</p>
+  <table>
+    <thead><tr><th>Measurement</th><th class="num">Result</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>OASIS-2 extraction success</td><td class="num">13 / 13</td><td>Every scan produced a usable segmentation; no silent failures.</td></tr>
+      <tr><td>Median extraction time</td><td class="num">400.7 s</td><td>About 6 minutes 41 seconds per scan on a Colab T4.</td></tr>
+      <tr><td>Slowest scan</td><td class="num">455.9 s</td><td>Sets a realistic expectation for the progress indicator.</td></tr>
+      <tr><td>ICV proxy correlation</td><td class="num">r = 0.984</td><td>The estimate tracks measured eTIV closely on the 13 fitted scans.</td></tr>
+      <tr><td>ICV proxy LOO error</td><td class="num">3.12% mean / 9.42% worst</td><td>Realistic error, used as the perturbation size in Section 9.1.</td></tr>
+      <tr><td>Progression reference</td><td class="num">2,734 pairs / 899 subjects</td><td>Stable ADNI patients used to rank a patient's rate of change.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Progression percentile, in plain words.</strong> For each structure, the app computes the percentage change per year, then asks where that rate sits in the distribution of ADNI patients who did <em>not</em> progress. At or above the 75th percentile it says “faster than most stable patients”; at or above the 95th it says “much faster”. Intervals under 0.5 years are shown unranked because a short gap makes the rate unstable. This is a descriptive comparison against a reference group, not a trained prediction, and the reference file records its own limits.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“The extraction claim is measured: 13 of 13 scans succeeded, with a median of 400.7 seconds, and that measurement is what set the timeout rather than a vendor figure. The ICV proxy correlates at 0.984 with a mean error of 3.12%, and I propagate that error through the model instead of assuming it away. The progression output is explicitly a percentile against stable ADNI patients, not a model prediction, and intervals under six months are not ranked.”</p>
+  </div>
+</div>
+
+<!-- ================= 10. SHAP ================= -->
+<div class="section">
+  <div class="kicker">Section 10</div>
+  <h2>SHAP and TreeSHAP, explained simply</h2>
+  <p class="lead">SHAP answers a very human question: “how much did each piece of evidence contribute to this particular prediction?” It is the difference between a score and an explanation.</p>
+
+  <h3>The intuition: splitting a team bonus</h3>
+  <p>Imagine a team completes a project and receives a bonus. How much belongs to each member? One fair approach is to ask, for every possible order in which the members could have joined, how much the team's result improved when that member arrived — then average over all orders. That is the logic behind Shapley values, borrowed from cooperative game theory.</p>
+  <p>In AlzTrack, the “team” is the feature set and the “bonus” is the prediction. SHAP gives each feature a fair share of the push away from the model's average prediction. The shares add up exactly to the prediction, which is why the explanation is auditable rather than decorative.</p>
+
+  <h3>Why TreeSHAP specifically</h3>
+  <p>SHAP has a general approximation, but tree ensembles such as XGBoost and LightGBM allow an exact, fast version called <strong>TreeSHAP</strong>. It walks the actual decision paths in the trees, so the contribution it reports is the model's true behaviour, not a sampling estimate. It also runs per patient in milliseconds, which is what makes an explanation feasible inside a clinical request.</p>
+  <table>
+    <thead><tr><th>Question</th><th>Plain answer</th></tr></thead>
+    <tbody>
+      <tr><td>What is a SHAP value?</td><td>The amount one feature pushed this prediction up or down, compared with the model's average.</td></tr>
+      <tr><td>What unit is it in?</td><td>Log-odds for the tree models. Positive means “towards this class”; negative means “away from it”.</td></tr>
+      <tr><td>Do the values add up?</td><td>Yes. Base value + all contributions = the prediction (in log-odds). That additivity is the property that makes SHAP trustworthy.</td></tr>
+      <tr><td>Is it causal?</td><td>No. It describes the model, not biology. A feature can be important because it correlates with another.</td></tr>
+      <tr><td>What is mean |SHAP|?</td><td>The average size of a feature's push across patients, ignoring sign. It is the global importance ranking.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="label">Read a sign correctly</div>
+    <p style="margin:0">A contribution of <strong>+0.69</strong> roughly doubles the odds of the predicted class (because e<sup>0.69</sup> ≈ 2). A contribution of <strong>−0.69</strong> roughly halves them. The size matters, but the sign tells you the direction. Never read a positive value as “this feature is bad”; read it as “this feature pushed towards the label being explained”.</p>
+  </div>
+
+  <h3>Global SHAP results: what drives the stage model</h3>
+  <table>
+    <thead><tr><th>Feature</th><th class="num">Mean |SHAP|</th><th>Plain reading</th></tr></thead>
+    <tbody>
+      <tr><td>MMSE</td><td class="num">1.015</td><td>The strongest single driver by a wide margin — about 2.6× hippocampus.</td></tr>
+      <tr><td>Hippocampus (normalised)</td><td class="num">0.388</td><td>The strongest imaging feature; shrinkage pushes towards MCI/Alzheimer's.</td></tr>
+      <tr><td>Entorhinal (normalised)</td><td class="num">0.151</td><td>Third; a smaller but consistent cortical contribution.</td></tr>
+      <tr><td>Ventricles (normalised)</td><td class="num">0.134</td><td>Enlargement pushes towards impairment, but with less influence.</td></tr>
+      <tr><td>Age</td><td class="num">0.133</td><td>Comparable to ventricular volume; a risk modifier.</td></tr>
+      <tr><td>Education</td><td class="num">0.064</td><td>Small; likely a cognitive-reserve proxy.</td></tr>
+      <tr><td>Sex</td><td class="num">0.050</td><td>Smallest; little independent contribution.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bars keep">
+    <div class="bar-row"><span>MMSE</span><div class="track"><div class="fill amber" style="width:100%"></div></div><span class="pct">1.015</span></div>
+    <div class="bar-row"><span>Hippocampus</span><div class="track"><div class="fill" style="width:38.2%"></div></div><span class="pct">0.388</span></div>
+    <div class="bar-row"><span>Entorhinal</span><div class="track"><div class="fill" style="width:14.9%"></div></div><span class="pct">0.151</span></div>
+    <div class="bar-row"><span>Ventricles</span><div class="track"><div class="fill" style="width:13.2%"></div></div><span class="pct">0.134</span></div>
+    <div class="bar-row"><span>Age</span><div class="track"><div class="fill" style="width:13.1%"></div></div><span class="pct">0.133</span></div>
+    <div class="bar-row"><span>Education</span><div class="track"><div class="fill grey" style="width:6.3%"></div></div><span class="pct">0.064</span></div>
+    <div class="bar-row"><span>Sex</span><div class="track"><div class="fill grey" style="width:4.9%"></div></div><span class="pct">0.050</span></div>
+  </div>
+
+  <h3>The most interesting SHAP finding</h3>
+  <p>Split the importance by predicted class and a story appears:</p>
+  <table>
+    <thead><tr><th>Feature</th><th class="num">Normal</th><th class="num">MCI</th><th class="num">Alzheimer's</th></tr></thead>
+    <tbody>
+      <tr><td>MMSE</td><td class="num">1.455</td><td class="num">0.276</td><td class="num">1.314</td></tr>
+      <tr><td>Hippocampus</td><td class="num">0.502</td><td class="num">0.117</td><td class="num">0.544</td></tr>
+      <tr><td>Entorhinal</td><td class="num">0.146</td><td class="num">0.069</td><td class="num">0.237</td></tr>
+      <tr><td>Ventricles</td><td class="num">0.088</td><td class="num">0.085</td><td class="num">0.229</td></tr>
+    </tbody>
+  </table>
+  <p>For Normal and Alzheimer's, the model has strong evidence and uses MMSE and hippocampus heavily. For MCI, every contribution shrinks: MMSE 0.276, hippocampus 0.117. The model is unsure because the boundary class genuinely looks like both neighbours. This is the SHAP explanation of the confusion-matrix story in Section 4 — the same weakness, seen from the inside.</p>
+
+  <div class="defend">
+    <div class="label">The strong defence</div>
+    <p style="margin:0">“The stage model is an XGBoost ensemble, so I can compute exact TreeSHAP values rather than an approximation. MMSE is the largest global driver, hippocampus is the largest imaging driver, and for MCI every feature's contribution collapses — which explains why MCI is the hard class. I do not claim SHAP proves causation; it proves what the model used. That distinction is stated in the interface.”</p>
+  </div>
+
+  <h3>A worked patient example</h3>
+  <p>The saved attribution file contains ADNI subject RID 814, whose interval model output is <strong>27.57%</strong> against the shipped threshold of <strong>26.64%</strong>. The model therefore judges “progressed” — but by less than one percentage point. This is a useful case because it shows how explanations behave near a decision boundary.</p>
+  <table>
+    <thead><tr><th>Feature</th><th class="num">Value</th><th class="num">Contribution</th><th>Direction</th></tr></thead>
+    <tbody>
+      <tr><td>Hippocampus change</td><td class="num">−0.00209</td><td class="num">+0.875</td><td>Shrinkage raises risk: the largest single push.</td></tr>
+      <tr><td>Baseline MMSE</td><td class="num">21</td><td class="num">+0.721</td><td>A low starting score raises risk.</td></tr>
+      <tr><td>Baseline ventricles</td><td class="num">0.0463</td><td class="num">+0.393</td><td>Larger ventricles raise risk.</td></tr>
+      <tr><td>Baseline entorhinal</td><td class="num">0.00150</td><td class="num">+0.320</td><td>Smaller cortex raises risk.</td></tr>
+      <tr><td>Entorhinal change</td><td class="num">−0.00091</td><td class="num">+0.256</td><td>Further loss raises risk.</td></tr>
+      <tr><td>Ventricle change</td><td class="num">−0.0228</td><td class="num">−0.597</td><td>This measurement moved the other way and lowers risk.</td></tr>
+      <tr><td>MMSE change</td><td class="num">+2</td><td class="num">−0.362</td><td>A two-point improvement lowers risk.</td></tr>
+      <tr><td>MMSE rate</td><td class="num">+1.73 / y</td><td class="num">−0.361</td><td>The improvement rate also lowers risk.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>How to tell the story.</strong> The positive contributions — hippocampal shrinkage, a low baseline MMSE, larger ventricles — narrowly outweigh the negative ones from the ventricle measurement and the MMSE improvement. The result is a probability just above the line, which is exactly the kind of borderline case where a clinician should look at the evidence rather than the label. The explanation makes that visible.</p>
+
+  <div class="warn">
+    <div class="label">What SHAP does not do</div>
+    <p style="margin:0">It does not prove that shrinking a hippocampus causes progression, it does not tell you what would happen if you intervened, and it does not validate the model. It explains the model's own reasoning. Correlated features also share credit, so “hippocampus is important” can partly mean “hippocampus carries information that overlaps with entorhinal volume”.</p>
+  </div>
+</div>
+
+<!-- ================= 11. LIMITS + Q&A ================= -->
+<div class="section">
+  <div class="kicker">Section 11</div>
+  <h2>Limitations, and the questions they invite</h2>
+  <p class="lead">A limitation stated before the examiner finds it is evidence of judgement. A limitation discovered by the examiner is evidence of overclaiming.</p>
+
+  <table>
+    <thead><tr><th style="width:26%">Limitation</th><th style="width:36%">Plain consequence</th><th>What would fix it</th></tr></thead>
+    <tbody>
+      <tr><td>No external cohort</td><td>Every performance number is ADNI-internal. A different scanner or population may shift them.</td><td>Freeze the artefacts and score an independent cohort once.</td></tr>
+      <tr><td>FastSurfer vs FreeSurfer agreement unmeasured</td><td>Training volumes come from one pipeline, inference volumes from another. A systematic bias would move predictions.</td><td>10–15 paired scans, Bland–Altman, then rescore without retraining.</td></tr>
+      <tr><td>ICV is estimated, not measured</td><td>The proxy is fitted to OASIS eTIV, not FreeSurfer ICV, on 13 scans.</td><td>Add ICV to extraction, or calibrate the proxy on paired ADNI scans.</td></tr>
+      <tr><td>Entorhinal is a voxel count at inference</td><td>It is not the same quantity as ADNI's surface-based volume, so that feature differs at deployment.</td><td>Surface parcellation, or retrain without entorhinal.</td></tr>
+      <tr><td>Stage probabilities uncalibrated</td><td>The class probabilities rank well but may not behave like frequencies.</td><td>Isotonic or Platt calibration inside the training folds, then re-export.</td></tr>
+      <tr><td>Proportional hazards untested</td><td>Cox risks may be misspecified at some horizons.</td><td>Schoenfeld residuals; stratify or extend if they fail.</td></tr>
+      <tr><td>No clinical utility study</td><td>Discrimination is not benefit. Nobody has shown the numbers change a decision or improve an outcome.</td><td>Decision-curve analysis, then a silent-mode prospective study.</td></tr>
+      <tr><td>Fairness measured thinly</td><td>Only recorded sex was examined; a 6.4-point AUC gap exists.</td><td>Site, scanner and demographic audits with reported sample sizes.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Likely questions, with answers you can defend</h3>
+
+  <div class="qa"><div class="q">“Why is accuracy only 67.6%?”</div><div class="a">Three classes, 47.8% majority baseline, 67.6% achieved. Macro-F1 is 0.670, macro-AUC 0.849, and the errors concentrate at the MCI boundary. It is a triage aid, not a diagnosis.</div></div>
+
+  <div class="qa"><div class="q">“Why is specificity for MCI only 61.5%?”</div><div class="a">The shipped model deliberately weights MCI 1.5× to raise recall to 74.6%. The cost is 392 non-MCI visits called MCI. That trade-off is explicit, and the threshold override exists but is disabled because no validated operating point justified changing it.</div></div>
+
+  <div class="qa"><div class="q">“Isn't 0.781 C-index mediocre?”</div><div class="a">It is moderate and credible. Published internal survival models often sit at 0.75–0.85. The confidence interval is 0.748–0.817, cross-validation gives 0.738, and Brier skill is positive at all horizons. A suspiciously high 0.95 would be the red flag.</div></div>
+
+  <div class="qa"><div class="q">“Why not use a deep learning model on the MRI?”</div><div class="a">Small cohort, slice-level leakage risk, and no exact per-patient attribution. Tabular features with TreeSHAP give an auditable explanation; a 3D CNN would trade that for capacity the dataset cannot support.</div></div>
+
+  <div class="qa"><div class="q">“Did you leak the answer?”</div><div class="a">No. CDR is removed after labelling and the follow-up diagnosis columns are removed. Subject-level grouping is enforced. Random splitting inflates AUC by 5 points; the reported number is the grouped one. Shuffled labels fall to 0.514.</div></div>
+
+  <div class="qa"><div class="q">“Why does the interval model say ‘progressed’ so often?”</div><div class="a">At the F1-tuned threshold it flags about 24% of pairs, with 52% precision, because the base rate is 20.7%. The default 0.5 threshold is much more conservative (42.9% sensitivity, 95.3% specificity). Both are shown; the operating point is a clinical choice.</div></div>
+
+  <div class="qa"><div class="q">“Is SHAP causal?”</div><div class="a">No. It explains what the model used, not what causes disease. Correlated features share credit. It is used as an audit and communication tool, not as evidence of mechanism.</div></div>
+
+  <div class="qa"><div class="q">“What is the single biggest weakness?”</div><div class="a">The missing FastSurfer–FreeSurfer agreement study. Training and inference use different segmentation pipelines, and that bias is unmeasured. It is the first item in the future-work list, and the method is implemented and tested — the paired scans are what is missing.</div></div>
+
+  <div class="qa"><div class="q">“What would you do with another month?”</div><div class="a">Run the agreement study before anything else, then external validation, then calibrate the stage probabilities. Not more model tuning: the evaluation gaps matter more than another decimal place.</div></div>
+
+  <div class="qa"><div class="q">“Is this clinically usable?”</div><div class="a">No, and I do not claim it is. It is a research prototype with internally validated discrimination, a working serving path, and a documented list of what has not been tested. Clinical use would require external validation, a utility study and regulatory review.</div></div>
+</div>
+
+<!-- ================= 12. SOURCES ================= -->
+<div class="section">
+  <div class="kicker">Section 12</div>
+  <h2>Where every number lives</h2>
+  <p class="lead">If an examiner asks “show me”, this is the table. Every value in this report traces to one of these files.</p>
+
+  <table>
+    <thead><tr><th style="width:42%">File</th><th>What it supports</th></tr></thead>
+    <tbody>
+      <tr><td><code>ml/reports/cross_sectional_test_metrics.csv</code></td><td>Stage accuracy 67.61, macro-F1 0.670, macro-precision 0.690, macro-recall 0.659, macro-AUC 0.849</td></tr>
+      <tr><td><code>ml/reports/cross_sectional_confusion_matrix.csv</code></td><td>The 460/296/0, 167/696/70, 3/96/163 matrix; all derived specificity values</td></tr>
+      <tr><td><code>ml/reports/cross_sectional_per_class_recall.csv</code></td><td>Recall 60.9 / 74.6 / 62.2</td></tr>
+      <tr><td><code>ml/reports/cross_sectional_model_selection.csv</code></td><td>XGBoost CV 0.836 vs LightGBM 0.823</td></tr>
+      <tr><td><code>ml/reports/cross_sectional_shap_importance.csv</code></td><td>Global and per-class mean |SHAP|</td></tr>
+      <tr><td><code>ml/reports/fusion_adni_operating_point.csv</code></td><td>Interval n=888, 184 positives, threshold 0.2664, 110/101/603/74</td></tr>
+      <tr><td><code>ml/reports/fusion_adni_test_metrics.csv</code></td><td>Three operating points: default, F1, sensitivity-targeted</td></tr>
+      <tr><td><code>ml/reports/fusion_adni_missingness_robustness.csv</code></td><td>AUC 82.46 / 81.92 / 80.61 / 78.64 at 0/5/15/30% missing</td></tr>
+      <tr><td><code>ml/reports/fusion_adni_fairness_by_gender.csv</code></td><td>Sex-group AUC 79.8 vs 86.19</td></tr>
+      <tr><td><code>ml/reports/fusion_adni_prospective_signal_check.csv</code></td><td>Baseline-only 65.06 vs full 82.46</td></tr>
+      <tr><td><code>ml/reports/fusion_example_attribution.csv</code></td><td>RID 814, 27.57%, per-feature contributions</td></tr>
+      <tr><td><code>ml/reports/survival_test_results.csv</code></td><td>C-index 0.781 (CI 0.748–0.817), time AUCs, Brier skill</td></tr>
+      <tr><td><code>ml/reports/survival_cv_summary.csv</code></td><td>Cox 0.738 vs RSF 0.739 vs GBSA 0.740</td></tr>
+      <tr><td><code>ml/reports/survival_coefficients.csv</code></td><td>Direction of each standardised coefficient</td></tr>
+      <tr><td><code>ml/reports/leakage_demo.csv</code></td><td>0.839 random vs 0.789 grouped, shuffled 0.514, CDR leak 0.951</td></tr>
+      <tr><td><code>ml/reports/ablation_ladder.csv</code></td><td>Four rungs, deltas and bootstrap intervals, LogReg and GBM</td></tr>
+      <tr><td><code>ml/reports/icv_sensitivity_cross.csv</code></td><td>ICV perturbations; 92.5% unchanged at 9.4%</td></tr>
+      <tr><td><code>ml/reports/structure_offsets_cross.csv</code></td><td>Hippocampus/ventricle/entorhinal sensitivity</td></tr>
+      <tr><td><code>ml/reports/stage_v4_experiment.csv</code></td><td>Arms A–D, full-test and measured-subset results</td></tr>
+      <tr><td><code>ml/reports/stage_v4_region_coverage.csv</code></td><td>16.79% coverage (1,638 / 9,756)</td></tr>
+      <tr><td><code>ml/reports/extraction_results.csv</code></td><td>13/13 scans, median 400.7 s, max 455.9 s</td></tr>
+      <tr><td><code>ml/models/progression_reference_v1.json</code></td><td>2,734 stable pairs / 899 subjects; 75th and 95th percentile labels</td></tr>
+      <tr><td><code>ml/models/*_schema.json</code></td><td>Feature order, training ranges, class weight, thresholds</td></tr>
+      <tr><td><code>backend/app/services/scoring.py</code></td><td>Borderline margin 0.15, risk band 5%, ICV mismatch 10%, gating rules</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="label">Final framing</div>
+    <p style="margin:0">This report contains no result that was not produced by the code in the repository. Where something was not measured — FastSurfer–FreeSurfer agreement, external validation, clinical utility, a real clinician's feedback — it is named as missing. The correct summary is: <strong>the modelling and serving path are built and measured; the clinical claim is not made.</strong></p>
+  </div>
+
+  <div class="page-note">Prepared from saved artefacts on 2 December 2026. Values rounded for readability; exact values are in the named CSVs. Specificity for the three-class stage model is derived one-vs-rest from the confusion matrix and is not stored as a separate file.</div>
+</div>
+
+</body>
+</html>

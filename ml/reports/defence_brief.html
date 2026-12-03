@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlzTrack — defence brief</title>
+<style>
+  :root{
+    --navy:#1f3b57; --ink:#1c2733; --muted:#5d6b7a; --line:#dfe5ec;
+    --paper:#ffffff; --wash:#f5f7fa; --blue:#2f6690; --red:#a4453f; --green:#5d7a3a;
+    --amber:#8a6a1f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--wash);color:var(--ink);
+       font:16px/1.62 "Iowan Old Style","Palatino Linotype",Georgia,serif;}
+  .shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;max-width:1500px;margin:0 auto;background:var(--paper)}
+  aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:26px 20px 40px;
+        border-right:1px solid var(--line);background:#fbfcfd;font-family:"Segoe UI",system-ui,sans-serif;font-size:13px}
+  aside .brand{font-weight:700;color:var(--navy);letter-spacing:.02em;font-size:14px;margin:0 0 2px}
+  aside .sub{color:var(--muted);font-size:11.5px;margin:0 0 18px}
+  aside a{display:block;color:#33475c;text-decoration:none;padding:4px 8px;border-left:2px solid transparent;border-radius:2px}
+  aside a:hover{background:#eef2f6;border-left-color:var(--blue)}
+  aside .sect{margin-top:14px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:#8494a5}
+  main{min-width:0;padding:44px 56px 90px}
+  header.hero{border-bottom:3px solid var(--navy);padding-bottom:26px;margin-bottom:34px}
+  .kicker{font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+  h1{font-size:36px;line-height:1.15;margin:0 0 14px;color:var(--navy);letter-spacing:-.01em}
+  .lede{font-size:18px;color:#33475c;max-width:70ch;margin:0 0 18px}
+  .stats{display:flex;flex-wrap:wrap;gap:18px 30px;font-family:"Segoe UI",system-ui,sans-serif;margin:18px 0 6px}
+  .stats div{min-width:120px}
+  .stats b{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+  .stats span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  h2{font-size:26px;color:var(--navy);margin:52px 0 6px;padding-top:12px;border-top:1px solid var(--line);line-height:1.25}
+  h2:first-of-type{border-top:0;padding-top:0}
+  h3{font-size:19px;color:#2a465f;margin:30px 0 8px}
+  h4{font-size:16px;color:#3b556c;margin:20px 0 6px;font-family:"Segoe UI",system-ui,sans-serif}
+  p{max-width:78ch;margin:0 0 13px}
+  ul,ol{max-width:78ch}
+  li{margin:4px 0}
+  a{color:var(--blue)}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;line-height:1.45}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f6f9;color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  tr:hover td{background:#fafbfc}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .callout{background:#f6f8fa;border-left:4px solid var(--blue);padding:14px 18px;margin:18px 0;font-size:15px}
+  .callout.warn{border-left-color:var(--red);background:#faf5f4}
+  .callout.ok{border-left-color:var(--green);background:#f6f8f2}
+  .callout p:last-child{margin-bottom:0}
+  .callout .label{font-family:"Segoe UI",system-ui,sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  figure{margin:26px 0 30px;padding:0;background:#fff}
+  figure img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
+  figcaption{font-family:"Segoe UI",system-ui,sans-serif;font-size:12.8px;color:#44566a;margin-top:8px;line-height:1.5}
+  figcaption b{color:var(--navy)}
+  .figsplit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;font-family:"Segoe UI",system-ui,sans-serif;font-size:12.8px}
+  .figsplit div{border:1px solid var(--line);padding:10px 12px;background:#fcfdfe}
+  .figsplit h5{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .figsplit ul{margin:0;padding-left:16px}
+  details{background:#fff;border:1px solid var(--line);padding:10px 16px;margin:10px 0}
+  summary{cursor:pointer;font-family:"Segoe UI",system-ui,sans-serif;font-weight:600;color:var(--navy);font-size:14.5px}
+  details[open]{background:#fcfdfe}
+  details p{font-size:15px}
+  .tag{display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:#eef2f6;color:#41566b;margin-right:6px}
+  .tag.red{background:#fbeeed;color:var(--red)} .tag.green{background:#eff5e9;color:var(--green)} .tag.amber{background:#fbf5e6;color:var(--amber)}
+  .small{font-size:13.5px;color:var(--muted)}
+  code{font-family:Consolas,"SF Mono",monospace;font-size:.88em;background:#f1f4f7;padding:1px 5px;border-radius:3px}
+  .gloss dt{font-family:"Segoe UI",system-ui,sans-serif;font-weight:600;color:var(--navy);margin-top:12px}
+  .gloss dd{margin:2px 0 0;max-width:78ch}
+  .gloss .why{color:var(--muted);font-size:13.5px}
+  .toc-note{font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+  .svgwrap{border:1px solid var(--line);background:#fff;padding:10px;margin:20px 0}
+  .svgwrap svg{display:block;width:100%;height:auto}
+  @media (max-width:1000px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:28px 20px 60px}}
+  @media print{body{background:#fff}.shell{display:block}aside{display:none}main{padding:0}h2{page-break-after:avoid}figure{page-break-inside:avoid}details{page-break-inside:avoid}details>p{display:block}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <p class="brand">AlzTrack</p>
+  <p class="sub">Defence brief · 16 Nov 2026<br>prepared for a BSc-level defence</p>
+  <div class="sect">Orientation</div>
+  <a href="#how">0 · How to use this</a>
+  <a href="#model">1 · Mental model</a>
+  <a href="#data">2 · Data</a>
+  <a href="#labels">3 · Labels &amp; splits</a>
+  <a href="#features">4 · Features</a>
+  <div class="sect">The work</div>
+  <a href="#models">5 · The three models</a>
+  <a href="#results">6 · Reading the figures</a>
+  <a href="#shap">7 · Explainability</a>
+  <a href="#system">8 · System engineering</a>
+  <div class="sect">Defence</div>
+  <a href="#limits">9 · Limitations</a>
+  <a href="#qa">10 · Likely questions</a>
+  <a href="#numbers">11 · Numbers to know</a>
+  <a href="#glossary">12 · Glossary</a>
+  <a href="#alternatives">13 · Alternatives</a>
+  <a href="#next">14 · What is next</a>
+  <a href="#sources">15 · Sources</a>
+  <p class="toc-note">Every number here is copied from a saved metric table or recomputed from the shipped artifact. Where something was not measured, the document says so.</p>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="kicker">Longitudinal explainable AI assistant · MCI → Alzheimer's</p>
+  <h1>What I built, what I measured, and what I am not claiming</h1>
+  <p class="lede">A defence preparation document in plain language. It explains the clinical question, the data, every modelling decision and its rejected alternative, then walks through the figures with the exact numbers — including the weak spots a PhD panel will find.</p>
+  <div class="stats">
+    <div><b>2,150</b><span>ADNI subjects in the risk cohort</span></div>
+    <div><b>779</b><span>observed progression events</span></div>
+    <div><b>0.781</b><span>test C-index of forward risk</span></div>
+    <div><b>67.6%</b><span>held-out stage accuracy</span></div>
+    <div><b>69 + 53</b><span>backend + ML tests passing</span></div>
+  </div>
+</header>
+
+<section id="how">
+<h2>0 · How to use this document</h2>
+<p>Read it once end to end, then rehearse only three things: the <strong>mental model</strong> (§1), the <strong>numbers table</strong> (§11) and the <strong>questions</strong> (§10). Everything else is here so that you can find the evidence when someone probes.</p>
+
+<p>Three rules for the defence itself:</p>
+<ol>
+  <li><strong>Every claim has a source file.</strong> If you cannot point to a table, say "I did not measure that" and offer the experiment you would run. That answer is respected; an invented number is fatal.</li>
+  <li><strong>Separate discrimination from usefulness.</strong> A model can rank patients correctly (AUC, C-index) and still be useless in a clinic (no calibration, no decision study, no prospective trial). You measured discrimination; you did not measure clinical utility.</li>
+  <li><strong>Own the retrospective model before they find it.</strong> The interval head is explained and labelled as retrospective in the code, the API and the docs. Presenting it as a forecast would be the one genuinely dishonest move available in this project.</li>
+</ol>
+
+<h3>The claim ladder</h3>
+<p>Say which rung you are on before the panel asks. This single habit prevents almost every "you are overclaiming" objection.</p>
+<table>
+<thead><tr><th style="width:18%">Rung</th><th style="width:44%">What you may say</th><th>What it rests on</th></tr></thead>
+<tbody>
+<tr><td><span class="tag green">Established</span></td><td>The system extracts volumes, classifies stage, estimates 1/2/3-year risk of CDR increase, and summarises interval change — end to end, in code, with tests.</td><td>Running API, database migrations, 122 passing tests, live payloads inspected.</td></tr>
+<tr><td><span class="tag amber">Supported</span></td><td>On held-out ADNI subjects, forward risk discriminates at C-index 0.781; the stage model reaches 67.6% accuracy; the interval head reaches 59.8% sensitivity at 52.1% precision.</td><td>Frozen test sets, subject-level splits, bootstrap CIs, one scoring pass.</td></tr>
+<tr><td><span class="tag red">Not established</span></td><td>That the system improves clinician decisions, generalises to another hospital, or works on FastSurfer volumes as well as FreeSurfer volumes.</td><td>No prospective study, no external cohort, no tool-to-tool agreement measurement.</td></tr>
+</tbody>
+</table>
+
+<h3>Say this, not that</h3>
+<table>
+<thead><tr><th>Say</th><th>Do not say</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>"The model estimates risk of a CDR increase within 1, 2 or 3 years."</td><td>"The model predicts Alzheimer's disease."</td><td>The label is a CDR increase, not a pathological diagnosis.</td></tr>
+<tr><td>"The interval head says whether a CDR increase already happened between these two visits."</td><td>"The model predicts conversion at the next visit."</td><td>Its label requires the follow-up to exist; it is retrospective by construction.</td></tr>
+<tr><td>"67.6% three-class accuracy, with MCI recall 74.6% and Normal recall 60.9%."</td><td>"67% accurate diagnosis."</td><td>Diagnosis is not the target; CDR-derived stage is. The 1.5x MCI class weight tilts the model towards MCI, so its errors sit on the Normal side.</td></tr>
+<tr><td>"C-index 0.781 means moderate discrimination on held-out subjects."</td><td>"78% accurate survival prediction."</td><td>A C-index is a ranking statistic, not accuracy.</td></tr>
+<tr><td>"No external validation yet."</td><td>"Validated."</td><td>One cohort, one split, scored once.</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+  <div class="label">If you freeze</div>
+  <p>Use this sentence and then stop talking: <em>"The system answers three different questions with three models, because the information available differs by visit; I measured discrimination on held-out ADNI subjects and I have not measured clinical utility."</em> Then wait for the next question. Silence is better than filling space with a number you cannot source.</p>
+</div>
+
+<h3>The sixty-second version</h3>
+<p>AlzTrack is a longitudinal assistant for mild cognitive impairment. At any visit it classifies the patient's stage from MRI-derived brain volumes, MMSE, age, sex and education. From the second visit it adds two things: a forward risk that a CDR increase will occur within one, two or three years, and an explicitly retrospective judgement of whether a CDR increase already occurred in the interval since baseline. Every number is explained with exact Shapley contributions, every prediction waits for clinician review before it counts as approved, and every artefact carries a schema so the API cannot silently disagree with the model. The forward model reaches a held-out C-index of 0.781 with 779 events across 2,150 ADNI subjects; the stage model reaches 67.6% three-class accuracy; and the system deliberately refuses to answer when a prior visit, a valid scan, or an in-range ICV is missing.</p>
+</section>
+
+<section id="model">
+<h2>1 · The mental model: three questions, three clocks</h2>
+<p>The fastest way to understand this project — and the fastest way to explain it — is that a clinician looking at a patient with MCI asks three different questions, and they become answerable at different moments. Each question has its own label timing, and mixing them up is the classic source of leakage.</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 980 300" role="img" aria-label="Timeline showing three questions: stage at a visit, forward risk from a visit, retrospective interval between two visits">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1f3b57"/></marker>
+  </defs>
+  <line x1="60" y1="196" x2="920" y2="196" stroke="#1f3b57" stroke-width="2" marker-end="url(#arw)"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#1f3b57">
+    <circle cx="250" cy="196" r="7" fill="#ffffff" stroke="#1f3b57" stroke-width="2.5"/>
+    <circle cx="560" cy="196" r="7" fill="#ffffff" stroke="#1f3b57" stroke-width="2.5"/>
+    <circle cx="820" cy="196" r="7" fill="#ffffff" stroke="#1f3b57" stroke-width="2.5"/>
+    <text x="250" y="226" text-anchor="middle" font-weight="600">visit 1 (baseline)</text>
+    <text x="560" y="226" text-anchor="middle" font-weight="600">visit 2</text>
+    <text x="820" y="226" text-anchor="middle" font-weight="600">visit 3</text>
+    <text x="60" y="226" font-size="12" fill="#5d6b7a">time →</text>
+  </g>
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="150" y="28" width="200" height="52" rx="4" fill="#eef3f8" stroke="#2f6690"/>
+    <text x="250" y="49" text-anchor="middle" font-size="12.5" fill="#1f3b57" font-weight="600">Q1 · where is the patient now?</text>
+    <text x="250" y="67" text-anchor="middle" font-size="11.5" fill="#41566b">stage · single visit · argmax over 3 classes</text>
+    <line x1="250" y1="80" x2="250" y2="186" stroke="#2f6690" stroke-dasharray="3 3"/>
+
+    <rect x="450" y="98" width="270" height="56" rx="4" fill="#f6f8f2" stroke="#5d7a3a"/>
+    <text x="585" y="119" text-anchor="middle" font-size="12.5" fill="#3d5424" font-weight="600">Q2 · what happens next?</text>
+    <text x="585" y="137" text-anchor="middle" font-size="11.5" fill="#41566b">forward risk · 1/2/3 years · survival model</text>
+    <path d="M560,196 L560,160" stroke="#5d7a3a" stroke-width="1.5" marker-end="url(#arw)"/>
+    <path d="M720,154 L720,154" stroke="#5d7a3a"/>
+
+    <rect x="640" y="28" width="290" height="56" rx="4" fill="#faf5f4" stroke="#a4453f"/>
+    <text x="785" y="49" text-anchor="middle" font-size="12.5" fill="#7d332e" font-weight="600">Q3 · what changed since baseline?</text>
+    <text x="785" y="67" text-anchor="middle" font-size="11.5" fill="#41566b">interval judgement · two visits · retrospective</text>
+    <path d="M690,196 L690,90" stroke="#a4453f" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <path d="M690,120 L640,120" stroke="#a4453f" stroke-dasharray="4 3" stroke-width="1.5"/>
+  </g>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#5d6b7a">
+    <text x="60" y="120">The arrow for Q3 is the label itself:</text>
+    <text x="60" y="138">"did CDR rise between these two visits?"</text>
+    <text x="60" y="156">Only answerable once the later visit exists.</text>
+  </g>
+</svg>
+</div>
+
+<table>
+<thead><tr><th style="width:20%">Question</th><th style="width:20%">Information needed</th><th style="width:20%">When the label exists</th><th style="width:20%">Model</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Where is the patient now?</td><td>One visit: volumes, MMSE, demographics</td><td>At that visit (CDR-derived stage)</td><td>XGBoost, 3 classes</td><td>Stage + class probabilities</td></tr>
+<tr><td>What happens next?</td><td>Baseline visit only</td><td>Only after follow-up, with censoring</td><td>CoxPH survival</td><td>1/2/3-year risk of CDR increase</td></tr>
+<tr><td>What changed since baseline?</td><td>Two visits, same patient</td><td>Only once the second visit exists</td><td>Calibrated LightGBM</td><td>Interval probability + decision</td></tr>
+</tbody>
+</table>
+
+<h3>Why not one model for everything?</h3>
+<p>Because the three labels are not available at the same time. A stage label is a property of a single visit. A forward-risk label needs the future. An interval label needs the past and the present. If you train one network on all of it, you either leak the future into the input or you silently answer the wrong question. The project therefore keeps three models with three separate feature schemas, and the API reports which one produced which block. This is also why the baseline visit returns <em>no</em> risk and <em>no</em> interval judgement: there is no prior visit to difference against and no interval to describe.</p>
+
+<h3>What the system is not</h3>
+<ul>
+  <li>It is not a diagnostic device. Stage labels come from CDR, not from pathology or a clinician's final diagnosis.</li>
+  <li>It is not validated outside ADNI. The risk model has never seen another hospital's scanner, protocol or population.</li>
+  <li>It is not autonomous. Predictions start as <code>pending</code> and only become <code>approved</code> after clinician review; disagreement is recorded, not overwritten.</li>
+  <li>It is not a chatbot. There is no language model anywhere in the prediction path.</li>
+</ul>
+</section>
+
+<section id="data">
+<h2>2 · The data: two cohorts, two jobs</h2>
+<p>Two public datasets were used, for different reasons. Confusing their roles is a common panel question, so keep them separate in your head.</p>
+<table>
+<thead><tr><th style="width:14%">Dataset</th><th style="width:24%">What it contains</th><th class="num">Size used here</th><th>Role in the project</th></tr></thead>
+<tbody>
+<tr><td><strong>ADNI</strong></td><td>Longitudinal visits with FreeSurfer volumes (<code>ST*SV</code>/<code>ST*CV</code>), MMSE, CDR global, demographics, diagnosis</td><td class="num">2,257 subjects<br>10,007 raw visit pairs<br>4,435 model-ready pairs<br>2,150 subjects in the risk cohort</td><td>The main modelling dataset. Stage model, forward risk model, interval head, ablation, leakage demonstration.</td></tr>
+<tr><td><strong>OASIS-2</strong></td><td>149 subjects, 221 visit pairs, 3–4 MRI acquisitions per session, eTIV/ASF, CDR, MMSE</td><td class="num">149 subjects<br>221 pairs<br>37 converters (~16.7%)</td><td>Baseline reproduction of a published pipeline, and the end-to-end demo including FastSurfer extraction — because its scans are downloadable.</td></tr>
+</tbody>
+</table>
+
+<p>ADNI's numbers need one clarification you should volunteer: the pair table is larger than the modelling table. The interim pair table has 10,007 rows; after cleaning, requiring complete baseline and follow-up features, and applying the interval rules, 4,435 pairs remained, split into 3,547 development pairs and 888 held-out pairs (246 subjects). The stage model uses single visits instead of pairs: 9,756 visits, split 7,805 / 1,951 (598 held-out subjects). The survival cohort is one row per subject: 2,150 subjects with 779 observed CDR-increase events (36.2%), 446 subjects held out.</p>
+
+<div class="callout warn">
+  <div class="label">State this without being asked</div>
+  <p>"ADNI is a volunteer research cohort — highly educated, mostly white, recruited at specialist centres. Nothing in this project estimates performance in a district general hospital. The OASIS-2 numbers are even smaller: 37 converters, so confidence intervals there are very wide."</p>
+</div>
+
+<h3>What "raw, interim, processed" means</h3>
+<p>The repository separates three stages so that the analysis is reproducible and the raw data is never mutated:</p>
+<ul>
+  <li><code>data/raw/</code> — the downloaded ADNIMERGE tables and OASIS-2 session folders. Read-only in practice.</li>
+  <li><code>data/interim/</code> — cleaned, labelled visit tables and pair tables (<code>adni_clean.csv</code>, <code>adni_pairs.csv</code>).</li>
+  <li><code>data/processed/</code> — the exact model-ready matrices and frozen splits (<code>adni_features.csv</code>, <code>adni_train_val.csv</code>, <code>adni_test.csv</code>), plus extracted volumes.</li>
+</ul>
+<p>Every figure and table in this brief was produced from <code>data/processed/</code> and <code>ml/models/</code> — never from a notebook's in-memory state. That distinction already mattered once: the older fusion metrics table disagreed with the shipped artifact because it was recorded before the final model was written; it has since been regenerated from the artifact.</p>
+</section>
+
+<section id="labels">
+<h2>3 · Labels, splits and leakage</h2>
+<p>This is the section a PhD panel will spend the most time on, because almost every inflated result in this literature comes from here.</p>
+
+<h3>The four labels</h3>
+<table>
+<thead><tr><th style="width:16%">Label</th><th style="width:32%">Definition</th><th style="width:16%">Used by</th><th>Known weakness</th></tr></thead>
+<tbody>
+<tr><td>Stage</td><td>CDR global mapped to three classes: 0 → Normal, 0.5 → MCI, ≥1 → Alzheimer's-consistent</td><td>Stage model</td><td>CDR is coarse and rater-dependent; "Alzheimer's-consistent" is not a diagnosis.</td></tr>
+<tr><td>Forward event</td><td>Time from baseline to the first CDR global increase; right-censored at the last visit with a CDR</td><td>Survival model</td><td>Assumes CDR is comparable across visits; censoring may be informative.</td></tr>
+<tr><td>Interval change</td><td>Binary: did CDR global increase between this baseline and this follow-up?</td><td>Interval head</td><td>Retrospective by construction; needs both visits.</td></tr>
+<tr><td>Diagnosis change</td><td>e.g. MCI at baseline → AD at follow-up, for literature comparability</td><td>Secondary analysis</td><td>Fewer events; diagnosis coding shifts between ADNI phases.</td></tr>
+</tbody>
+</table>
+
+<p>CDR is used to <em>build</em> every label but never as an input feature: baseline CDR predicts future CDR almost tautologically. The leakage demonstration measured what happens if you allow it — see Figure 1.</p>
+
+<h3>Why the split is the most important line of code</h3>
+<p>Visits from the same person are highly correlated: skull size, scanner, anatomy and trajectory are shared. If one subject's visits land on both sides of the split, the model can memorise the subject instead of learning progression, and the score rises for no clinical reason. The project splits by <code>RID</code> (ADNI) or <code>Subject ID</code> (OASIS-2) with <code>StratifiedGroupKFold</code>: an outer loop estimates performance, an inner loop tunes hyperparameters. Imputation, scaling and any resampling live inside a pipeline fitted only on the training fold.</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 880 210" role="img" aria-label="Random row split lets one subject's visits cross the boundary; grouped split keeps each subject on one side">
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">
+    <text x="16" y="22" font-size="12.5" font-weight="600" fill="#7d332e">Random row split (wrong)</text>
+    <text x="456" y="22" font-size="12.5" font-weight="600" fill="#3d5424">Subject-grouped split (used)</text>
+    <rect x="16" y="34" width="400" height="132" fill="#faf5f4" stroke="#a4453f"/>
+    <rect x="456" y="34" width="400" height="132" fill="#f6f8f2" stroke="#5d7a3a"/>
+    <line x1="16" y1="100" x2="416" y2="100" stroke="#a4453f" stroke-dasharray="5 4"/>
+    <line x1="456" y1="100" x2="856" y2="100" stroke="#5d7a3a" stroke-dasharray="5 4"/>
+    <g font-size="11" fill="#5d6b7a"><text x="22" y="54">train</text><text x="22" y="126">test</text>
+      <text x="462" y="54">train</text><text x="462" y="126">test</text></g>
+    <g stroke-width="2.5">
+      <line x1="120" y1="58" x2="120" y2="142" stroke="#a4453f"/>
+      <line x1="230" y1="58" x2="230" y2="142" stroke="#a4453f"/>
+      <line x1="330" y1="58" x2="330" y2="142" stroke="#a4453f"/>
+      <circle cx="120" cy="58" r="5" fill="#a4453f"/><circle cx="120" cy="142" r="5" fill="#a4453f"/>
+      <circle cx="230" cy="58" r="5" fill="#a4453f"/><circle cx="230" cy="142" r="5" fill="#a4453f"/>
+      <circle cx="330" cy="58" r="5" fill="#a4453f"/><circle cx="330" cy="142" r="5" fill="#a4453f"/>
+      <circle cx="560" cy="58" r="5" fill="#5d7a3a"/><circle cx="560" cy="76" r="5" fill="#5d7a3a"/>
+      <line x1="560" y1="58" x2="560" y2="76" stroke="#5d7a3a"/>
+      <circle cx="680" cy="58" r="5" fill="#5d7a3a"/><circle cx="680" cy="76" r="5" fill="#5d7a3a"/><circle cx="680" cy="94" r="5" fill="#5d7a3a"/>
+      <line x1="680" y1="58" x2="680" y2="94" stroke="#5d7a3a"/>
+      <circle cx="800" cy="58" r="5" fill="#5d7a3a"/><circle cx="800" cy="76" r="5" fill="#5d7a3a"/><circle cx="800" cy="94" r="5" fill="#5d7a3a"/><circle cx="800" cy="126" r="5" fill="#5d7a3a"/>
+      <line x1="800" y1="58" x2="800" y2="126" stroke="#5d7a3a"/>
+    </g>
+    <text x="16" y="190" font-size="11" fill="#7d332e">one subject's visits straddle the line → memorisation</text>
+    <text x="456" y="190" font-size="11" fill="#3d5424">all visits of a subject stay on one side → honest estimate</text>
+  </g>
+</svg>
+</div>
+
+<figure>
+  <img src="defence/fig_leakage.svg" alt="Bar chart of ROC-AUC for random versus grouped splits and shuffled labels on ADNI and OASIS-2">
+  <figcaption><b>Figure 1 · What leakage buys you.</b> Same model, same data, different split. ADNI: 0.839 (random rows) versus 0.789 (subjects grouped); shuffled labels fall to 0.514, the sanity check that the pipeline is not reading the label. OASIS-2 repeats it (0.689 → 0.640), and adding follow-up CDR — the label itself — drives AUC to 0.951. Source: <code>leakage_demo.csv</code>.</figcaption>
+  <div class="figsplit">
+    <div><h5>What it shows</h5><ul><li>About five AUC points of the good-looking number is split artefact.</li><li>Every other result in this project uses the grouped split.</li><li>Shuffled labels near chance means no accidental target encoding.</li></ul></div>
+    <div><h5>What it does not show</h5><ul><li>That grouped estimates are unbiased — only that they are not inflated this way.</li><li>That performance transfers to another cohort.</li><li>That CDR as a feature is safe; it simply did not help once the split was fixed (0.634 vs 0.640).</li></ul></div>
+  </div>
+</figure>
+
+<p>The leakage claim is enforced, not just asserted: a unit test asserts no subject crosses the folds, and a second test feeds the detector a deliberately leaky split and asserts that it fires. The survival test set is guarded by a flag file and scored once.</p>
+
+<div class="callout">
+  <div class="label">Sentence to memorise</div>
+  <p>"I split by subject, not by row, because visits from one person share anatomy and scanner; when I compared the two splits, the random split gained about five AUC points for no clinical reason."</p>
+</div>
+</section>
+<section id="features">
+<h2>4 · Features: what the models see, and what they refuse to see</h2>
+<p>All three models are tabular. No pixels reach any model. That is deliberate (§13) and it is why every prediction can be decomposed exactly (§7).</p>
+
+<table>
+<thead><tr><th style="width:24%">Model</th><th class="num" style="width:8%">Features</th><th>Contents</th><th style="width:24%">Why this set</th></tr></thead>
+<tbody>
+<tr><td>Stage (<code>cross_sectional_adni_v3</code>)</td><td class="num">7</td><td>Hippocampus, ventricles, entorhinal (volume ÷ ICV), MMSE, age, sex, education</td><td>Everything measurable at one visit; no history required.</td></tr>
+<tr><td>Forward risk (<code>survival_adni_v1</code>)</td><td class="num">7</td><td>The same three normalized volumes (volume ÷ ICV × 1000), MMSE, age, sex, education — baseline only</td><td>At visit 1 there is no second visit to difference against.</td></tr>
+<tr><td>Interval head (<code>fusion_adni_v2</code>)</td><td class="num">16</td><td>Baseline volumes and MMSE, deltas, interval in years, rates per year, demographics</td><td>A judgement about change needs both ends of the interval.</td></tr>
+</tbody>
+</table>
+
+<h3>Why divide by ICV</h3>
+<p>Raw hippocampal volume is dominated by head size: a large person has a large hippocampus whether or not there is atrophy. Dividing by intracranial volume (ICV) turns the feature into a proportion of the skull, which is what "atrophy" means operationally. The sidecar records the exact scale, because the two models use different conventions (<code>volume / ICV</code> for stage, <code>volume / ICV × 1000</code> for survival) and the backend reads the scale from the sidecar instead of assuming one.</p>
+
+<h3>The feature-availability audit</h3>
+<p>Models trained on ADNI's FreeSurfer columns, but the app scores FastSurfer segmentation-only output. Before freezing the feature set, every feature was checked against what that pipeline actually produces:</p>
+<table>
+<thead><tr><th>Feature</th><th>Training source</th><th>Produced at inference?</th></tr></thead>
+<tbody>
+<tr><td>Hippocampus</td><td>ADNI FreeSurfer <code>ST29SV</code>/<code>ST88SV</code></td><td>Yes — sum of left and right hippocampus labels</td></tr>
+<tr><td>Ventricles</td><td><code>ST37SV</code>/<code>ST96SV</code></td><td>Yes — lateral ventricle labels</td></tr>
+<tr><td>Entorhinal</td><td>Cortical volume <code>ST24CV</code>/<code>ST83CV</code></td><td>Partly — a DKT-label voxel count, not a surface-based volume. Registered as a limitation.</td></tr>
+<tr><td>ICV</td><td><code>ST10CV</code></td><td><strong>No</strong> — segmentation-only mode writes MaskVol, not ICV. Handled by a documented proxy.</td></tr>
+</tbody>
+</table>
+
+<p>The audit changed the system rather than being filed away. Because ICV is absent, the app uses <code>ICV = -172,952.9 + 1.21161 × MaskVol</code>, fitted on 13 OASIS-2 scans against their recorded eTIV: Pearson r = 0.984, leave-one-out mean absolute error 3.12%, worst 9.42%, bias −7.75%. The API flags it as <code>icv_estimated</code> and flags extrapolation outside the fitted MaskVol range. Its effect on predictions was measured, not assumed (Figure 9).</p>
+
+<p>Missing values at inference are median-imputed inside the training pipeline, never fitted across the split. Robustness was measured by blanking values: blanking 30% of values drops ROC-AUC from 82.5% to 78.6%; sensitivity falls from 59.8% to 51.4% at the shipped threshold and from 87.5% to 84.9% at the sensitivity-targeted one — degraded, not collapsed. The table is regenerated from the shipped artifact as the mean of 20 random masks with training medians.</p>
+
+<div class="callout warn">
+  <div class="label">Volunteer this</div>
+  <p>"The training volumes are FreeSurfer-derived and the inference volumes are FastSurfer-derived. I did not measure the agreement between the two tools, because that requires FreeSurfer licences and hours per scan. I measured the sensitivity of the models to ICV and per-structure error instead — that bounds one part of the problem, not all of it."</p>
+</div>
+</section>
+<section id="models">
+<h2>5 · The three models, one at a time</h2>
+<p>For each model the useful structure is the same: the question, the target, the algorithm, why that algorithm, what was rejected, the measured result, and how it fails.</p>
+
+<h3>5.1 Stage model — "where is the patient now?"</h3>
+<table>
+<tbody>
+<tr><th style="width:20%">Target</th><td>Three classes from CDR global: Normal (0), MCI (0.5), Alzheimer's-consistent (≥1)</td></tr>
+<tr><th>Algorithm</th><td>XGBoost, 7 features, custom MCI class weight 1.5×, plain argmax decision rule, borderline flag when the top two probabilities are within 0.15</td></tr>
+<tr><th>Why XGBoost</th><td>Group-aware CV macro AUC-OVR 0.836 versus LightGBM 0.823. The margin is small; this is a point-estimate choice, not proof of superiority.</td></tr>
+<tr><th>Rejected</th><td>LightGBM (slightly lower CV); a decision-threshold override ("if p(MCI) ≥ t call it MCI") was built and evaluated, then shipped <em>disabled</em> because no validated operating point existed.</td></tr>
+<tr><th>Result</th><td>Held-out 1,951 visits: accuracy <strong>67.6%</strong>, macro-F1 0.670, macro-precision 0.690, macro-recall 0.659, macro-AUC-OVR <strong>0.849</strong>.</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="defence/fig_stage_confusion.svg" alt="Confusion matrix of the three-class stage model on 1,951 held-out visits">
+  <figcaption><b>Figure 2 · Stage confusion matrix.</b> Rows are the CDR-derived reference, columns the model's argmax. 460 Normal and 163 Alzheimer's-consistent visits are correct; the damage sits on the Normal side, where 296 visits are called MCI, and MCI splits 167 to Normal and 70 to Alzheimer's-consistent. Source: <code>cross_sectional_confusion_matrix.csv</code>.</figcaption>
+  <div class="figsplit">
+    <div><h5>What it shows</h5><ul><li>Accuracy is respectable because AD-consistent is easy; 296 Normal visits are pulled into MCI.</li><li>MCI is the hinge class, and the shipped class weight protects it at Normal's expense.</li></ul></div>
+    <div><h5>What it does not show</h5><ul><li>That errors are harmless: a healthy visit labelled MCI buys an unnecessary work-up.</li><li>That the probabilities are calibrated.</li></ul></div>
+  </div>
+</figure>
+
+<figure>
+  <img src="defence/fig_stage_recall.svg" alt="Per-class recall bars: Normal 60.9, MCI 74.6, Alzheimer's-consistent 62.2">
+  <figcaption><b>Figure 3 · Per-class recall.</b> The model finds <strong>74.6%</strong> of MCI visits but only 60.9% of Normal visits and 62.2% of Alzheimer's-consistent visits: the 1.5x MCI class weight buys MCI recall with Normal recall. Source: <code>cross_sectional_per_class_recall.csv</code>.</figcaption>
+</figure>
+
+<div class="callout warn">
+  <div class="label">The honest sentence about 67%</div>
+  <p>"Three-class accuracy is 67.6%, against a 47.8% majority-class baseline, with macro-AUC 0.849 as the fairer summary under imbalance. Per class the picture is uneven: MCI recall is 74.6% because the shipped model carries a 1.5x MCI class weight, and the price is Normal recall at 60.9% — 296 Normal visits are called MCI. So the failure mode is over-flagging, not missed MCI. I would not present this as a screening tool; I would present it as a decision aid whose errors are visible."</p>
+</div>
+
+<p>One more caveat to keep ready: the shipped stage artifact has <strong>no post-hoc calibrator</strong>. Calibration was examined during the ablation/calibration work, but what ships is the weighted XGBoost score. So the class probabilities should be read as relative scores, not as frequencies — unlike the interval head, which is wrapped in <code>CalibratedClassifierCV</code>.</p>
+
+<h3>5.1.1 · The v4 experiment: extra regions and an ordinal objective</h3>
+<p>The obvious challenge to a 67% stage model is "what if you add more brain regions, or model the stages as ordered?" Both were tested on the identical 9,756-visit cohort and the identical 80/20 subject-grouped split — the script rebuilds the cohort and asserts it, and the test subject set, match the saved split before fitting anything. Four arms: nominal (shipped configuration) or ordinal (two cumulative binary models, Normal vs {MCI, AD} then {Normal, MCI} vs AD) crossed with the 7 shipped features or those plus ten FreeSurfer thickness/volume measures from <code>UCSFFSX51</code>. Source: <code>stage_v4_experiment.csv</code>.</p>
+<table>
+<thead><tr><th>Arm</th><th>Objective</th><th>Features</th><th>Test accuracy</th><th>Macro-F1</th><th>MCI recall</th><th>CV accuracy</th></tr></thead>
+<tbody>
+<tr><td>Shipped artifact (benchmark)</td><td>nominal</td><td>7</td><td>67.61%</td><td>67.04</td><td><strong>74.6%</strong></td><td>—</td></tr>
+<tr><td>A · refit baseline</td><td>nominal</td><td>7</td><td>67.56%</td><td>66.99</td><td>73.1%</td><td>66.35 ± 1.08</td></tr>
+<tr><td>B · ordinal</td><td>ordinal</td><td>7</td><td>69.20%</td><td>68.45</td><td>65.27%</td><td>67.29 ± 0.75</td></tr>
+<tr><td>C · ordinal + regions</td><td>ordinal</td><td>18</td><td><strong>69.40%</strong></td><td>68.35</td><td>65.81%</td><td>67.62 ± 1.03</td></tr>
+<tr><td>D · nominal + regions</td><td>nominal</td><td>18</td><td>67.76%</td><td>67.11</td><td>73.53%</td><td>67.24 ± 0.96</td></tr>
+</tbody>
+</table>
+<p>Read it as two separate findings. The <strong>ordinal objective</strong> is a genuine trade, not a free gain: 1.6 to 1.8 test-accuracy points (69.20–69.40% against the 67.56% refit) bought with 7.7 to 9.3 points of MCI recall (65.27–65.81% against 73.1%), because an ordered model stops protecting the boundary class. The CV gap is 0.9 to 1.3 points, roughly one fold's spread, so even this trade is not firmly established. The <strong>extra regions</strong> are a different story.</p>
+
+<div class="callout warn">
+  <div class="label">The extra-region arms proved nothing</div>
+  <p>Only <strong>16.8%</strong> of the cohort (1,638 of 9,756 visits) has the <code>UCSFFSX51</code> region measures, so C and D were fitted with train-median imputation plus an availability indicator. Adding the ten regions moved test accuracy by 0.20 points (ordinal, 69.20 → 69.40) and 0.20 points (nominal, 67.56 → 67.76) — inside the ±1-point fold spread, i.e. indistinguishable from noise. Scored only on the 346 test visits where the regions were actually measured, every arm falls to 62–64% and the ordering reverses (A 64.2%, B 63.6%, C 63.0%, D 62.4%), because that subset is not the cohort. At 17% coverage these arms cannot answer whether entorhinal, inferior-temporal, fusiform or amygdala measures help. Answering it needs the full-coverage FreeSurfer tables joined into the cohort, not imputation.</p>
+</div>
+
+<p>Nothing here reaches 80%. No arm passes 69.40% test accuracy, and the ceiling is set by MCI: correcting all 237 misclassified MCI visits in the shipped artifact while leaving every other row unchanged would give 79.8%. So the honest statement is that the current feature set and labels have been taken about as far as they go, and the next gain has to come from new inputs — full-coverage FreeSurfer regions, ADAS-Cog/FAQ, APOE — not from a different objective or a different hyper-parameter.</p>
+
+<h3>5.2 Forward risk — "what happens next?"</h3>
+<table>
+<tbody>
+<tr><th style="width:20%">Target</th><td>Time from the baseline visit to the first CDR global increase, right-censored at the last visit with a CDR</td></tr>
+<tr><th>Cohort</th><td>2,150 subjects, 779 events (36.2%), 446 held out; one row per subject, baseline features only; subjects already at CDR ≥ 3 dropped (they cannot increase); visits under 30 days after baseline do not count as follow-up</td></tr>
+<tr><th>Algorithm</th><td>Cox proportional hazards with ridge penalty (α = 10) on standardized features; risk at horizon h is <code>1 − S(h)</code></td></tr>
+<tr><th>Why CoxPH</th><td>It tied the two flexible alternatives on cross-validated C-index (0.738 versus 0.739 Random Survival Forest and 0.740 GradientBoostingSurvival), so the simpler, linear, exactly decomposable model wins. Its coefficients are readable and stable with 779 events.</td></tr>
+<tr><th>Rejected</th><td>Random Survival Forest and GradientBoostingSurvival (no CV gain, less interpretable); a fixed-horizon logistic regression (throws away censored follow-up and needs one model per horizon).</td></tr>
+<tr><th>Result</th><td>CV C-index 0.738 ± 0.028; held-out C-index <strong>0.781</strong> (95% CI 0.748–0.817); time-dependent AUC 0.848 / 0.820 / 0.868; Brier skill 0.117 / 0.183 / 0.366 at 1 / 2 / 3 years.</td></tr>
+</tbody>
+</table>
+
+<p>The seven coefficients, in schema order (hippocampus, ventricles, entorhinal, MMSE, age, sex, education), are <code>[-0.2786, 0.1558, -0.1772, -0.5386, 0.0116, 0.0912, -0.0291]</code>. Negative means lower hazard: larger hippocampus and entorhinal volumes and higher MMSE all lower the risk; larger ventricles and older age raise it. These are associations on standardized features, not causal effects. Source: <code>survival_coefficients.csv</code>, exported from the shipped artifact.</p>
+
+<figure>
+  <img src="defence/fig_survival.svg" alt="Left: CV C-index for three survival models. Right: test time-dependent AUC and Brier skill at 1, 2, 3 years">
+  <figcaption><b>Figure 4 · Survival model selection and held-out performance.</b> Left: the three candidates are within 0.002 C-index on CV, which is why the simplest was chosen. Right: held-out discrimination rises with horizon while Brier skill — improvement over a Kaplan–Meier baseline — is strongest at three years. Sources: <code>survival_cv_summary.csv</code>, <code>survival_test_results.csv</code>.</figcaption>
+</figure>
+
+<h4>How to read these numbers without overclaiming</h4>
+<ul>
+  <li><strong>C-index</strong> is the probability that, for a random pair where one progresses first, the model ranks that patient as higher risk. 0.5 is chance, 1.0 is perfect ordering. 0.781 is moderate discrimination, in line with published MCI survival models but not exceptional.</li>
+  <li><strong>Brier skill</strong> compares squared error against a Kaplan–Meier estimate that ignores covariates. Positive is better than knowing only the cohort average; 0.366 at three years is a substantial improvement, 0.117 at one year is modest because few events accrue early.</li>
+  <li>None of this is accuracy, and none of it is clinical utility. A risk score can rank well and still not change a decision.</li>
+</ul>
+
+<div class="callout warn">
+  <div class="label">A gap you should name before they do</div>
+  <p>"I did not test the proportional-hazards assumption. With 779 events and seven features it is plausible, but I have not shown it, and a Schoenfeld residual check is the obvious next step."</p>
+</div>
+</section>
+<h3>5.3 Interval head — "what changed since baseline?"</h3>
+<p>This is the model that caused the most careful thinking in the project, because its label is easy to misread as a forecast. It is not one.</p>
+
+<table>
+<tbody>
+<tr><th style="width:20%">Target</th><td>Binary: did the CDR global increase between this baseline visit and this follow-up visit? 20.7% of held-out pairs are positive (184 of 888)</td></tr>
+<tr><th>Algorithm</th><td>LightGBM wrapped in 5-fold <code>CalibratedClassifierCV</code>, 16 features, threshold read from the artifact schema</td></tr>
+<tr><th>Why LightGBM</th><td>CV ROC-AUC 0.779 versus XGBoost 0.788 on the same subject-grouped folds — XGBoost 0.9 points higher, which is inside the ±3-point fold-to-fold spread. I shipped LightGBM and calibrated it: a stack decision rather than a performance one, and calibration is what matters because the app displays the probability. Source: <code>fusion_adni_model_selection.csv</code>, re-scored at the recorded settings.</td></tr>
+<tr><th>Rejected</th><td>XGBoost (0.9 CV points higher, inside fold noise); using the model as the forward risk (rejected on label timing, see below); using a 0.5 cutoff (rejected: threshold tuned on validation folds, then frozen)</td></tr>
+<tr><th>Result</th><td>Held-out ROC-AUC <strong>82.5%</strong>; at the shipped threshold 0.2664: precision <strong>52.1%</strong>, sensitivity <strong>59.8%</strong>, specificity <strong>85.7%</strong>, accuracy 80.3%, F1 55.7%</td></tr>
+</tbody>
+</table>
+
+<h4>Why it is not a forecast — the argument in one paragraph</h4>
+<p>The label is "a CDR increase happened between these two visits". That sentence cannot be evaluated until the second visit exists, so the model is learning to recognise realised change, not to predict future change. Serving it as "risk of conversion in the next year" would leak the outcome and answer the wrong question. The project therefore exposes it as <code>interval_progression</code>, with a <code>definition</code> field that says "retrospective … not a forecast", the threshold and its source, and no forward language anywhere in the payload. The forward question is answered by the survival model, separately.</p>
+
+<p>Why keep it at all? Because "has this patient changed since last time?" is a real clinical question, and the alternative models cannot answer it: the stage model looks at one visit, and the survival model looks forward from one visit. Dropping it would leave the clinician to difference the numbers by hand. Keeping it, labelled honestly, is more useful than either extreme.</p>
+
+<h4>Thresholds: where 0.2664 comes from</h4>
+<p>Three thresholds are stored in the artifact: <code>default_0.5</code>, <code>f1_tuned</code> (0.2663968913968914) and <code>sensitivity_targeted_85pct</code> (0.12226177938003932). They were chosen on validation folds during development; the test set was scored once afterwards. The shipped value is <code>f1_tuned</code>, and every API response reports the number and the string "f1_tuned (saved with the artifact)". This matters because a threshold is a clinical choice disguised as a technical detail: at 0.5 the model is quiet and precise, at 0.12 it flags almost everyone.</p>
+
+<table>
+<thead><tr><th>Threshold</th><th class="num">Precision</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">Accuracy</th><th class="num">F1</th></tr></thead>
+<tbody>
+<tr><td>0.5 (default)</td><td class="num">70.5%</td><td class="num">42.9%</td><td class="num">95.3%</td><td class="num">84.5%</td><td class="num">53.4%</td></tr>
+<tr><td><strong>0.2664 (shipped)</strong></td><td class="num"><strong>52.1%</strong></td><td class="num"><strong>59.8%</strong></td><td class="num"><strong>85.7%</strong></td><td class="num">80.3%</td><td class="num">55.7%</td></tr>
+<tr><td>0.1223 (sensitivity-targeted)</td><td class="num">32.7%</td><td class="num">87.5%</td><td class="num">52.8%</td><td class="num">60.0%</td><td class="num">47.6%</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+  <div class="label">The number that will be attacked</div>
+  <p>"At the shipped threshold, precision is 52.1%: about half of the intervals the model flags did not actually contain a CDR increase. I chose it because F1 was tuned on validation folds, not because 52% is clinically adequate. If a clinician would rather miss fewer cases, the sensitivity-targeted threshold gives 87.5% sensitivity at 32.7% precision. I expose the choice instead of hiding it."</p>
+</div>
+
+<p>Three supporting analyses are worth knowing. First, fairness by recorded sex at the sensitivity-targeted threshold: ROC-AUC 79.8% (n = 520, 111 positive) versus 86.2% (n = 368, 73 positive) — a 6.4-point gap that was measured but not corrected, and the groups are small. Second, a baseline-only signal check with identical folds and LightGBM settings: the seven baseline features reach CV AUC 60.7% and test AUC 65.1%, against 77.9% and 82.5% for the full 16-feature model — and that 77.9% is the same number as the model-selection row, because both now use one configuration — most of the discriminative signal lives in the change features, and the model cannot be repurposed as a baseline risk score. Third, missingness: blanking 30% of values drops AUC 82.5% → 78.6% and sensitivity 59.8% → 51.4% at the shipped threshold (87.5% → 84.9% at the sensitivity-targeted one; 20 random masks, training medians). All three are secondary tables, regenerated from the shipped artifact and reported as they are.</p>
+
+<section id="results">
+<h2>6 · Reading the figures</h2>
+<p>Six figures carry the quantitative argument. For each one, know what it shows and — more importantly — what it does <em>not</em> show. That second column is what separates a defence from a sales pitch.</p>
+
+<figure>
+  <img src="defence/fig_roc.svg" alt="ROC curve for the interval head with three operating points marked">
+  <figcaption><b>Figure 5 · ROC and operating points.</b> The curve is threshold-free discrimination (AUC 82.5%). The three dots are the stored thresholds: 0.5 sits high on specificity, 0.2664 is the shipped compromise, 0.1223 buys sensitivity at the cost of many false alarms. Source: shipped artifact scored on <code>adni_test.csv</code>.</figcaption>
+  <div class="figsplit">
+    <div><h5>What it shows</h5><ul><li>The model ranks better than chance across the whole range.</li><li>A single threshold is a point on this curve, not a property of the model.</li></ul></div>
+    <div><h5>What it does not show</h5><ul><li>Calibration — a curve can be well ranked and badly scaled.</li><li>Anything about clinical consequences of each error type.</li></ul></div>
+  </div>
+</figure>
+
+<figure>
+  <img src="defence/fig_thresholds.svg" alt="Sensitivity, specificity and precision plotted against decision threshold with three thresholds marked">
+  <figcaption><b>Figure 6 · The threshold trade-off.</b> As the threshold falls, sensitivity rises and precision falls; specificity is the mirror of sensitivity. The shipped threshold is the vertical solid line. Source: same 888 held-out pairs.</figcaption>
+  <div class="figsplit">
+    <div><h5>What it shows</h5><ul><li>There is no threshold that maximises everything; the choice encodes a clinical preference.</li><li>0.2664 is balanced on F1, not on cost.</li></ul></div>
+    <div><h5>What it does not show</h5><ul><li>Where the clinically optimal point is — that requires a decision analysis or a trial.</li><li>How the curves would shift at a different disease prevalence.</li></ul></div>
+  </div>
+</figure>
+
+<figure>
+  <img src="defence/fig_fusion_confusion.svg" alt="Confusion matrix of the interval head at threshold 0.2664">
+  <figcaption><b>Figure 7 · Interval head at the shipped threshold.</b> 110 true positives, 101 false alarms, 603 correctly cleared, 74 missed intervals. Row percentages make the asymmetry explicit: it catches 59.8% of real intervals but flags 14.3% of stable ones. Source: <code>fusion_adni_operating_point.csv</code>.</figcaption>
+</figure>
+</section>
+<figure>
+  <img src="defence/fig_ablation.svg" alt="Ablation ladder: ROC-AUC rises from MMSE-only to demographics to volumes to deltas">
+  <figcaption><b>Figure 8 · Ablation ladder.</b> Adding features in blocks, with 95% bootstrap CIs. For logistic regression: MMSE alone 0.616; plus demographics 0.620 (Δ 0.004, CI crosses zero); plus baseline volumes 0.658 (Δ 0.038, CI 0.011–0.068); plus deltas, rates and interval 0.807 (Δ 0.149, CI 0.118–0.179). The GBM shows the same shape (0.592 → 0.590 → 0.611 → 0.785). Source: <code>ablation_ladder.csv</code>.</figcaption>
+  <div class="figsplit">
+    <div><h5>What it shows</h5><ul><li>Volumes add a small but statistically clear increment.</li><li>Demographics add nothing measurable on their own.</li><li>The change features dominate — which is expected, because this is the pair model and its label <em>is</em> change.</li></ul></div>
+    <div><h5>What it does not show</h5><ul><li>That the same ordering holds for the forward risk model, which has no deltas.</li><li>That the volume increment is clinically meaningful rather than statistically detectable.</li></ul></div>
+  </div>
+</figure>
+
+<figure>
+  <img src="defence/fig_icv.svg" alt="Stage predictions changed and macro-AUC lost as random ICV error increases">
+  <figcaption><b>Figure 9 · Sensitivity to ICV error.</b> Held-out rows were rescored, not retrained, after perturbing ICV. At 9.4% random error — the worst leave-one-out error of the proxy — 7.5% of stage predictions change and macro-AUC loses about 0.007. Systematic ±10% bias costs up to 3.4 accuracy points. Source: <code>icv_sensitivity_cross.csv</code>.</figcaption>
+  <div class="figsplit">
+    <div><h5>What it shows</h5><ul><li>The stage model is fairly robust to ICV noise of the size the proxy produces.</li><li>Per-structure error is worse: hippocampus −20% costs 8.8 accuracy points (<code>structure_offsets_cross.csv</code>).</li></ul></div>
+    <div><h5>What it does not show</h5><ul><li>That FastSurfer volumes match FreeSurfer volumes — this perturbs numbers, it does not compare pipelines.</li><li>Anything about systematic differences in the entorhinal definition.</li></ul></div>
+  </div>
+</figure>
+
+<section id="shap">
+<h2>7 · Explainability: exact, but not causal</h2>
+<p>The explanation is not a separate dashboard bolted on afterwards; it is computed with the prediction and stored with it. The technique is TreeSHAP for the tree models and the linear contribution for CoxPH.</p>
+
+<h3>What SHAP actually is</h3>
+<p>Shapley values come from cooperative game theory. The "game" is the prediction, the "players" are the features, and the value assigned to a feature is its average marginal contribution across all orders in which features could be added. For tree ensembles, TreeSHAP computes this exactly and efficiently rather than by sampling. Two properties make it usable in a clinical interface:</p>
+<ul>
+  <li><strong>Additivity:</strong> the contributions plus the base value reconstruct the model output exactly. There is no approximation gap to explain away.</li>
+  <li><strong>Local:</strong> each visit gets its own decomposition, not a global importance chart pretending to be an explanation.</li>
+</ul>
+
+<h3>How the three models are explained</h3>
+<table>
+<thead><tr><th>Model</th><th>Method</th><th>What the number means</th></tr></thead>
+<tbody>
+<tr><td>Stage</td><td>Exact TreeSHAP on the XGBoost model</td><td>Contribution of each feature to each class logit, plus the base value</td></tr>
+<tr><td>Forward risk</td><td>CoxPH linear contributions on standardized features</td><td>Coefficient × standardized value: contribution to the log hazard</td></tr>
+<tr><td>Interval head</td><td>TreeSHAP averaged over the 5 calibration folds</td><td>Contribution to the log-odds of realised interval change</td></tr>
+<tr><td>Change since baseline</td><td>Difference between the risk contributions at the two visits</td><td>Which feature moved the risk most between visits</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="defence/fig_stage_shap.png" alt="Bar chart of mean absolute SHAP values per feature for each stage class">
+  <figcaption><b>Figure 10 · Stage model global attribution.</b> Mean absolute SHAP by class. MMSE dominates (1.01 overall), then hippocampal volume (0.39), entorhinal volume (0.15), ventricular volume (0.13) and age (0.13). This describes what the model uses, not what causes Alzheimer's. Source: <code>cross_sectional_shap_importance.csv</code>.</figcaption>
+</figure>
+
+<figure>
+  <img src="defence/fig_fusion_shap.png" alt="Bar chart of mean absolute SHAP for interval head features">
+  <figcaption><b>Figure 11 · Interval head global attribution.</b> MMSE change (0.53) and ventricular change (0.39) dominate, followed by hippocampal change (0.24) and baseline MMSE (0.23). Baseline volumes matter less than their change — which is what a model of interval change should look like. Source: <code>fusion_adni_shap_importance.csv</code>.</figcaption>
+</figure>
+
+<p><p>A real per-pair example makes this concrete. For held-out pair RID 814 the interval head returned 27.6%, and the largest contributions were hippocampal change since baseline +0.875, baseline MMSE +0.721, ventricular change −0.597, and baseline ventricular volume +0.393. The negative ventricular term pushed against progression because that patient's ventricles did not expand over the interval. These are log-odds contributions, not percentages, and they are specific to that pair. Source: <code>fusion_example_attribution.csv</code>.</p>
+
+<div class="callout warn">
+  <div class="label">The question you must not fumble</div>
+  <p><em>"Does SHAP tell us what causes progression?"</em> — No. SHAP explains the model's output, given correlations in the data. The three volumes are correlated with each other and with ICV, so credit is split arbitrarily among them; a feature can receive a large contribution because it is a proxy for another. Saying "the model relied on X" is defensible; saying "X drives Alzheimer's" is not.</p>
+</div>
+</section>
+<section id="system">
+<h2>8 · The system around the models</h2>
+<p>The models are the interesting part scientifically; the system is the part that makes them usable and auditable. It is deliberately small: one Python service, one worker, one relational database, no microservices.</p>
+
+<table>
+<thead><tr><th style="width:22%">Layer</th><th style="width:26%">Choice</th><th>Why, and what was rejected</th></tr></thead>
+<tbody>
+<tr><td>API</td><td>FastAPI + SQLAlchemy</td><td>Same language as the scoring code, so the feature contract is shared rather than reimplemented.</td></tr>
+<tr><td>Database</td><td>PostgreSQL with JSONB for explanations</td><td>Relational history (patient → visit → prediction) with flexible explanation payloads. MongoDB was rejected: the data is relational and small.</td></tr>
+<tr><td>Jobs</td><td>Postgres job table, <code>FOR UPDATE SKIP LOCKED</code>, polling worker</td><td>At this scale a broker is unnecessary. Redis and Celery were rejected as extra infrastructure with no benefit.</td></tr>
+<tr><td>Extraction</td><td>FastSurfer container, segmentation-only, in the worker</td><td>Runs minutes per scan, so never in the request path. FreeSurfer is the offline reference, not the runtime tool.</td></tr>
+</tbody>
+</table>
+
+<div class="svgwrap">
+<svg viewBox="0 0 940 330" role="img" aria-label="Architecture: browser to API to database and worker to models and storage">
+  <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5d6b7a"/></marker></defs>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#1f3b57">
+    <rect x="20" y="120" width="150" height="70" rx="6" fill="#eef3f8" stroke="#2f6690"/>
+    <text x="95" y="148" text-anchor="middle" font-weight="600">Clinician UI</text>
+    <text x="95" y="166" text-anchor="middle" font-size="10.5" fill="#41566b">upload · review · history</text>
+
+    <rect x="235" y="100" width="200" height="110" rx="6" fill="#ffffff" stroke="#2f6690"/>
+    <text x="335" y="126" text-anchor="middle" font-weight="600">FastAPI</text>
+    <text x="335" y="145" text-anchor="middle" font-size="10.5" fill="#41566b">auth · validation · visits</text>
+    <text x="335" y="161" text-anchor="middle" font-size="10.5" fill="#41566b">predictions · review · overlay</text>
+    <text x="335" y="177" text-anchor="middle" font-size="10.5" fill="#41566b">enqueue extraction job</text>
+
+    <rect x="500" y="40" width="180" height="90" rx="6" fill="#f6f8f2" stroke="#5d7a3a"/>
+    <text x="590" y="66" text-anchor="middle" font-weight="600">PostgreSQL</text>
+    <text x="590" y="84" text-anchor="middle" font-size="10.5" fill="#41566b">patients · visits · features</text>
+    <text x="590" y="100" text-anchor="middle" font-size="10.5" fill="#41566b">predictions · jobs (JSONB)</text>
+
+    <rect x="500" y="180" width="180" height="100" rx="6" fill="#faf5f4" stroke="#a4453f"/>
+    <text x="590" y="206" text-anchor="middle" font-weight="600">Worker</text>
+    <text x="590" y="224" text-anchor="middle" font-size="10.5" fill="#41566b">dcm2niix → FastSurfer</text>
+    <text x="590" y="240" text-anchor="middle" font-size="10.5" fill="#41566b">volumes → overlay → score</text>
+    <text x="590" y="256" text-anchor="middle" font-size="10.5" fill="#41566b">store prediction</text>
+
+    <rect x="750" y="180" width="170" height="100" rx="6" fill="#ffffff" stroke="#8a6a1f"/>
+    <text x="835" y="206" text-anchor="middle" font-weight="600">Model artifacts</text>
+    <text x="835" y="224" text-anchor="middle" font-size="10.5" fill="#41566b">stage · survival · interval</text>
+    <text x="835" y="240" text-anchor="middle" font-size="10.5" fill="#41566b">+ schema sidecars</text>
+    <text x="835" y="256" text-anchor="middle" font-size="10.5" fill="#41566b">+ ICV proxy · percentiles</text>
+
+    <g stroke="#5d6b7a" stroke-width="1.6" marker-end="url(#a2)" fill="none">
+      <path d="M170,155 L225,155"/>
+      <path d="M435,140 L490,105"/>
+      <path d="M435,175 L490,220"/>
+      <path d="M680,220 L740,220"/>
+      <path d="M590,180 L590,140"/>
+    </g>
+    <text x="180" y="148" font-size="10" fill="#5d6b7a">HTTPS</text>
+    <text x="600" y="160" font-size="10" fill="#5d6b7a">poll</text>
+  </g>
+</svg>
+</div>
+
+<h3>The scoring contract</h3>
+<p>The seam most likely to break silently is between training and inference. It is made explicit in three ways:</p>
+<ul>
+  <li>Each artifact has a JSON sidecar with feature names, order, units and training ranges.</li>
+  <li>The service validates the incoming vector against that sidecar and fails loudly on mismatch rather than scoring a mis-ordered vector.</li>
+  <li>The volume scale (<code>volume / ICV</code> versus <code>volume / ICV × 1000</code>) is read from the sidecar, not assumed.</li>
+</ul>
+
+<h3>Baseline visits and review gating</h3>
+<p>Two product rules are baked into the database and enforced in tests. First, a baseline visit returns stage only: no risk and no interval judgement, with the reason stated in the payload, because there is no prior visit. Second, every prediction starts as <code>pending</code>; clinician agreement moves it to <code>approved</code>, disagreement to <code>changed</code>, uncertainty to <code>flagged</code>, and re-analysis resets it to <code>pending</code>. The model's original number is never overwritten — the review records what a human decided about it.</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 860 130" role="img" aria-label="Prediction review states: pending to approved, changed or flagged; re-analysis returns to pending">
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#1f3b57">
+    <rect x="20" y="45" width="130" height="44" rx="22" fill="#fbf5e6" stroke="#8a6a1f"/>
+    <text x="85" y="72" text-anchor="middle" font-weight="600">pending</text>
+    <rect x="360" y="10" width="150" height="40" rx="20" fill="#eff5e9" stroke="#5d7a3a"/>
+    <text x="435" y="35" text-anchor="middle" font-weight="600">approved</text>
+    <rect x="360" y="58" width="150" height="40" rx="20" fill="#fbeeed" stroke="#a4453f"/>
+    <text x="435" y="83" text-anchor="middle" font-weight="600">changed</text>
+    <rect x="360" y="106" width="150" height="40" rx="20" fill="#eef3f8" stroke="#2f6690"/>
+    <text x="435" y="131" text-anchor="middle" font-weight="600">flagged</text>
+    <g stroke="#5d6b7a" stroke-width="1.5" fill="none">
+      <path d="M150,67 L350,32"/><path d="M150,67 L350,78"/><path d="M150,67 L350,122"/>
+      <path d="M435,50 L435,56" stroke-dasharray="2 2"/>
+    </g>
+    <g font-size="10.5" fill="#5d6b7a">
+      <text x="185" y="30">clinician agrees</text>
+      <text x="185" y="72">clinician disagrees</text>
+      <text x="185" y="128">clinician unsure</text>
+      <text x="530" y="80">re-analysis sends any state</text>
+      <text x="530" y="96">back to pending</text>
+    </g>
+  </g>
+</svg>
+</div>
+
+<h3>Refusing bad input</h3>
+<p>Validation is not an afterthought; it is the part that prevents a confident prediction on nonsense. Flat JPEG/PNG images are rejected outright with an offer of manual volume entry — there is no fallback model. Zipped DICOM is converted by <code>dcm2niix</code> in the worker and the result is checked to be a 3D volume. Age outside the training range, volumes outside the training distribution, or a missing ICV produce a flag or a refusal, never a silent score. Extraction failure marks the visit failed and offers manual entry.</p>
+
+<h3>The overlay</h3>
+<figure>
+  <img src="defence/fig_overlay_synthetic.png" alt="Six-panel synthetic brain overlay with hippocampus and ventricle masks">
+  <figcaption><b>Figure 12 · ROI overlay, synthetic phantom.</b> The production renderer draws coronal, axial and sagittal panels with structure masks, contours, orientation markers and measured volumes. This particular image is generated from a synthetic phantom and is watermarked "SYNTHETIC PHANTOM — NOT A BRAIN SCAN"; no real FastSurfer segmentation exists on this machine. Source: <code>overlay_demo_synthetic.png</code>.</figcaption>
+</figure>
+
+<figure>
+  <img src="defence/fig_t1.png" alt="Single T1-weighted MRI slice">
+  <figcaption><b>Figure 13 · A real T1 slice used for pipeline testing.</b> Not a case from the study; it is the scan used to exercise the NIfTI path. Source: <code>real_t1_slice.png</code>.</figcaption>
+</figure>
+
+<div class="callout warn">
+  <div class="label">Do not let this slide</div>
+  <p>If the panel asks to see the overlay on a real patient, the honest answer is: "The renderer is implemented and unit-tested on NIfTI inputs, but I could not run FastSurfer on a real scan in this environment, so the demo image is a watermarked synthetic phantom." Showing the synthetic image without that sentence would be the fastest way to lose credibility.</p>
+</div>
+
+<h3>What is tested, and what is not</h3>
+<table>
+<thead><tr><th>Covered</th><th>Not covered</th></tr></thead>
+<tbody>
+<tr><td>122 automated tests: 69 backend (API, worker, scoring, review, overlay serving, migrations) and 53 ML (features, labels, splits, overlay, agreement).</td><td>PostgreSQL itself — tests run on SQLite, so <code>SKIP LOCKED</code> and JSONB behaviour are untested.</td></tr>
+<tr><td>Migrations 0001–0005, applied to a fresh database.</td><td>A GPU FastSurfer run inside the worker container.</td></tr>
+<tr><td>Baseline gating, review transitions, rejection of flat images, schema mismatch.</td><td>End-to-end latency under real uploads, and any frontend, which does not exist yet.</td></tr>
+</tbody>
+</table>
+
+<p>The API surface is small: create patient, add visit (manual or scan), poll job status, fetch visit detail with predictions and explanations, submit a review, fetch the overlay, and re-analyse. There is no frontend, no PDF export and no deployed Postgres instance yet; the backend was verified against SQLite. Say that plainly if asked what is finished.</p>
+</section>
+<section id="limits">
+<h2>9 · Limitations, stated before they are found</h2>
+<p>Each of these is a real gap, not a formality. For each one, know the consequence and the fix.</p>
+
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:26%">Limitation</th><th style="width:36%">Why it matters</th><th>What would fix it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>The interval head is retrospective</td><td>Its label needs the follow-up to exist, so it cannot forecast. Using it as a risk score would leak the outcome.</td><td>Keep it labelled as interval judgement, or train a genuinely forward pair model with a future-only label.</td></tr>
+<tr><td>2</td><td>ICV is estimated from MaskVol</td><td>The proxy is calibrated on 13 OASIS-2 scans against eTIV, not against FreeSurfer ICV; ADNI models were trained on FreeSurfer ICV, so the equivalence is assumed.</td><td>Add ICV to the segmentation step, or calibrate the proxy against paired FreeSurfer ICV on ADNI scans.</td></tr>
+<tr><td>3</td><td>FastSurfer versus FreeSurfer agreement is unmeasured</td><td>Training volumes come from one pipeline, inference volumes from another; a systematic bias would shift every prediction.</td><td>The planned Bland–Altman study: 10–15 scans through both tools, report bias, limits of agreement, and rescore.</td></tr>
+<tr><td>4</td><td>Entorhinal is a DKT voxel count at inference</td><td>It is not the same quantity as ADNI's surface-based cortical volume, so that feature is quietly different at deployment.</td><td>Surface-based parcellation in the runtime pipeline, or retrain without entorhinal and accept the loss.</td></tr>
+<tr><td>5</td><td>No external cohort</td><td>All performance numbers are ADNI-internal. A different scanner, protocol or population may shift them substantially.</td><td>External validation on an independent cohort, reported without retuning.</td></tr>
+<tr><td>6</td><td>Small event counts and wide intervals</td><td>779 events support seven coefficients comfortably, but the OASIS-2 baseline has 37 converters and its CIs span roughly 60–80 AUC.</td><td>Report CIs everywhere (done), avoid model-ranking claims, pool cohorts where defensible.</td></tr>
+<tr><td>7</td><td>No calibration guarantee on the stage model</td><td>The app shows class probabilities from an uncalibrated weighted XGBoost. They rank well but may not be frequencies.</td><td>Fit isotonic or Platt calibration inside the training folds and re-export.</td></tr>
+<tr><td>8</td><td>No clinical utility study</td><td>Discrimination is not benefit. Nobody has shown that showing these numbers changes a decision or improves an outcome.</td><td>Decision-curve analysis, then a prospective or silent-mode trial with pre-registered endpoints.</td></tr>
+<tr><td>9</td><td>Fairness measured thinly</td><td>Only recorded sex was examined (AUC 79.8 versus 86.2 at the sensitivity-targeted threshold); no race/ethnicity, scanner or site audit.</td><td>Site-stratified and demographic audits, with sample sizes reported.</td></tr>
+<tr><td>10</td><td>Engineering incomplete</td><td>No frontend, no PDF report, no Postgres deployment, no container run of FastSurfer; tests use SQLite.</td><td>Finish the UI, run compose with Postgres, add an integration test against the container.</td></tr>
+<tr><td>11</td><td>Proportional hazards untested</td><td>If hazards are non-proportional, the Cox coefficients and risks are misspecified at some horizons.</td><td>Schoenfeld residuals and a stratified or time-varying model if they fail.</td></tr>
+</tbody>
+</table>
+
+<div class="callout ok">
+  <div class="label">Frame this correctly</div>
+  <p>None of these makes the work invalid; they make it a research prototype with a measured evidence base. The failure mode is claiming a finished clinical product. The correct framing is: "I built and measured the modelling and the serving path; I have not validated it clinically."</p>
+</div>
+</section>
+
+<section id="qa">
+<h2>10 · Likely questions, with answers you can defend</h2>
+<p>Open each one, read the answer aloud once, then close it. The goal is not memorising prose but knowing which number and which caveat belongs to which question.</p>
+
+<details>
+<summary>Why not use a deep learning model on the MRI directly?</summary>
+<p>Three reasons, in order of weight. First, the cohort is small for 3D CNNs — a few thousand visits with a few hundred events — so a network would be data-starved relative to its capacity. Second, slice-level splits leak between neighbouring slices from the same scan, which is exactly the failure the leakage demonstration quantifies; avoiding it needs careful volume-level grouping. Third, the clinical requirement is an explanation per patient, and exact TreeSHAP on tabular features is far easier to defend than Grad-CAM on a convolutional feature map. The 2D fallback was descoped for the same reasons and documented as future work.</p>
+</details>
+
+<details>
+<summary>67% accuracy sounds low. Is the model actually any good?</summary>
+<p>For three classes with a 47.8% majority baseline, 67.6% is a substantial gain, and macro-AUC is 0.849, which is the fairer summary under imbalance. The per-class picture is uneven rather than simply weak: the shipped 1.5x MCI class weight gives MCI recall 74.6%, and pays for it with Normal recall 60.9% — 296 Normal visits are labelled MCI. So the failure mode is over-flagging a healthy visit, not missing a sick one, which is the safer direction but still a real cost (unnecessary work-ups, and an MCI prevalence estimate that is too high). That is why I describe this as a decision aid rather than a diagnostic. I would not defend 67% as "good enough"; I would defend it as honestly measured and clearly bounded.</p>
+</details>
+
+<details>
+<summary>Why is Normal recall the weakest class?</summary>
+<p>Because of an explicit choice, not an accident. The shipped model carries a 1.5x sample weight on MCI, which pushes the decision boundary towards MCI: it finds 74.6% of MCI visits but calls 296 Normal visits MCI, so Normal recall is 60.9%. MCI contributes too — it is the boundary class, CDR 0.5 is heterogeneous, and 167 MCI visits are still called Normal and 70 Alzheimer's-consistent. Rebalancing is possible (drop the weight, or move the MCI threshold), and the v4 arms show what it buys: about +1.6 accuracy points on the test set at 8–9 points of MCI recall. I did not adopt either because no validated operating point justified it, which is also why the threshold override ships disabled.</p>
+</details>
+
+<details>
+<summary>Is a C-index of 0.781 good?</summary>
+<p>It is moderate and believable. C-index 0.5 is chance, 1.0 is perfect ordering. Published MCI-to-AD survival models often report 0.75–0.85 on internal validation, so this sits inside the expected band — not a breakthrough, and not suspiciously high either. What makes it credible is the process: 779 events, subject-level split, one scoring pass, bootstrap CI 0.748–0.817. What it does not tell you is whether the absolute risks are right, which is why Brier skill is reported alongside.</p>
+</details>
+
+<details>
+<summary>What is the difference between AUC and C-index? Why not just report accuracy?</summary>
+<p>AUC asks whether a binary classifier ranks a positive above a negative. The C-index asks the same ranking question but accounts for censoring: among pairs where one subject is known to have progressed first, how often does the model rank that subject higher? Accuracy needs a threshold and a fixed horizon, and it throws away the time information, so it is the wrong summary for a survival target. For the stage model, accuracy is appropriate but incomplete, which is why macro-F1 and per-class recall are reported too.</p>
+</details>
+
+<details>
+<summary>How do you know you have not leaked the outcome?</summary>
+<p>Four checks. CDR is excluded from every feature set, because it defines the labels. The split is by subject, with a unit test asserting no subject crosses folds and a second test asserting the detector catches a deliberately leaky split. Shuffling the labels collapses AUC to 0.514 on ADNI, which shows the pipeline is not encoding the target anywhere. And the leakage demonstration compares random versus grouped splits directly: the random split gains about five AUC points, which is the size of the artefact this project is designed to avoid.</p>
+</details>
+
+<details>
+<summary>If the interval model is retrospective, why is it in the product at all?</summary>
+<p>Because "what changed since last time?" is a real question and neither other model answers it. The stage model sees one visit; the survival model looks forward from one visit. The interval head diffs two visits and reports whether a CDR increase occurred, with the definition and caveat in the payload. It is clearly separated from the forward risk block, and the API never calls it a forecast. If a reviewer prefers, it can be removed without touching the risk model — that is how independent the two are.</p>
+</details>
+
+<details>
+<summary>Why is the shipped threshold 0.2664, and why is precision only 52%?</summary>
+<p>The threshold was tuned on validation folds to maximise F1, then frozen before the test set was scored. At 20.7% prevalence that lands at 0.2664, not 0.5, because a low threshold is needed to find a minority class. The cost is precision: about half of flagged intervals are false alarms. The alternative thresholds are stored and exposed: 0.5 gives 70.5% precision at 42.9% sensitivity, and 0.1223 gives 87.5% sensitivity at 32.7% precision. Choosing among them is a clinical judgement I did not have evidence to make, so I exposed the choice rather than hiding it.</p>
+</details>
+
+<details>
+<summary>What is Brier skill, and why report it?</summary>
+<p>The Brier score is mean squared error of predicted probabilities; lower is better. Brier skill compares the model against a Kaplan–Meier estimate that ignores covariates: positive means the model beats knowing only the cohort average. It captures calibration and discrimination together, which AUC does not. The values are 0.117, 0.183 and 0.366 at one, two and three years — modest early, stronger later, which makes sense with few early events.</p>
+</details>
+
+<details>
+<summary>Are the stage model's probabilities calibrated?</summary>
+<p>Not guaranteed. Calibration was examined during the ablation and reliability work, but what ships is the weighted XGBoost score without a post-hoc calibrator, so the probabilities should be read as scores. The interval head, in contrast, is wrapped in a five-fold calibrated classifier. If the interface displayed stage probabilities as risks, that would be a real problem; it displays them as class scores with a borderline flag when the top two are within 0.15.</p>
+</details>
+
+<details>
+<summary>Your ICV is a proxy. How much does that distort the results?</summary>
+<p>The proxy is a linear fit of ICV on MaskVol from 13 OASIS-2 scans: r = 0.984, leave-one-out error 3.12%, worst 9.42%, bias −7.75%. I then rescored held-out rows with deliberately corrupted ICV, without retraining. At 9.4% random error, 92.5% of stage predictions are unchanged and macro-AUC moves by −0.007. So the models are fairly robust to that magnitude of error. What this does not cover is a mismatch between the proxy's target (OASIS eTIV) and ADNI's FreeSurfer ICV, which is assumed comparable and not verified.</p>
+</details>
+</section>
+<section>
+<details>
+<summary>Wouldn't adding CDR as an input improve the model?</summary>
+<p>It would improve the score and destroy the meaning. Baseline CDR largely defines the label, so the model would mostly learn to copy the current CDR into the future. I measured it on OASIS-2: grouped split with CDR as a feature gives AUC 0.634 versus 0.640 without it — no gain, and the split was already honest. Deliberately adding <em>follow-up</em> CDR, which is the label itself, drives AUC to 0.951; that is the size of the illusion, and it is exactly what the design avoids.</p>
+</details>
+
+<details>
+<summary>Why class weights rather than SMOTE?</summary>
+<p>Simplicity and fewer failure modes. Class weights change the loss without inventing observations; SMOTE invents synthetic patients in feature space, and if it is applied before splitting it leaks information — a mistake that is easy to make and hard to see. The comparison was run on OASIS-2 and the results were mixed: SMOTE helped SVC on baseline features but hurt it elsewhere, while class weighting was stable. The fusion model uses class weighting and threshold tuning; the interval head relies on calibration plus threshold rather than resampling.</p>
+</details>
+
+<details>
+<summary>Why survival analysis instead of a logistic regression for "converts within N years"?</summary>
+<p>Because follow-up is staggered and censored. A fixed-horizon logistic label either drops patients who were followed for less than N years — losing data and biasing the sample — or imputes their outcome. Survival analysis uses the time each subject was actually observed, handles censoring explicitly, and gives every horizon from one fitted model instead of one model per horizon. The cost is a stronger modelling assumption (proportional hazards), which I have not yet tested.</p>
+</details>
+
+<details>
+<summary>Your fusion metrics changed between documents. Which number is right?</summary>
+<p>The artifact-measured one: ROC-AUC 82.5%, precision 52.1%, sensitivity 59.8%, specificity 85.7% at 0.2664. The earlier table recorded 81.9% AUC and 51.9/59.8/85.5, because it was produced from the notebook's in-memory model before the final artifact was written. When I noticed the disagreement I regenerated the table from the shipped artifact and documented the replacement, rather than leaving two incompatible numbers in the repository. That is the answer to give: the shipped model is the source of truth, and the report now derives from it by script.</p>
+</details>
+
+<details>
+<summary>What is the biggest threat to the validity of your results?</summary>
+<p>Transportability, in two forms. First, the volumes used in training and at inference come from different segmentation pipelines, and I have not measured their agreement — that is the largest unquantified risk. Second, ADNI is a highly selected research cohort, so even perfect internal validation says little about a memory clinic. Both are limitations of measurement, not of the modelling code, and both have a defined next experiment.</p>
+</details>
+
+<details>
+<summary>How would I know if your results were wrong?</summary>
+<p>Three checks would catch the common failure modes. If the split leaked, shuffled-label AUC would stay high instead of falling to 0.514 — it falls. If the pipeline were reading the label indirectly, the ablation ladder would show implausibly large jumps from irrelevant features — the jumps are concentrated where the label lives (change features). If the evaluation were unstable, the CV and held-out numbers would diverge sharply — C-index is 0.738 CV versus 0.781 test, which is the expected direction for a smaller held-out set. None of these is proof; they are falsification tests that would have caught the usual mistakes.</p>
+</details>
+
+<details>
+<summary>What is novel here? Be honest.</summary>
+<p>Not the algorithm. XGBoost, CoxPH, LightGBM and TreeSHAP are standard. The contribution is the integration and the evaluation discipline: three models matched to three label timings, an explicit refusal to serve a retrospective label as a forecast, a leakage demonstration that quantifies the artefact, a feature-availability audit that changed the design, measured ICV-error sensitivity, and a serving path where schema mismatch fails loudly. That is engineering and methodological hygiene, not a new method — which is the right claim for this project.</p>
+</details>
+
+<details>
+<summary>What did you implement yourself, and what came from libraries?</summary>
+<p>The data pipeline, label construction, splitting, feature schemas, evaluation harness, ablation and leakage experiments, threshold analysis, ICV proxy, progression percentiles, overlay renderer, FastAPI service, job worker, review workflow, migrations and tests are mine. The estimators (XGBoost, LightGBM, scikit-survival, SHAP) are libraries used as intended. A BSc project should not pretend to invent a learner; it should show it can use one correctly and measure it honestly.</p>
+</details>
+
+<details>
+<summary>Why does the baseline visit show no risk at all, instead of a default?</summary>
+<p>Because a risk at baseline would require features the baseline does not have. The survival model uses baseline features, but the product rule is that the longitudinal extras — risk and interval judgement — belong to follow-up visits, where a prior measurement exists. More importantly, showing a number that the system cannot justify is worse than showing nothing: the payload returns <code>available: false</code> with a reason, and the interface is meant to explain why. This is enforced by an API test that runs the real scoring service and asserts the survival model is never called at baseline.</p>
+</details>
+
+<details>
+<summary>Why is risk displayed to the nearest 5%, and hidden for some patients?</summary>
+<p>Because the absolute risk is sensitive to volume offsets and the model has limited calibration evidence, so a percentage to one decimal place would be false precision. It is hidden for patients already at Alzheimer's-consistent stage or with a recorded CDR of 1 or more, because there are too few events in that group to validate the estimate — the model would be extrapolating. That is a deliberate refusal, not a bug.</p>
+</details>
+</section>
+
+<section id="numbers">
+<h2>11 · Numbers to know cold</h2>
+<p>If you memorise one page, memorise this. Every figure is traceable to a file in §15.</p>
+
+<table>
+<thead><tr><th style="width:30%">Quantity</th><th style="width:20%">Value</th><th>Where it comes from / what it means</th></tr></thead>
+<tbody>
+<tr><td>ADNI subjects in the risk cohort</td><td><strong>2,150</strong></td><td>One row per subject; 446 held out</td></tr>
+<tr><td>Observed progression events</td><td><strong>779</strong> (36.2%)</td><td>First CDR increase; rest censored</td></tr>
+<tr><td>Forward-risk CV C-index</td><td>0.738 ± 0.028</td><td>Group-aware CV, three candidate models within 0.002</td></tr>
+<tr><td>Forward-risk test C-index</td><td><strong>0.781</strong> (0.748–0.817)</td><td>Held-out, scored once</td></tr>
+<tr><td>Time-dependent AUC (1/2/3 y)</td><td>0.848 / 0.820 / 0.868</td><td>Held-out</td></tr>
+<tr><td>Brier skill (1/2/3 y)</td><td>0.117 / 0.183 / 0.366</td><td>Improvement over Kaplan–Meier</td></tr>
+<tr><td>Stage test accuracy</td><td><strong>67.6%</strong></td><td>1,951 visits, 598 subjects</td></tr>
+<tr><td>Stage macro-AUC / macro-F1</td><td>0.849 / 0.670</td><td>Three classes</td></tr>
+<tr><td>Stage per-class recall</td><td>60.9 / <strong>74.6</strong> / 62.2</td><td>Normal / MCI / AD-consistent</td></tr>
+<tr><td>Stage confusion, MCI row</td><td>167 → Normal, 696 correct, 70 → AD</td><td>25.4% of MCI visits missed or overcalled</td></tr>
+<tr><td>Stage confusion, Normal row</td><td>296 → MCI, 460 correct, 0 → AD</td><td>The cost of the 1.5x MCI weight</td></tr>
+<tr><td>Interval head ROC-AUC</td><td><strong>82.5%</strong></td><td>888 held-out pairs, 184 positive</td></tr>
+<tr><td>Interval head at 0.2664</td><td>P 52.1 / S 59.8 / Sp 85.7</td><td>TP 110, FP 101, TN 603, FN 74</td></tr>
+<tr><td>Interval head at 0.5</td><td>P 70.5 / S 42.9 / Sp 95.3</td><td>Stored alternative</td></tr>
+<tr><td>Interval head at 0.1223</td><td>P 32.7 / S 87.5 / Sp 52.8</td><td>Sensitivity-targeted alternative</td></tr>
+<tr><td>Leakage: ADNI random vs grouped</td><td>0.839 vs 0.789</td><td>About five AUC points of artefact</td></tr>
+<tr><td>Leakage: shuffled labels</td><td>0.514</td><td>Sanity check</td></tr>
+<tr><td>Ablation, LogReg</td><td>0.616 → 0.620 → 0.658 → 0.807</td><td>MMSE → demographics → volumes → change</td></tr>
+<tr><td>ICV proxy fit</td><td>r 0.984, LOO 3.12%, worst 9.42%</td><td>13 OASIS-2 scans</td></tr>
+<tr><td>ICV sensitivity at 9.4%</td><td>92.5% stages unchanged, AUC −0.007</td><td>Rescored, not retrained</td></tr>
+<tr><td>FastSurfer runtime</td><td>median 400.7 s, max 455.9 s</td><td>13 scans on a Colab T4</td></tr>
+<tr><td>Tests</td><td><strong>69 backend + 53 ML</strong></td><td>SQLite; no Postgres integration test</td></tr>
+<tr><td>OASIS-2 baseline CV AUC</td><td>70.4% ± 2.8 (CI 59.8–79.9)</td><td>37 converters; protocol-level comparison only</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+  <div class="label">Two-number summary if you have ten seconds</div>
+  <p>"Forward risk: C-index 0.781 with 779 events. Stage: 67.6% accuracy, with MCI recall 74.6% and Normal recall 60.9% — which is why I call it a decision aid, not a diagnosis."</p>
+</div>
+</section>
+<section id="glossary">
+<h2>12 · Glossary</h2>
+<p>Read the plain meaning, then the sentence saying why it matters here. If a panelist uses a term you do not know, ask them to define it — that is normal — but these are the ones you should own.</p>
+
+<h3>Clinical and cohort terms</h3>
+<dl class="gloss">
+<dt>MCI (mild cognitive impairment)</dt><dd>A state between normal ageing and dementia: measurable cognitive decline with preserved daily function. <span class="why">It is the population this project targets, and the hardest stage to classify.</span></dd>
+<dt>Alzheimer's-consistent</dt><dd>The project's label for CDR ≥ 1, meaning impairment severe enough to be consistent with dementia — not a confirmed pathological diagnosis. <span class="why">Saying "Alzheimer's disease" would overclaim what a CDR score can establish.</span></dd>
+<dt>CDR (Clinical Dementia Rating)</dt><dd>A clinician-rated scale of cognition and function, summarised as a global score: 0, 0.5, 1, 2, 3. <span class="why">It defines every label in the project, which is why it is never an input feature.</span></dd>
+<dt>CDR-SB</dt><dd>The CDR sum-of-boxes, a finer-grained version of the same instrument. <span class="why">A candidate secondary endpoint; coverage in ADNI was checked but the primary label remains the global score.</span></dd>
+<dt>MMSE (Mini-Mental State Examination)</dt><dd>A 0–30 cognitive screening score; lower is worse. <span class="why">The strongest single predictor in every model here — which is both expected and a caution about how much the MRI adds.</span></dd>
+<dt>Conversion / progression</dt><dd>In this project, a rise in CDR global between two visits. <span class="why">Defining it as a CDR increase makes it measurable in both cohorts, but it is coarser than a diagnosis change.</span></dd>
+<dt>Longitudinal vs cross-sectional</dt><dd>Longitudinal means following the same person over time; cross-sectional means one measurement per person. <span class="why">The stage model is cross-sectional; the risk and interval models are longitudinal.</span></dd>
+<dt>Prevalence</dt><dd>The proportion of positives in the population being scored. <span class="why">Precision depends on it: the same model has lower precision in a clinic with fewer converters than in this 20.7% test set.</span></dd>
+</dl>
+
+<h3>Imaging and extraction</h3>
+<dl class="gloss">
+<dt>T1-weighted MRI</dt><dd>A structural brain scan in which grey matter, white matter and fluid have distinct intensities. <span class="why">The only imaging input; no functional or diffusion sequences are used.</span></dd>
+<dt>Volumetric</dt><dd>A scan that is a 3D volume, not a flat image. <span class="why">Flat JPEGs are rejected because no volume can be measured from them.</span></dd>
+<dt>Segmentation</dt><dd>Assigning a brain region label to each voxel (hippocampus, ventricle, cortical parcel). <span class="why">Volumes are computed by counting labelled voxels.</span></dd>
+<dt>FreeSurfer</dt><dd>The reference neuroimaging pipeline that produced ADNI's volume columns. <span class="why">Training labels come from it; it is not run in the app because it is slow and licence-gated.</span></dd>
+<dt>FastSurfer</dt><dd>A deep-learning reimplementation of FreeSurfer's segmentation, fast enough for a worker job. <span class="why">It produces the inference volumes, which is why tool-to-tool agreement matters and is still unmeasured.</span></dd>
+<dt>ICV (intracranial volume)</dt><dd>The volume inside the skull; used to normalise brain structure volumes for head size. <span class="why">Every volume feature is divided by it, so an ICV error propagates into all of them.</span></dd>
+<dt>eTIV / ASF</dt><dd>OASIS-2's estimated total intracranial volume and a related scale factor. <span class="why">eTIV is the target the MaskVol proxy was fitted against.</span></dd>
+<dt>Hippocampus / ventricles / entorhinal cortex</dt><dd>Three structures that change early in Alzheimer's: hippocampal and entorhinal volume shrink, ventricles enlarge. <span class="why">They are the only imaging features in the models.</span></dd>
+<dt>Mask / ROI</dt><dd>A binary image marking a region; ROI means region of interest. <span class="why">The overlay draws these masks so a clinician can see what was measured.</span></dd>
+<dt>DICOM / NIfTI / MGZ</dt><dd>Medical image file formats: DICOM is one file per slice from a scanner; NIfTI and MGZ are single 3D volumes. <span class="why">The worker converts DICOM to NIfTI before segmentation.</span></dd>
+<dt>dcm2niix</dt><dd>The standard converter from DICOM series to NIfTI. <span class="why">If it is missing, the visit fails with an explicit message rather than a generic error.</span></dd>
+<dt>RAS</dt><dd>A canonical anatomical orientation (right, anterior, superior). <span class="why">Images are reoriented before slicing so left/right labels in the overlay are correct.</span></dd>
+<dt>Voxel</dt><dd>A 3D pixel; the unit of a volume image. <span class="why">A DKT voxel count and a surface-based volume are not the same measurement, which is the entorhinal caveat.</span></dd>
+</dl>
+
+<h3>Statistics and evaluation</h3>
+<dl class="gloss">
+<dt>Sensitivity (recall)</dt><dd>Of the true positives, the share the model flags. <span class="why">For the interval head: 59.8% of real CDR increases are found.</span></dd>
+<dt>Specificity</dt><dd>Of the true negatives, the share the model clears. <span class="why">85.7% of stable intervals are correctly not flagged.</span></dd>
+<dt>Precision (PPV)</dt><dd>Of the flagged cases, the share that are truly positive. <span class="why">52.1% at the shipped threshold — the number most likely to be challenged.</span></dd>
+<dt>F1 score</dt><dd>The harmonic mean of precision and sensitivity. <span class="why">The shipped threshold was tuned to maximise it, which is why it sits at 0.2664 rather than 0.5.</span></dd>
+<dt>Accuracy</dt><dd>Share of all cases correct. <span class="why">Misleading under imbalance: 84.5% accuracy at threshold 0.5 hides 42.9% sensitivity.</span></dd>
+<dt>Confusion matrix</dt><dd>A table of predicted versus actual classes. <span class="why">It shows where errors go, which a single accuracy number cannot.</span></dd>
+<dt>ROC curve / AUC</dt><dd>True-positive rate against false-positive rate across all thresholds; AUC summarises ranking. <span class="why">AUC is threshold-free, so it is the fair comparison across models.</span></dd>
+<dt>PR-AUC</dt><dd>Area under precision–recall, more informative when positives are rare. <span class="why">Recommended for imbalanced problems; the interval head reports ROC-AUC and threshold metrics.</span></dd>
+<dt>Macro averaging</dt><dd>Averaging a metric across classes with equal weight. <span class="why">Macro-F1 0.670 is slightly below accuracy 0.676 because the weakest class, Normal at 60.9% recall, drags the average.</span></dd>
+<dt>Confidence interval / bootstrap</dt><dd>A range of plausible values; the bootstrap resamples subjects to estimate it. <span class="why">C-index 0.748–0.817; resampling by subject, not by row, because rows are not independent.</span></dd>
+<dt>Calibration</dt><dd>Whether predicted probabilities match observed frequencies. <span class="why">The interval head is calibrated; the stage model is not, so its probabilities are scores.</span></dd>
+<dt>Reliability curve</dt><dd>Predicted probability against observed rate, in bins. <span class="why">The standard calibration plot; examined in the calibration work, not regenerated for this brief.</span></dd>
+<dt>Brier score / Brier skill</dt><dd>Mean squared error of probabilities; skill compares it with a Kaplan–Meier baseline. <span class="why">Positive skill means the model beats knowing only the cohort average.</span></dd>
+<dt>Discrimination</dt><dd>Ability to rank patients correctly, independent of absolute risk. <span class="why">AUC and C-index measure it; they say nothing about whether the numbers are right.</span></dd>
+<dt>C-index (Harrell)</dt><dd>Probability that, of a comparable pair, the patient who progressed first was ranked higher. <span class="why">0.781 held out; 0.5 is chance.</span></dd>
+<dt>Censoring</dt><dd>A subject's event time is unknown because follow-up ended first. <span class="why">Ignoring it biases survival estimates; the survival model handles it explicitly.</span></dd>
+<dt>Kaplan–Meier</dt><dd>A non-parametric survival curve for the whole cohort. <span class="why">The null model that Brier skill is measured against.</span></dd>
+<dt>Cox proportional hazards</dt><dd>A regression model where covariates multiply a baseline hazard; risk at time t is 1 − S(t). <span class="why">The shipped forward-risk model.</span></dd>
+<dt>Hazard / hazard ratio</dt><dd>Instantaneous event rate; a ratio compares two risk profiles. <span class="why">The coefficients act on the log hazard and are reported as contributions, not causal effects.</span></dd>
+<dt>Proportional hazards</dt><dd>The assumption that covariate effects on the hazard are constant over time. <span class="why">Not tested in this project — a named gap.</span></dd>
+<dt>Time-dependent AUC</dt><dd>Discrimination at a specific horizon, accounting for censoring. <span class="why">0.848 / 0.820 / 0.868 at one, two and three years.</span></dd>
+<dt>Retrospective vs prospective</dt><dd>Retrospective uses events that already happened; prospective follows patients forward. <span class="why">The interval head is retrospective; the risk model is prognostic but validated retrospectively.</span></dd>
+<dt>External validation</dt><dd>Testing a frozen model on an independent cohort. <span class="why">Not done; the single biggest generalisation gap.</span></dd>
+<dt>Transportability</dt><dd>Whether performance survives a change of population, scanner or protocol. <span class="why">The honest answer for this project is: unknown.</span></dd>
+</dl>
+
+<h3>Machine learning</h3>
+<dl class="gloss">
+<dt>Feature / feature vector</dt><dd>An input variable; the ordered set of inputs for one prediction. <span class="why">Order must match the training schema exactly, or the prediction is silently wrong.</span></dd>
+<dt>Label / target</dt><dd>The outcome the model is trained to predict. <span class="why">Four different labels are used here, each with its own timing.</span></dd>
+<dt>Class imbalance</dt><dd>One class much rarer than another. <span class="why">20.7% positives in the interval task, 13.4% AD-consistent in the stage task.</span></dd>
+<dt>Class weight</dt><dd>Up-weighting the loss for a minority class. <span class="why">Used instead of resampling: fewer failure modes.</span></dd>
+<dt>SMOTE</dt><dd>Synthetic minority oversampling: invents interpolated examples. <span class="why">Evaluated and not chosen; applying it before splitting leaks.</span></dd>
+<dt>Decision threshold</dt><dd>The probability above which a case is flagged. <span class="why">A clinical choice; three values are stored and 0.2664 ships.</span></dd>
+<dt>Hyperparameter</dt><dd>A model setting chosen by search rather than fitted. <span class="why">Tuned on inner folds only.</span></dd>
+<dt>Group-aware split</dt><dd>Splitting so that all rows from one subject stay on one side. <span class="why">The single most important defence against inflated results here.</span></dd>
+<dt>StratifiedGroupKFold</dt><dd>Scikit-learn's grouped, class-stratified cross-validation splitter. <span class="why">Used for every model selection decision.</span></dd>
+<dt>Nested cross-validation</dt><dd>An outer loop for evaluation and an inner loop for tuning. <span class="why">Prevents tuning on the data used to report performance.</span></dd>
+<dt>Leakage</dt><dd>Information in training that would not be available at prediction time. <span class="why">Measured: five AUC points from a row split; 0.951 from follow-up CDR.</span></dd>
+<dt>Ablation</dt><dd>Removing or adding components to measure their contribution. <span class="why">The ladder quantifies what the MRI volumes add.</span></dd>
+<dt>SHAP / Shapley value</dt><dd>A feature's average marginal contribution to a prediction, from cooperative game theory. <span class="why">Exact for tree models via TreeSHAP; explains the model, not biology.</span></dd>
+<dt>TreeSHAP</dt><dd>The exact polynomial-time algorithm for tree ensembles. <span class="why">Used for the stage and interval models.</span></dd>
+<dt>Additivity</dt><dd>Contributions plus a base value reconstruct the output exactly. <span class="why">Makes the explanation checkable rather than illustrative.</span></dd>
+<dt>Median imputation</dt><dd>Filling missing values with the training median. <span class="why">Fitted inside the pipeline; robustness to 30% missing was measured.</span></dd>
+<dt>Missingness</dt><dd>Values absent at prediction time. <span class="why">Handled explicitly; the model degrades rather than crashes.</span></dd>
+</dl>
+
+<h3>Engineering</h3>
+<dl class="gloss">
+<dt>Artifact</dt><dd>The saved model file plus its schema sidecar. <span class="why">The API loads artifacts, not training code.</span></dd>
+<dt>Schema sidecar</dt><dd>A JSON file recording feature names, order, units and training ranges. <span class="why">Prevents the training/serving mismatch that would otherwise be silent.</span></dd>
+<dt>Migration</dt><dd>A versioned database schema change. <span class="why">Five migrations take an empty database to the current schema.</span></dd>
+<dt>Worker / job queue</dt><dd>A separate process that claims and runs long tasks. <span class="why">Extraction takes minutes, so it cannot run inside a request.</span></dd>
+<dt>SKIP LOCKED</dt><dd>A Postgres locking clause letting workers claim different jobs concurrently. <span class="why">Used by the job table; untested here because tests run on SQLite.</span></dd>
+<dt>JSONB</dt><dd>Postgres's binary JSON column type. <span class="why">Stores explanations and prediction blocks without a rigid schema.</span></dd>
+<dt>Idempotent</dt><dd>Safe to repeat without changing the result. <span class="why">Re-analysis resets review state rather than duplicating predictions.</span></dd>
+<dt>API / endpoint</dt><dd>The HTTP interface the UI calls. <span class="why">The whole product surface is a handful of routes.</span></dd>
+</dl>
+</section>
+<section id="alternatives">
+<h2>13 · Alternatives considered, and why they lost</h2>
+<p>This is the table to have in mind when someone asks "why did you do it this way?" Each row is a decision that a reasonable person could have made differently.</p>
+
+<table>
+<thead><tr><th style="width:20%">Decision</th><th style="width:24%">Alternative rejected</th><th style="width:36%">Why it lost</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Split by subject</td><td>Random row-level split</td><td>Inflates AUC by about 0.05 because visits from one person share anatomy and scanner; it is the standard error in this literature.</td><td><code>leakage_demo.csv</code>: 0.839 vs 0.789</td></tr>
+<tr><td>Exclude CDR from features</td><td>Include baseline CDR</td><td>It largely defines the label; measured gain was nil once the split was honest (0.634 vs 0.640).</td><td><code>leakage_demo.csv</code></td></tr>
+<tr><td>Class weights</td><td>SMOTE / SMOTE-Tomek</td><td>Mixed gains, extra leakage risk, synthetic patients in feature space; weights are simpler and stable.</td><td><code>baseline_oasis2_*.csv</code></td></tr>
+<tr><td>CoxPH (ridge) for risk</td><td>Random Survival Forest, GradientBoostingSurvival</td><td>CV C-index 0.739–0.740 against 0.738: no meaningful gain, less interpretability, more variance with 779 events.</td><td><code>survival_cv_summary.csv</code></td></tr>
+<tr><td>CoxPH for risk</td><td>Fixed-horizon logistic regression</td><td>Throws away censored follow-up and needs a separate model per horizon.</td><td>Design argument</td></tr>
+<tr><td>XGBoost for stage</td><td>LightGBM</td><td>CV macro AUC 0.836 vs 0.823; a modest, point-estimate margin.</td><td><code>cross_sectional_model_selection.csv</code></td></tr>
+<tr><td>Argmax stage decision</td><td>MCI threshold override</td><td>Built and evaluated, but no validated operating point; shipped disabled behind a flag.</td><td>Artifact schema, notebook 10</td></tr>
+<tr><td>Interval head kept and labelled</td><td>Drop the model entirely</td><td>It answers a real question ("what changed?") that neither other model can; dropping it loses information.</td><td>§5.3</td></tr>
+<tr><td>Interval head kept and labelled</td><td>Serve it as forward risk</td><td>Its label needs the follow-up to exist; presenting it as a forecast would leak the outcome.</td><td>§5.3, payload fields</td></tr>
+<tr><td>F1-tuned threshold</td><td>Default 0.5</td><td>0.5 gives 42.9% sensitivity: it misses most real intervals. Neither is clinically validated, so the threshold is exposed rather than hidden.</td><td><code>fusion_adni_operating_point.csv</code></td></tr>
+<tr><td>Tabular models</td><td>3D CNN on MRI volumes; 2D slice CNN</td><td>Small cohort, slice-level leakage, and no exact per-patient attribution; descoped and documented as future work.</td><td>§8.4 of the pipeline doc</td></tr>
+<tr><td>FastSurfer at inference</td><td>FreeSurfer in the app</td><td>Licence-gated and hours per scan; FastSurfer is fast enough for a worker. Agreement between them is the unresolved cost.</td><td>Runtime: median 400.7 s</td></tr>
+<tr><td>ICV proxy</td><td>Require measured ICV</td><td>Segmentation-only mode does not produce ICV; requiring it would reject every extracted scan. The proxy is flagged and its error is measured.</td><td><code>icv_proxy_v1.json</code>, Figure 9</td></tr>
+<tr><td>Postgres job table</td><td>Redis + Celery</td><td>Extra infrastructure for a workload of a few scans at a time; the database already provides locking.</td><td>Design argument</td></tr>
+<tr><td>FastAPI + PostgreSQL</td><td>MongoDB, Node services</td><td>The data is relational and small; one language across API, worker and scoring removes a translation layer.</td><td>Design argument</td></tr>
+<tr><td>Refuse flat images</td><td>Best-effort prediction on any image</td><td>A confident answer on a photograph is worse than a clear refusal; manual volume entry covers the real need.</td><td><code>ml/src/validation.py</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+  <div class="label">If asked "what would you do differently?"</div>
+  <p>Two things. I would run the FastSurfer-versus-FreeSurfer agreement study <em>before</em> freezing the feature set, because it changes what you can honestly claim about deployment. And I would calibrate the stage model before shipping it, because an interface that shows class probabilities invites them to be read as frequencies.</p>
+</div>
+</section>
+
+<section id="next">
+<h2>14 · What is next, in order</h2>
+<ol>
+  <li><strong>Tool agreement.</strong> Ten to fifteen scans through FastSurfer and FreeSurfer; Bland–Altman for hippocampus, ventricles and ICV; rescore without retraining. This is the largest unquantified risk.</li>
+  <li><strong>External validation.</strong> Freeze the artifacts and score an independent cohort once. Report whatever comes out.</li>
+  <li><strong>Calibrate the stage model</strong> inside the training folds and re-export, so displayed probabilities are defensible as frequencies.</li>
+  <li><strong>Test proportional hazards</strong> with Schoenfeld residuals; stratify or extend the model if it fails.</li>
+  <li><strong>One real end-to-end case.</strong> A genuine DICOM series through the worker to a reviewed prediction and a real overlay image.</li>
+  <li><strong>Finish the surface:</strong> Postgres deployment, frontend, PDF report — none of which exist yet.</li>
+  <li><strong>Utility, not just accuracy.</strong> Decision-curve analysis, then a silent-mode prospective study with pre-registered endpoints.</li>
+  <li><strong>Fairness audit</strong> by site, scanner and demographic group, with sample sizes reported next to every gap.</li>
+</ol>
+</section>
+
+<section id="sources">
+<h2>15 · Sources: where every number lives</h2>
+<table>
+<thead><tr><th style="width:38%">File</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr><td><code>ml/reports/survival_test_results.csv</code></td><td>C-index 0.781 (CI 0.748–0.817), time AUC, Brier skill</td></tr>
+<tr><td><code>ml/reports/survival_cv_summary.csv</code></td><td>CV C-index for CoxPH, RSF, GBSA</td></tr>
+<tr><td><code>ml/reports/cross_sectional_test_metrics.csv</code></td><td>Accuracy 0.676, macro-F1 0.670, macro-AUC 0.849</td></tr>
+<tr><td><code>ml/reports/cross_sectional_confusion_matrix.csv</code></td><td>Per-class confusion counts</td></tr>
+<tr><td><code>ml/reports/cross_sectional_per_class_recall.csv</code></td><td>Normal / MCI / AD recall</td></tr>
+<tr><td><code>ml/reports/stage_v4_experiment.csv</code></td><td>v4 arms: test accuracy, macro-F1, MCI recall and CV accuracy, full test and measured-region subset</td></tr>
+<tr><td><code>ml/reports/stage_v4_region_coverage.csv</code></td><td>16.8% coverage of the ten UCSFFSX51 region measures</td></tr>
+<tr><td><code>ml/reports/stage_v4_confusion_matrices.csv</code></td><td>Per-arm confusion matrices behind the v4 table</td></tr>
+<tr><td><code>ml/reports/cross_sectional_model_selection.csv</code></td><td>XGBoost vs LightGBM CV AUC</td></tr>
+<tr><td><code>ml/reports/cross_sectional_shap_importance.csv</code></td><td>Stage SHAP magnitudes</td></tr>
+<tr><td><code>ml/reports/fusion_adni_operating_point.csv</code></td><td>Shipped-artifact counts and rates at 0.2664</td></tr>
+<tr><td><code>ml/reports/fusion_adni_test_metrics.csv</code></td><td>All three thresholds, regenerated from the artifact</td></tr>
+  <tr><td><code>ml/reports/survival_coefficients.csv</code></td><td>CoxPH coefficients, exported from the shipped pipeline</td></tr>
+  <tr><td><code>ml/reports/fusion_example_attribution.csv</code></td><td>Per-feature TreeSHAP values for the quoted RID 814 pair</td></tr>
+<tr><td><code>ml/reports/fusion_adni_prospective_signal_check.csv</code></td><td>Full 16-feature vs baseline-only 7-feature: CV 77.9 vs 60.7, test 82.5 vs 65.1</td></tr>
+<tr><td><code>ml/reports/fusion_adni_fairness_by_gender.csv</code></td><td>Group AUC 79.8 vs 86.2; both thresholds</td></tr>
+<tr><td><code>ml/reports/fusion_adni_missingness_robustness.csv</code></td><td>Degradation at 5/15/30% missing (AUC 82.5 → 78.6)</td></tr>
+<tr><td><code>ml/reports/fusion_adni_shap_importance.csv</code></td><td>Interval-head global attribution</td></tr>
+<tr><td><code>ml/reports/leakage_demo.csv</code></td><td>Random vs grouped vs shuffled; CDR ablations</td></tr>
+<tr><td><code>ml/reports/ablation_ladder.csv</code></td><td>Feature-block increments with CIs</td></tr>
+<tr><td><code>ml/reports/icv_sensitivity_cross.csv</code>, <code>icv_sensitivity_survival.csv</code></td><td>ICV perturbation results</td></tr>
+<tr><td><code>ml/reports/structure_offsets_cross.csv</code>, <code>structure_offsets_survival.csv</code></td><td>Per-structure perturbation results</td></tr>
+<tr><td><code>ml/reports/extraction_results.csv</code></td><td>13 scans, median 400.7 s, all successful</td></tr>
+<tr><td><code>ml/reports/oasis_scan_check.csv</code></td><td>End-to-end OASIS sanity check (8/13 vs 7/13 stage agreement)</td></tr>
+<tr><td><code>ml/reports/baseline_oasis2_*.csv</code></td><td>OASIS-2 baseline reproduction, nested CV and paired differences</td></tr>
+<tr><td><code>ml/icv_proxy_v1.json</code></td><td>Proxy coefficients, r = 0.984, LOO 3.12%, scan list</td></tr>
+<tr><td><code>ml/models/*_schema.json</code></td><td>Feature order, thresholds, decision-rule flags, training ranges</td></tr>
+<tr><td><code>02_DATA_PIPELINE_AND_MODEL_TRAINING.md</code></td><td>Full method narrative, including what is still unticked</td></tr>
+<tr><td><code>01_PROJECT_STRUCTURE.md</code></td><td>Stack decisions, API/scoring contract, environment variables</td></tr>
+<tr><td><code>03_EXECUTION_PLAN.md</code></td><td>Phase status and deviations from the original plan</td></tr>
+</tbody>
+</table>
+
+<h3>Reproducing the figures</h3>
+<p>The nine generated figures come from one script, which reads the saved metrics and the shipped artifact:</p>
+<pre style="font-family:Consolas,monospace;font-size:12.5px;background:#f3f6f9;padding:12px 14px;overflow:auto;border:1px solid #dfe5ec">ml/.venv311/Scripts/python.exe ml/scripts/make_defence_figures.py
+ml/.venv311/Scripts/python.exe ml/scripts/evaluate_fusion_operating_point.py</pre>
+<p>The brief itself is static HTML in <code>ml/reports/defence_brief.html</code> with figures under <code>ml/reports/defence/</code>. If a number changes, change it in the script or the CSV first, then in this document — not the other way round.</p>
+
+<div class="callout warn">
+  <div class="label">Final honesty note</div>
+  <p>This document contains no result that was not produced by the code in this repository. Where something was not measured — FastSurfer–FreeSurfer agreement, external validation, clinical utility, a real overlay on a real scan, a Postgres deployment — it says so explicitly. If a panelist finds a claim here that overstates the evidence, the correct response is to concede it and point to the limitation that already records it, not to defend the overstatement.</p>
+</div>
+</section>
+
+<footer style="margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:12px;color:#7b8a99">
+  Prepared 16 November 2026 · figures generated from saved metrics and the shipped artifacts · AlzTrack
+</footer>
+</main>
+</div>
+</body>
+</html>

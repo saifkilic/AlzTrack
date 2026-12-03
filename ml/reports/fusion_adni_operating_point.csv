@@ -1,0 +1,2 @@
+model,test_set,threshold,threshold_source,n_test,n_positives,prevalence_pct,tp,fp,tn,fn,accuracy_pct,precision_pct,sensitivity_pct,specificity_pct,f1_pct,roc_auc_pct
+fusion_adni_v2,data/processed/adni_test.csv,0.266397,schema f1_tuned,888,184,20.72,110,101,603,74,80.29,52.13,59.78,85.65,55.7,82.46

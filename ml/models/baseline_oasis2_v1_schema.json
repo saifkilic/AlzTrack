@@ -1,0 +1,64 @@
+{
+  "model": "SVC (StandardScaler + SVC)",
+  "features": [
+    "baseline_nWBV_norm",
+    "baseline_MMSE",
+    "nWBV_delta",
+    "MMSE_delta",
+    "baseline_Age",
+    "baseline_M/F_encoded",
+    "baseline_EDUC"
+  ],
+  "label": "CDR increase between visits",
+  "best_params": {
+    "svc__C": "0.1",
+    "svc__gamma": "0.01",
+    "svc__kernel": "rbf"
+  },
+  "cv_roc_auc_best_of_grid": 0.702,
+  "note": "protocol-level reference only; ~37 converting pairs; use nested-CV figure in the report",
+  "training_ranges": {
+    "baseline_nWBV_norm": {
+      "min": 0.66,
+      "p1": 0.666,
+      "p99": 0.8176000000000001,
+      "max": 0.837
+    },
+    "baseline_MMSE": {
+      "min": 17.0,
+      "p1": 19.0,
+      "p99": 30.0,
+      "max": 30.0
+    },
+    "nWBV_delta": {
+      "min": -0.0709999999999999,
+      "p1": -0.0567999999999999,
+      "p99": 0.012599999999999943,
+      "max": 0.017
+    },
+    "MMSE_delta": {
+      "min": -15.0,
+      "p1": -9.6,
+      "p99": 4.600000000000023,
+      "max": 5.0
+    },
+    "baseline_Age": {
+      "min": 60.0,
+      "p1": 60.2,
+      "p99": 92.0,
+      "max": 96.0
+    },
+    "baseline_M/F_encoded": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "baseline_EDUC": {
+      "min": 6.0,
+      "p1": 8.0,
+      "p99": 20.0,
+      "max": 23.0
+    }
+  }
+}

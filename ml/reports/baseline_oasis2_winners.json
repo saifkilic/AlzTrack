@@ -1,0 +1,56 @@
+{
+  "SVC": {
+    "feature_set": "eTIV/ASF (9 features)",
+    "imbalance_method": "class_weight",
+    "pooled_metrics_pct": {
+      "accuracy": 77.8,
+      "precision": 36.4,
+      "sensitivity": 43.2,
+      "specificity": 84.8,
+      "f1": 39.5,
+      "roc_auc": 70.8
+    },
+    "nested_repeated_cv_roc_auc_mean_pct": 70.4,
+    "nested_repeated_cv_roc_auc_std_pct": 2.8,
+    "bootstrap_95ci_pct": [
+      59.8,
+      79.9
+    ]
+  },
+  "LogReg": {
+    "feature_set": "rate-of-change (10 features)",
+    "imbalance_method": "class_weight",
+    "pooled_metrics_pct": {
+      "accuracy": 75.6,
+      "precision": 32.7,
+      "sensitivity": 43.2,
+      "specificity": 82.1,
+      "f1": 37.2,
+      "roc_auc": 68.2
+    },
+    "nested_repeated_cv_roc_auc_mean_pct": 68.9,
+    "nested_repeated_cv_roc_auc_std_pct": 1.8,
+    "bootstrap_95ci_pct": [
+      56.5,
+      78.6
+    ]
+  },
+  "LightGBM": {
+    "feature_set": "eTIV/ASF (9 features)",
+    "imbalance_method": "smote_tomek",
+    "pooled_metrics_pct": {
+      "accuracy": 50.2,
+      "precision": 18.8,
+      "sensitivity": 59.5,
+      "specificity": 48.4,
+      "f1": 28.6,
+      "roc_auc": 61.2
+    },
+    "nested_repeated_cv_roc_auc_mean_pct": 60.4,
+    "nested_repeated_cv_roc_auc_std_pct": 5.0,
+    "bootstrap_95ci_pct": [
+      50.6,
+      71.2
+    ]
+  }
+}

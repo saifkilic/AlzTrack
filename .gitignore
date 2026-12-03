@@ -1,0 +1,52 @@
+# ---- Python environments & caches ----
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- Node ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+dist/
+build/
+
+# ---- Secrets / local config ----
+.env
+*.env.local
+
+# ---- Imaging data (large, not code) ----
+# Raw MRI scans (ADNI/OASIS subject dirs, NIfTI/MGZ/DICOM)
+*.nii
+*.nii.gz
+*.mgz
+*.mgh
+*.dcm
+*.dicom
+ml/data/raw/oasis2/*/
+ml/data/processed/calib_niftis/
+ml/data/processed/t1_test.nii.gz
+ml/data/processed/calib_niftis.zip
+# User-uploaded scans / job work dirs (runtime data)
+backend/data/uploads/
+backend/data/jobs/
+
+# ---- Archives (scans, build bundles) ----
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# ---- Freebuff / cloud metadata ----
+.freebuff/
+.cloud-attachments/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+"

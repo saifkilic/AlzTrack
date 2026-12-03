@@ -1,0 +1,8 @@
+feature,coefficient_standardised,direction,space,model
+Hippocampus_norm,-0.278635,lower hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"
+Ventricles_norm,0.155805,higher hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"
+Entorhinal_norm,-0.177187,lower hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"
+MMSE,-0.538565,lower hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"
+AGE,0.011574,higher hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"
+sex,0.091181,higher hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"
+EDUC,-0.029098,lower hazard,"log partial hazard, standardised features","CoxPH (ridge, alpha=10.0)"

@@ -1,0 +1,66 @@
+{
+  "feature_cols": [
+    "Hippocampus_norm",
+    "Ventricles_norm",
+    "Entorhinal_norm",
+    "MMSCORE",
+    "AGE",
+    "PTGENDER_encoded",
+    "PTEDUCAT"
+  ],
+  "id_col": "RID",
+  "label_col": "stage_encoded",
+  "stage_names": {
+    "0": "Normal",
+    "1": "MCI",
+    "2": "Alzheimer's-consistent"
+  },
+  "class_weight_used": "custom_mci_1.5x",
+  "model_type": "XGBoost",
+  "use_mci_threshold": false,
+  "mci_threshold": null,
+  "training_ranges": {
+    "Hippocampus_norm": {
+      "min": 0.0011953975451269242,
+      "p1": 0.002500179543911564,
+      "p99": 0.006470940403572472,
+      "max": 0.010705216441957951
+    },
+    "Ventricles_norm": {
+      "min": 0.004442864291169577,
+      "p1": 0.00772969361660769,
+      "p99": 0.06618928262990323,
+      "max": 0.20929894166066765
+    },
+    "Entorhinal_norm": {
+      "min": 0.0003005543069293291,
+      "p1": 0.0009454014396460223,
+      "p99": 0.003625325296320265,
+      "max": 0.004905520526303223
+    },
+    "MMSCORE": {
+      "min": 0.0,
+      "p1": 13.0,
+      "p99": 30.0,
+      "max": 30.0
+    },
+    "AGE": {
+      "min": 52.0,
+      "p1": 57.0,
+      "p99": 91.0,
+      "max": 96.0
+    },
+    "PTGENDER_encoded": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "PTEDUCAT": {
+      "min": 4.0,
+      "p1": 8.0,
+      "p99": 20.0,
+      "max": 20.0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+c_index,auc_1y,brier_skill_1y,auc_2y,brier_skill_2y,auc_3y,brier_skill_3y,model,c_index_ci_low,c_index_ci_high,role
+0.781,0.848,0.117,0.82,0.183,0.868,0.366,CoxPH (ridge),0.748,0.817,chosen

@@ -1,0 +1,3 @@
+model,n_features,cv_auc,test_auc,notes
+full_model,16,77.91,82.46,test AUC from the shipped calibrated artifact; CV is uncalibrated LightGBM folds
+baseline_only,7,60.66,65.06,"baseline volumes, MMSE, age, sex, education; identical folds and settings as the full model"

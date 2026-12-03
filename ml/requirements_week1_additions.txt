@@ -1,0 +1,5 @@
+# Add to ml/requirements.txt. Build the venv on Python 3.11 (the version in your docs).
+scikit-survival>=0.23     # survival models; may have no wheel on very new Python (3.14), another reason to use 3.11
+nibabel>=5.2              # reading FastSurfer .mgz and OASIS-2 Analyze files
+matplotlib>=3.8
+# already in your stack, listed because the scripts need them: scikit-learn>=1.4, lightgbm, pandas, joblib

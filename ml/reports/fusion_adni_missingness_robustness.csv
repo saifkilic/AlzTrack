@@ -1,0 +1,9 @@
+missing_pct,n_draws,threshold,threshold_value,roc_auc,accuracy,precision,sensitivity,specificity,f1
+0.0,1,f1_tuned (shipped),0.2664,82.46,80.29,52.13,59.78,85.65,55.7
+0.0,1,sensitivity_targeted,0.1223,82.46,60.02,32.66,87.5,52.84,47.56
+5.0,20,f1_tuned (shipped),0.2664,81.92,80.53,52.71,59.08,86.14,55.7
+5.0,20,sensitivity_targeted,0.1223,81.92,59.83,32.51,87.26,52.66,47.37
+15.0,20,f1_tuned (shipped),0.2664,80.61,80.95,53.83,56.74,87.27,55.24
+15.0,20,sensitivity_targeted,0.1223,80.61,58.94,31.85,86.09,51.84,46.49
+30.0,20,f1_tuned (shipped),0.2664,78.64,81.28,55.17,51.36,89.1,53.18
+30.0,20,sensitivity_targeted,0.1223,78.64,57.23,30.74,84.89,50.0,45.13

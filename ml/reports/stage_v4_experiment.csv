@@ -1,0 +1,10 @@
+arm,objective,features,scope,n,accuracy,macro_f1,macro_auc_ovr,recall_Normal,recall_MCI,recall_Alzheimer's-consistent,cv_accuracy_mean,cv_accuracy_sd,cv_mci_recall_mean,cv_mci_recall_sd
+shipped_artifact,nominal,7,full_test,1951,67.61,67.04,84.86,60.85,74.6,62.21,,,,
+A_nominal_7,nominal,7,full_test,1951,67.56,66.99,84.78,62.3,73.1,62.98,66.35,1.08,72.31,2.62
+A_nominal_7,nominal,7,regions_measured,346,64.16,63.3,82.08,59.68,67.76,61.54,66.35,1.08,72.31,2.62
+B_ordinal_7,ordinal,7,full_test,1951,69.2,68.45,84.94,76.19,65.27,62.98,67.29,0.75,62.64,2.27
+B_ordinal_7,ordinal,7,regions_measured,346,63.58,63.3,82.13,74.19,57.38,58.97,67.29,0.75,62.64,2.27
+C_ordinal_regions,ordinal,18,full_test,1951,69.4,68.35,85.1,76.72,65.81,61.07,67.62,1.03,63.77,2.47
+C_ordinal_regions,ordinal,18,regions_measured,346,63.01,62.05,80.44,55.65,68.31,61.54,67.62,1.03,63.77,2.47
+D_nominal_regions,nominal,18,full_test,1951,67.76,67.11,84.7,62.43,73.53,62.6,67.24,0.96,73.17,2.05
+D_nominal_regions,nominal,18,regions_measured,346,62.43,60.05,80.18,40.32,77.6,61.54,67.24,0.96,73.17,2.05

@@ -1,0 +1,17 @@
+pair_rid,predicted_interval_probability_pct,feature,feature_value,contribution_log_odds
+814,27.57,baseline_Hippocampus_norm,0.00365,0.0994
+814,27.57,baseline_Ventricles_norm,0.046341,0.3927
+814,27.57,baseline_Entorhinal_norm,0.001498,0.3199
+814,27.57,baseline_MMSCORE,21.0,0.7209
+814,27.57,Hippocampus_delta,-0.002094,0.875
+814,27.57,Ventricles_delta,-0.022765,-0.597
+814,27.57,Entorhinal_delta,-0.000909,0.2558
+814,27.57,MMSE_delta,2.0,-0.3197
+814,27.57,interval_years,1.155373,-0.0525
+814,27.57,Hippocampus_rate,-0.001812,0.1359
+814,27.57,Ventricles_rate,-0.019704,-0.2402
+814,27.57,Entorhinal_rate,-0.000787,-0.1998
+814,27.57,MMSE_rate,1.731043,-0.3606
+814,27.57,baseline_AGE,71.0,0.0852
+814,27.57,baseline_PTGENDER_encoded,1.0,0.0043
+814,27.57,baseline_PTEDUCAT,16.0,-0.0304

@@ -1,0 +1,7 @@
+,default_0.5,f1_tuned,sensitivity_targeted_85pct
+accuracy,84.46,80.29,60.02
+precision,70.54,52.13,32.66
+sensitivity,42.93,59.78,87.5
+specificity,95.31,85.65,52.84
+f1,53.38,55.7,47.56
+roc_auc,82.46,82.46,82.46

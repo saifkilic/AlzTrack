@@ -1,0 +1,66 @@
+{
+  "model": "CoxPH (ridge)",
+  "features": [
+    "Hippocampus_norm",
+    "Ventricles_norm",
+    "Entorhinal_norm",
+    "MMSE",
+    "AGE",
+    "sex",
+    "EDUC"
+  ],
+  "horizons_years": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "output": "risk_{h}y = 1 - S(h) = probability of CDR increase within h years of the visit",
+  "volume_scaling": "volume / ICV * 1000",
+  "excluded": [
+    "CDR (target leakage)"
+  ],
+  "training_ranges": {
+    "Hippocampus_norm": {
+      "min": 1.5678692240322516,
+      "p1": 2.5077008698118197,
+      "p99": 6.501464567595116,
+      "max": 7.754731907070982
+    },
+    "Ventricles_norm": {
+      "min": 2.874504213109103,
+      "p1": 7.143320951405977,
+      "p99": 62.29462589020859,
+      "max": 115.32377649397453
+    },
+    "Entorhinal_norm": {
+      "min": 0.5999133560920241,
+      "p1": 0.9980496448379703,
+      "p99": 3.7233707116384878,
+      "max": 4.905520526303223
+    },
+    "MMSE": {
+      "min": 9.0,
+      "p1": 19.0,
+      "p99": 30.0,
+      "max": 30.0
+    },
+    "AGE": {
+      "min": 50.0,
+      "p1": 56.0,
+      "p99": 89.0,
+      "max": 92.0
+    },
+    "sex": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "EDUC": {
+      "min": 4.0,
+      "p1": 8.490000000000002,
+      "p99": 20.0,
+      "max": 20.0
+    }
+  }
+}

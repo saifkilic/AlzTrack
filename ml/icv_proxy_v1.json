@@ -1,0 +1,39 @@
+{
+  "name": "icv_proxy_v1",
+  "formula": "ICV_mm3 = intercept + slope * MaskVol_mm3",
+  "intercept": -172952.9,
+  "slope": 1.21161,
+  "unit": "mm3",
+  "proxy": "MaskVol from the '# Measure Mask, MaskVol' line of aseg+DKT.VINN.withCC.stats",
+  "fitted_to": "OASIS-2 eTIV (cm3 x 1000) of the first-visit scans listed in scans",
+  "n_scans": 13,
+  "scans": [
+    "OAS2_0001_MR1",
+    "OAS2_0021_MR1",
+    "OAS2_0066_MR1",
+    "OAS2_0075_MR1",
+    "OAS2_0077_MR1",
+    "OAS2_0087_MR1",
+    "OAS2_0100_MR1",
+    "OAS2_0138_MR1",
+    "OAS2_0140_MR1",
+    "OAS2_0147_MR1",
+    "OAS2_0157_MR1",
+    "OAS2_0162_MR1",
+    "OAS2_0177_MR1"
+  ],
+  "tool": "FastSurfer 2.7.0.dev0+b5a67e8, --seg_only",
+  "pearson_r": 0.9842,
+  "loo_mean_abs_error_pct": 3.12,
+  "loo_worst_error_pct": 9.42,
+  "raw_proxy_bias_vs_eTIV_pct": -7.75,
+  "valid_MaskVol_range_mm3": [
+    1103492.0,
+    1797828.0
+  ],
+  "limits": [
+    "fitted on 13 scans from one cohort (OASIS-2); not validated on other scanners or sites",
+    "calibrated to OASIS eTIV; the ADNI models used FreeSurfer ICV, assumed comparable (not verified)",
+    "outside valid_MaskVol_range_mm3 the line is an extrapolation: flag it"
+  ]
+}

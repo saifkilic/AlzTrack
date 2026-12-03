@@ -1,0 +1,126 @@
+{
+  "feature_cols": [
+    "baseline_Hippocampus_norm",
+    "baseline_Ventricles_norm",
+    "baseline_Entorhinal_norm",
+    "baseline_MMSCORE",
+    "Hippocampus_delta",
+    "Ventricles_delta",
+    "Entorhinal_delta",
+    "MMSE_delta",
+    "interval_years",
+    "Hippocampus_rate",
+    "Ventricles_rate",
+    "Entorhinal_rate",
+    "MMSE_rate",
+    "baseline_AGE",
+    "baseline_PTGENDER_encoded",
+    "baseline_PTEDUCAT"
+  ],
+  "id_col": "RID",
+  "label_col": "label",
+  "thresholds": {
+    "default_0.5": 0.5,
+    "f1_tuned": 0.2663968913968914,
+    "sensitivity_targeted_85pct": 0.12226177938003932
+  },
+  "model_used_for_test": "Calibrated LightGBM",
+  "training_ranges": {
+    "baseline_Hippocampus_norm": {
+      "min": 0.0020747518375753,
+      "p1": 0.002872085369742758,
+      "p99": 0.006379557299717987,
+      "max": 0.0072754259559153
+    },
+    "baseline_Ventricles_norm": {
+      "min": 0.0058988134042501,
+      "p1": 0.0074217468296993,
+      "p99": 0.0605061067758086,
+      "max": 0.0781564846613306
+    },
+    "baseline_Entorhinal_norm": {
+      "min": 0.000599913356092,
+      "p1": 0.001048556196968,
+      "p99": 0.0036356733725725,
+      "max": 0.0040130452824832
+    },
+    "baseline_MMSCORE": {
+      "min": 16.0,
+      "p1": 20.0,
+      "p99": 30.0,
+      "max": 30.0
+    },
+    "Hippocampus_delta": {
+      "min": -0.0026792086774428,
+      "p1": -0.00125937855249237,
+      "p99": 0.0006238984519287097,
+      "max": 0.0017419932395383
+    },
+    "Ventricles_delta": {
+      "min": -0.0368687373027237,
+      "p1": -0.00422873368030239,
+      "p99": 0.021847884365750105,
+      "max": 0.0476535638799075
+    },
+    "Entorhinal_delta": {
+      "min": -0.0019621702101598,
+      "p1": -0.00110405053760759,
+      "p99": 0.0005795338557376299,
+      "max": 0.0014357442574368
+    },
+    "MMSE_delta": {
+      "min": -23.0,
+      "p1": -15.0,
+      "p99": 4.0,
+      "max": 6.0
+    },
+    "interval_years": {
+      "min": 0.2491444216290212,
+      "p1": 0.4791238877481177,
+      "p99": 12.542532511978097,
+      "max": 18.85010266940452
+    },
+    "Hippocampus_rate": {
+      "min": -0.0037482584237748,
+      "p1": -0.000721432570086878,
+      "p99": 0.0005605013535560814,
+      "max": 0.0035347946152299
+    },
+    "Ventricles_rate": {
+      "min": -0.0534377234119834,
+      "p1": -0.002910011214582434,
+      "p99": 0.007176954699494994,
+      "max": 0.0740528699271159
+    },
+    "Entorhinal_rate": {
+      "min": -0.0029477140971831,
+      "p1": -0.000707163682882886,
+      "p99": 0.0005971970671972675,
+      "max": 0.0016952171391754
+    },
+    "MMSE_rate": {
+      "min": -18.40406976744186,
+      "p1": -8.103417180788343,
+      "p99": 4.966202414798949,
+      "max": 9.13125
+    },
+    "baseline_AGE": {
+      "min": 50.0,
+      "p1": 56.0,
+      "p99": 87.0,
+      "max": 91.0
+    },
+    "baseline_PTGENDER_encoded": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p99": 1.0,
+      "max": 1.0
+    },
+    "baseline_PTEDUCAT": {
+      "min": 6.0,
+      "p1": 8.0,
+      "p99": 20.0,
+      "max": 20.0
+    }
+  }
+}

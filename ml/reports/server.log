@@ -1,0 +1,36 @@
+127.0.0.1 - - [29/Nov/2026 20:03:42] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 20:03:42] "GET /defence_brief.html HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 20:03:42] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 20:03:42] "GET /defence_brief.html HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 20:03:42] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 20:03:42] "GET /defence_brief.html HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 20:03:58] "GET /reports/defence_brief.html HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:03:58] "GET /reports/defence_brief.html HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:03:58] "GET /reports/defence_brief.html HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:03:58] "GET /reports/defence/fig_stage_recall.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:05] "GET /reports/defence_brief.html HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:05] "GET /reports/defence_brief.html HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence_brief.html HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence/fig_stage_confusion.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence/fig_leakage.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence/fig_stage_recall.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence/fig_survival.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence/fig_roc.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:06] "GET /reports/defence/fig_thresholds.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_fusion_confusion.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_ablation.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_stage_shap.png HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_icv.svg HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_fusion_shap.png HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_overlay_synthetic.png HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:04:07] "GET /reports/defence/fig_t1.png HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 20:43:27] "GET /reports/defence_brief.html HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:27] "GET /reports/defence/fig_leakage.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:27] "GET /reports/defence/fig_stage_recall.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:27] "GET /reports/defence/fig_stage_confusion.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:27] "GET /reports/defence/fig_survival.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:28] "GET /reports/defence/fig_roc.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:28] "GET /reports/defence/fig_thresholds.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:28] "GET /reports/defence/fig_fusion_confusion.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:28] "GET /reports/defence/fig_ablation.svg HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 20:43:28] "GET /reports/defence/fig_icv.svg HTTP/1.1" 304 -
