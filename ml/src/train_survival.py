@@ -86,8 +86,14 @@ def build_survival_table(clean: pd.DataFrame, min_gap_days: int = 30) -> pd.Data
 
 
 def assign_split(tab: pd.DataFrame, data_dir: str, test_frac=0.2, seed=42) -> pd.Series:
-    """Subjects in the old frozen test set stay in test; old train/val stay in dev; unseen subjects are
-    assigned at random. One row per subject, so the split is group-aware by construction."""
+    """Subjects in the old frozen test set stay in test; old train/val stay in dev.
+
+    Unseen subjects (in practice all of ADNI2/ADNIGO, which the old pair split never contained) are
+    assigned by a seeded draw stratified on event status, so progressors and non-progressors each keep
+    `test_frac` in test and the split reproduces exactly. The earlier unstratified draw left the test
+    event rate to chance (154/446 = 34.5% against 36.2% overall). One row per subject, so the split is
+    group-aware by construction.
+    """
     proc = os.path.join(data_dir, "processed")
     old_te, old_dev = set(), set()
     try:
@@ -95,15 +101,23 @@ def assign_split(tab: pd.DataFrame, data_dir: str, test_frac=0.2, seed=42) -> pd
         old_dev = set(pd.read_csv(os.path.join(proc, "adni_train_val.csv"), usecols=["RID"])["RID"].astype(int))
     except (FileNotFoundError, ValueError):
         print("Old split files not found: using a fresh stratified subject split.")
-    rng = np.random.default_rng(seed)
     split = pd.Series("dev", index=tab.index)
+    unseen = []
     for i, rid in tab["RID"].items():
         if rid in old_te:
             split[i] = "test"
         elif rid in old_dev:
             split[i] = "dev"
         else:
-            split[i] = "test" if rng.random() < test_frac else "dev"
+            unseen.append(i)
+    if unseen:
+        rng = np.random.default_rng(seed)
+        for _, grp in tab.loc[unseen].groupby("event"):      # sorted keys: reproducible
+            idx = list(grp.index)
+            order = rng.permutation(len(idx))
+            n_test = int(round(test_frac * len(idx)))
+            split.loc[[idx[k] for k in order[:n_test]]] = "test"
+        print(f"Unseen subjects: {len(unseen)} (event-stratified {test_frac:.0%} test draw, seed {seed}).")
     overlap = set(tab.loc[split == "dev", "RID"]) & set(tab.loc[split == "test", "RID"])
     assert not overlap, "subject leakage between dev and test"
     return split
@@ -143,27 +157,36 @@ def km_null(y_tr, n, times):
 
 
 def evaluate(model, tr, te, horizons=HORIZONS):
-    """Metrics of a fitted model on `te`, using `tr` only for censoring weights / the KM null."""
+    """Metrics of a fitted model on `te`, using `tr` only for censoring weights / the KM null.
+
+    Each horizon is scored on its own: a horizon the censoring distribution cannot support is left NaN
+    and named in `horizons_estimable`, instead of taking every other horizon down with it. The earlier
+    batched call let one unsupported horizon raise inside `cumulative_dynamic_auc` and blanked AUC and
+    Brier skill at all three horizons for that fold.
+    """
     y_tr, y_te = surv_array(tr), surv_array(te)
     X_te = te[FEATURES]
     risk = model.predict(X_te)
     res = {"c_index": concordance_index_censored(y_te["event"], y_te["time"], risk)[0]}
-    times = np.array([h for h in horizons if y_te["time"].min() < h < y_te["time"].max()
-                      and y_tr["time"].min() < h < y_tr["time"].max()])
     for h in horizons:
         res[f"auc_{int(h)}y"] = np.nan
         res[f"brier_skill_{int(h)}y"] = np.nan
-    if len(times):
+    estimable = []
+    for h in horizons:
+        # a horizon is estimable only when the fit and the evaluation follow-up both straddle it
+        if not (y_tr["time"].min() < h < y_tr["time"].max()
+                and y_te["time"].min() < h < y_te["time"].max()):
+            continue
         try:
-            auc, _ = cumulative_dynamic_auc(y_tr, y_te, risk, times)
-            for h, a in zip(times, np.atleast_1d(auc)):
-                res[f"auc_{int(h)}y"] = float(a)
-            _, b = brier_score(y_tr, y_te, survival_probs(model, X_te, times), times)
-            _, b0 = brier_score(y_tr, y_te, km_null(y_tr, len(te), times), times)
-            for h, bb, bn in zip(times, np.atleast_1d(b), np.atleast_1d(b0)):
-                res[f"brier_skill_{int(h)}y"] = float(1 - bb / bn)
-        except Exception as e:                           # keep the run alive, report the reason
-            print("  metric warning:", e)
+            auc, _ = cumulative_dynamic_auc(y_tr, y_te, risk, [h])
+            _, b = brier_score(y_tr, y_te, survival_probs(model, X_te, [h]), [h])
+            _, b0 = brier_score(y_tr, y_te, km_null(y_tr, len(te), [h]), [h])
+            res[f"auc_{int(h)}y"] = float(np.atleast_1d(auc)[0])
+            res[f"brier_skill_{int(h)}y"] = float(1 - np.atleast_1d(b)[0] / np.atleast_1d(b0)[0])
+            estimable.append(int(h))
+        except Exception as e:                           # keep the run alive, name the horizon
+            print(f"  metric warning at {int(h)}y:", e)
+    res["horizons_estimable"] = "|".join(str(h) for h in estimable)
     return res
 
 
@@ -182,6 +205,13 @@ def cv_compare(dev, fast=False, seed=42):
             rows.append(r)
             print(f"  {name:26s} fold {k}: C={r['c_index']:.3f}")
     return pd.DataFrame(rows)
+
+
+def cv_summary(cv: pd.DataFrame) -> pd.DataFrame:
+    """Mean/std of the numeric fold metrics per model. Non-numeric columns (horizons_estimable) are
+    excluded rather than aggregated, which would raise."""
+    numeric = cv.select_dtypes(include="number").assign(model=cv["model"])
+    return numeric.groupby("model").agg(["mean", "std"]).drop(columns="fold", level=0).round(3)
 
 
 def bootstrap_cindex(model, te, n=1000, seed=0):
@@ -219,7 +249,7 @@ def main(data_dir="../data", report_dir="../reports", model_dir="../models", fas
     print("\n== 5-fold CV on dev (nested grid search) ==")
     cv = cv_compare(dev, fast)
     cv.to_csv(os.path.join(report_dir, "survival_cv_folds.csv"), index=False)
-    summ = cv.groupby("model").agg(["mean", "std"]).drop(columns="fold", level=0).round(3)
+    summ = cv_summary(cv)
     summ.to_csv(os.path.join(report_dir, "survival_cv_summary.csv"))
     print(summ.to_string())
 

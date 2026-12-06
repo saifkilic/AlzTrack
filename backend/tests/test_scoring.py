@@ -190,8 +190,14 @@ def test_later_visit_before_baseline_is_rejected(tmp_path):
 
 def test_invalid_inputs_raise_with_all_reasons(tmp_path):
     with pytest.raises(sc.InputValidationError) as e:
-        service(tmp_path).analyze(visit(age=30, mmse=40))
+        service(tmp_path).analyze(visit(age=12, mmse=40))   # implausible age + impossible MMSE
     assert len(e.value.result.errors) == 2
+
+
+def test_age_outside_training_range_scores_with_a_visible_flag(tmp_path):
+    """Flag and allow: a 30-year-old is outside 50-104 but is not an input error."""
+    out = service(tmp_path).analyze(visit(age=30))
+    assert any(f["code"] == "value_unusual" and "age" in f["message"] for f in out["flags"])
 
 
 def test_missing_icv_is_an_error_but_mask_volume_works(tmp_path):

@@ -108,6 +108,25 @@ def test_collect_with_subjects_keeps_rows_with_their_own_subject(tmp_path, capsy
     assert len(rows) == len(subjects) * len(agreement.STRUCTURES)
 
 
+def test_main_writes_the_csv_and_plot(tmp_path, capsys):
+    """Regression: main() used `per_structure` without ever building it (NameError)."""
+    for sid, hippo in (("S1", 10), ("S2", 12), ("S3", 14)):
+        _write_seg(tmp_path / "fast" / sid / "mri" / "aparc.DKTatlas+aseg.deep.mgz",
+                   {17: hippo, 53: hippo, 4: 5, 43: 5, 1006: 2, 2006: 2})
+        _write_seg(tmp_path / "recon" / sid / "mri" / "aparc+aseg.mgz",
+                   {17: hippo - 1, 53: hippo - 1, 4: 5, 43: 5, 1006: 2, 2006: 2})
+
+    out = tmp_path / "reports" / "agreement.csv"
+    assert agreement.main(["--fastsurfer", str(tmp_path / "fast"),
+                           "--recon", str(tmp_path / "recon"), "--out", str(out)]) == 0
+    assert out.exists()
+    text = out.read_text()
+    for structure in agreement.STRUCTURES:
+        assert structure in text
+    assert out.with_suffix(".png").exists()
+    assert "hippocampus" in capsys.readouterr().out
+
+
 def test_collect_skips_subjects_without_recon_all(tmp_path, capsys):
     _write_seg(tmp_path / "fast" / "S1" / "mri" / "aparc.DKTatlas+aseg.deep.mgz", {17: 4, 4: 4, 1006: 4})
     _write_seg(tmp_path / "fast" / "S2" / "mri" / "aparc.DKTatlas+aseg.deep.mgz", {17: 4, 4: 4, 1006: 4})

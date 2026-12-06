@@ -16,6 +16,11 @@ Layout expected (one directory per subject in each root):
 
 Usage:
     python agreement.py --fastsurfer <root> --recon <root> --out ../reports/agreement
+
+`<fastsurfer_root>` is the directory the Colab batch wrote (one `<MRI ID>/mri/...` folder per
+scan), and `<recon_root>` is the FreeSurfer subjects dir after `recon-all` (`<sid>/mri/aparc+aseg.mgz`).
+Until both exist there is no agreement result to report -- the OASIS eTIV/nWBV calibration
+(`extraction.py calibrate`) is a proxy check, not FastSurfer-vs-FreeSurfer agreement.
 """
 from __future__ import annotations
 
@@ -209,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, values in pairs.items():
         if len(values) < 2:
             raise SystemExit(f"need at least two paired subjects for {name}, found {len(values)}")
+    per_structure = {name: bland_altman(values) for name, values in pairs.items()}
     write_csv(per_structure, args.out, subject_rows)
     png = plot_bland_altman(pairs, Path(args.out).with_suffix(".png"))
 

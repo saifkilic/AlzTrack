@@ -1,7 +1,7 @@
 """Stage model v4 experiment: extra FreeSurfer regions and an ordinal objective.
 
-Frozen comparison against the shipped stage model (cross_sectional_adni_v3: 67.3% accuracy,
-macro-F1 0.667, MCI recall 52.6%) on the notebook-10 split, rebuilt here and asserted identical.
+Frozen comparison against the shipped stage model (cross_sectional_adni_v3: 67.61% accuracy,
+macro-F1 0.670, MCI recall 74.6%) on the notebook-10 split, rebuilt here and asserted identical.
 
 Arms, all on the same 9,756-visit cohort and the same 80/20 subject-grouped split:
 

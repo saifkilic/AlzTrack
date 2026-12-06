@@ -248,7 +248,10 @@ def extract_volumes(scan_path: str, subject_id: str, settings: Settings, work_di
     }
     missing = [k for k, v in volumes.items() if v is None]
     if missing:
-        raise ExtractionError(f"segmentation is missing structures: {missing}")
+        # A one-sided label set is None here (not half the structure): say which labels were absent.
+        detail = summary.get("_missing") or []
+        raise ExtractionError(f"segmentation is missing structures: {missing}" +
+                             (f" ({'; '.join(detail)})" if detail else ""))
 
     # Generate ROI overlay image (Coronal, Axial, Sagittal panels). Failure is non-fatal: the
     # volumes are already good, so the visit still scores, but the reason is returned and stored.

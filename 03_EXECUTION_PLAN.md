@@ -66,9 +66,10 @@ Three things changed since the first draft, all worth naming honestly rather tha
 
 - [x] Cleaning → `ml/data/interim/{adni,oasis2}_clean.csv`.
 - [x] `labeling.py` logic: baseline→follow-up pairs, CDR/CDGLOBAL excluded after label derivation. **Also caught and closed a second leak the original plan didn't anticipate**: `followup_DIAGNOSIS` and 26 `followup_DX*` columns, which encode the same progression the label describes.
-- [x] `features.py`: `FeatureConfig` per dataset, ICV normalization (with `already_normalized` handling for OASIS-2's pre-normalized nWBV), deltas, demographics. Promoted from notebook to module, with an assert proving the promotion reproduced the inline run exactly (4,435 pairs / 1,239 subjects).
+- [x] `features.py`: `FeatureConfig` per dataset, ICV normalization (with `already_normalized` handling for OASIS-2's pre-normalized nWBV), deltas, demographics. Promoted from notebook to module. The original promotion reproduced the inline run exactly (4,435 pairs / 1,239 subjects); that assert now compares against the current pairs table, because the baseline fix below deliberately changes the count.
 - [x] `splitting.py` + `test_splitting.py`: group-aware splits, 7 passing tests **including one that deliberately constructs a leaky split and proves the detector raises on it**.
-- [x] Frozen held-out test sets created: `adni_test.csv` (956 pairs / 248 subjects), `oasis2_test.csv` (46 pairs / 30 subjects).
+- [x] Frozen held-out test set created: `adni_test.csv` (**888 pairs / 246 subjects**, 20.7% converted). OASIS-2 has **no** held-out set by design — its numbers come from the 5-fold group CV in `oasis2_cv.csv` (44–45 pairs and 7–8 conversions per fold).
+- [x] **Pairing fix (post-audit):** the baseline is now the first visit with a complete baseline, not the first dated visit. On `adni_clean.csv` this keeps **6,765 usable pairs / 2,004 subjects** instead of 4,448 / 1,239, and brings ADNI2 (635 subjects) and ADNIGO (116) back into the pair cohort. Code and tests are updated; the saved pair/fusion artifacts still use the old pairing until notebooks 04→05→07→09 are re-run.
 
 **Current position: Phase 2 complete. (Later phases are now further along — see the status in each phase and the running-total table at the end.)**
 
@@ -81,7 +82,7 @@ Three things changed since the first draft, all worth naming honestly rather tha
 - [x] Days 9-10: Ghiasi et al. protocol-level baseline on OASIS-2 (SVC + LightGBM) reproduced — `baseline_oasis2_v1`, CV ROC-AUC 0.702, ~37 converting pairs (report the nested-CV figure, not the best-of-grid one).
 - [x] **Day 9-10 gate: feature-availability audit result from Phase 3b arrives here.** Result: hippocampus, ventricles and entorhinal are produced; **ICV is not** (seg-only). Handled by the MaskVol proxy rather than by dropping ICV (every volume feature is normalised by it) — see pipeline doc 11.3.
 - [x] Days 11-13: ADNI fusion model trained (logistic baseline → LightGBM/XGBoost), calibrated, threshold-tuned, SHAP-explained; shipped-artifact test ROC-AUC **82.5%**, precision 52.1% / sensitivity 59.8% / specificity 85.7% at threshold 0.2664. Framing resolved: its label is retrospective ("did progression already happen"), so it is served as an explicitly labelled **interval judgement** (`interval_progression`), and the survival model below remains the forward risk.
-- [x] Day 14: Separate cross-sectional stage model trained — shipped version `cross_sectional_adni_v3` (XGBoost, MCI weight 1.5x), test macro-AUC-OVR 0.842.
+- [x] Day 14: Separate cross-sectional stage model trained — shipped version `cross_sectional_adni_v3` (XGBoost, MCI weight 1.5x), test macro-AUC-OVR **0.849** (accuracy 67.61%, macro-F1 0.670).
 - [x] Day 15: Full cross-validated evaluation pass saved to `ml/reports/`.
 - [x] **Added after evaluation (not in the original plan):** prospective survival model `train_survival.py` → `survival_adni_v1` (CoxPH ridge; CV C-index 0.738, test C-index 0.781, 95% CI 0.748–0.817; 1/2/3-year AUC 0.848/0.820/0.868). Replaces fusion at inference. Progression percentiles (`progression_reference_v1.json`) were added in the same pass.
 
@@ -99,7 +100,7 @@ Three things changed since the first draft, all worth naming honestly rather tha
 - [ ] FreeSurfer `recon-all` background runs on 10–15 subjects — **not done**. This is the one remaining Phase 3b/3c item (the real FastSurfer-vs-FreeSurfer agreement check).
 - [x] Days 14-16: Wrapped as `ml/src/extraction.py` with the CLI + helpers the worker calls (`fastsurfer_command`, `scan_summary`, `estimate_icv`); `backend/app/services/extraction.py` wraps it for the job queue. Measured runtime feeds `EXTRACTION_TIMEOUT_SECONDS=7200`.
 - [x] `dcm2niix` DICOM conversion — the worker converts a zipped DICOM series (or a single `.dcm`) during the extraction job, then checks the result is a 3D volume. Requires `dcm2niix` on the worker's PATH.
-- [ ] `test_extraction_schema.py` — **not written**. The extraction → model contract is enforced at runtime by `scoring.py` schema checks instead.
+- [x] `test_extraction_schema.py` — written. Locks the DKT label pairs, the mm³ unit, the keys the backend maps and the one-sided-hemisphere guard, alongside the runtime `scoring.py` schema checks.
 
 ## Phase 3c — Evaluation depth & extraction agreement (Days 16-19, follows 3 and 3b)
 
@@ -127,7 +128,7 @@ Three things changed since the first draft, all worth naming honestly rather tha
 - [x] Day 23: Auth (register/login/me, argon2 + HMAC bearer tokens, `get_current_user`) and patient create/list/get. Not yet: password reset, roles beyond admin/clinician.
 - [x] Day 24: Scan upload — NIfTI/MGZ/Analyze, single `.dcm`, or zipped DICOM series (validated against the shared format registry, stored, queued) — and the job table with `queued → processing → done/failed`; polling worker (`python -m app.worker.job_runner`) that converts DICOM with `dcm2niix` and calls the extraction wrapper; manual volume entry endpoint that skips extraction and accepts a measured ICV or `mask_vol_mm3` for the proxy. Uploads are size-capped (`MAX_UPLOAD_BYTES`, zips included), a lone Analyze half (`.img` or `.hdr`) is rejected, and per-visit work directories are removed after each job (with a startup prune for crashed workers).
 - [x] Day 25: `scoring.py` loads the real exported artifacts and scores through the API, with schema validation, ICV resolution and two-visit progression. Routing follows `01_PROJECT_STRUCTURE.md` §4 (stage + survival risk + progression), and unsupported input is rejected with the manual-entry offer.
-- [x] Tests: `backend/tests/test_api.py` (35 endpoint/worker tests) + `test_scoring.py` (22) — 57 passing.
+- [x] Tests: `backend/tests/test_api.py` + `test_scoring.py` + `test_explain.py` — **70 passing**.
 - [x] ROI overlay: generated in the extraction job, stored under `UPLOAD_DIR` (survives work-dir cleanup) and served by `GET /visits/{id}/overlay`.
 - [ ] Still missing for Phase 5 to be called finished: run against a real PostgreSQL instance (the `FOR UPDATE SKIP LOCKED` claim is only exercised in code), `Dockerfile`, and `docker/docker-compose.yml` (`api`, `worker`, `db`).
 

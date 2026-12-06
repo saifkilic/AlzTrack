@@ -6,8 +6,11 @@ and (once run) 06_features_oasis2.ipynb.
 
 This module is imported by:
   - the feature-engineering notebooks (exploration/verification only, no logic duplicated there)
-  - train_baseline.py / train_fusion.py (training)
+  - train_survival.py (training)
   - backend/app/services/scoring.py (inference — MUST match training exactly)
+
+`train_baseline.py` and `train_fusion.py` are empty stubs: the OASIS-2 baseline is trained in
+notebook 08 / `freeze_models.py`, and fusion v2 in notebook 09.
 
 Do not reimplement any of this logic in the backend. If the backend needs it,
 import from here (directly, or via a copy built by the same build process).
@@ -50,13 +53,19 @@ class FeatureConfig:
         # baseline_{date_col} and followup_{date_col} in the pairs table.
         # When set, compute_visit_interval() derives interval_years from the
         # difference between these two dates. Mutually exclusive with
-        # interval_days_col — set at most one.
+        # interval_days_col — setting both raises ValueError in __init__.
         self.interval_days_col = interval_days_col
         # Alternative to date_col: a column that IS the interval directly, in
         # days (e.g. OASIS-2's "MR Delay"), present as followup_{interval_days_col}
         # (days since the subject's own baseline scan). Not used by ADNI_CONFIG
         # today; present so OASIS-2 can adopt the same rate-of-change logic
         # later without duplicating it.
+
+        if date_col is not None and interval_days_col is not None:
+            raise ValueError(
+                "FeatureConfig: set at most one of date_col and interval_days_col -- "
+                "they are two ways to derive the same interval_years column."
+            )
 
 
 # Validated ADNI configuration (matches 05_features_adni.ipynb exactly, plus
@@ -245,9 +254,11 @@ def filter_complete_cases(df, config, verbose=True):
     """
     Three-step complete-case filter: volumes -> MMSE -> demographics.
 
-    KNOWN LIMITATION (ADNI, confirmed in 05_features_adni.ipynb): this filter
-    retains only 44.3% of pairs (10,007 -> 4,435), almost entirely at the
-    volume step. Volumetric missingness varies across baseline-age buckets by
+    KNOWN LIMITATION (ADNI, measured in 05_features_adni.ipynb): most of the
+    loss is at the volume step, and the retained count depends on which pair
+    table is supplied (the pre-fix table retained 44.3%, 10,007 -> 4,435).
+    Quote the printed counts for the table actually in use, not a pinned
+    number. Volumetric missingness varies across baseline-age buckets by
     ~22 percentage points (46-69%), but NOT monotonically with age — it is
     highest in the 50s/60s and lowest in the 70s/80s, which is the opposite of
     age-driven dropout. Run check_missingness_by_group(df, config,

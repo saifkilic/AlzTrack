@@ -1,0 +1,27 @@
+{
+  "cohort": "ADNI cross-sectional train/val visits, subject-grouped 5-fold",
+  "n_visits": 7805,
+  "n_subjects": 2393,
+  "class_share": {
+    "MCI": 0.4784112748238309,
+    "Normal": 0.38757206918641895,
+    "AD": 0.13401665598975016
+  },
+  "resampling": "SMOTETomek(SMOTE(k_neighbors=3)) inside an imblearn Pipeline, fold-train only",
+  "paired_delta_macro_f1_smote_plus_weights_vs_weights": {
+    "delta_macro_f1": 0.002633047857930837,
+    "ci_low": -0.007204611273257716,
+    "ci_high": 0.012508394181416893,
+    "p_two_sided": 0.634,
+    "n_boot": 1000
+  },
+  "paired_delta_macro_f1_smote_vs_weights": {
+    "delta_macro_f1": 0.01145565634016732,
+    "ci_low": 0.0008901493744712472,
+    "ci_high": 0.021927151138516045,
+    "p_two_sided": 0.036,
+    "n_boot": 1000
+  },
+  "rule": "resampling is worth shipping only if delta macro-F1 is positive with a 95% CI excluding 0",
+  "runtime_seconds": 64.2
+}

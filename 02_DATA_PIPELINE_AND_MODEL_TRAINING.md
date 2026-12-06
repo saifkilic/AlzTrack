@@ -179,7 +179,7 @@ for train_idx, test_idx in sgkf.split(X, y, groups=subject_ids):
 
 ## 8. Model training
 
-### 8.1 Baseline reproduction (OASIS-2) — `train_baseline.py`
+### 8.1 Baseline reproduction (OASIS-2) — notebook 08 / `freeze_models.py`
 
 Reproduce Ghiasi et al. (2026) as closely as the different task formulation allows before building anything else: SVC and LightGBM, same feature exclusions (CDR out), same group-aware split.
 
@@ -206,7 +206,7 @@ Reproduce Ghiasi et al. (2026) as closely as the different task formulation allo
 
 - Trained on single-visit rows (not pairs) with the CDR-derived 3-class target (`labeling.cdr_to_stage`: 0 → Normal, 0.5 → MCI, ≥1 → Alzheimer's-consistent). Features: normalized volumes + MMSE + demographics (no deltas).
 - Same group-aware-split discipline applies even though there are no pairs. Held-out subject split lives in `adni_cross_sectional_test.csv` / `_train_val.csv`.
-- **v3 = XGBoost**, chosen over LightGBM on group-aware CV (macro AUC-OVR 0.836 vs 0.823), with a custom MCI class weight of 1.5x. Test: accuracy 67.3%, macro-F1 0.667, macro-AUC-OVR **0.842** (`cross_sectional_test_metrics.csv`).
+- **v3 = XGBoost**, chosen over LightGBM on group-aware CV (macro AUC-OVR **0.833 vs 0.832** — a 0.1 pp difference, i.e. within noise and not backed by a paired test; notebook 10 selects on CV rank alone), with a custom MCI class weight of 1.5x. Test: accuracy **67.61%**, macro-F1 **0.670**, macro-AUC-OVR **0.849** (`cross_sectional_test_metrics.csv`), with subject-level bootstrap 95% CIs from `stage_metrics_ci.py` (`cross_sectional_test_metrics_ci.csv`): **0.6458–0.7054**, **0.6373–0.6992**, **0.8280–0.8678**.
 - A decision-threshold override ("if p(MCI) ≥ t, call it MCI") was built and evaluated in notebook 10; it is **shipped disabled** (`use_mci_threshold: false`, plain argmax), but the rule and its tests remain in case the threshold is re-enabled after the clinician conversation.
 - v1 and v2 artifacts are kept for comparison; the backend loads v3.
 

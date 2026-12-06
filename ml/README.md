@@ -16,6 +16,15 @@ Research-only artifacts (not loaded by the app): `baseline_oasis2_v1` (Ghiasi et
 protocol-level baseline), `fusion_adni_v2` (binary pair model, superseded by the survival
 model), `cross_sectional_adni_v2` / `cross_sectional_v1` and `fusion_adni_v1`.
 
+> **Artifact status (December 2026).** `data/interim/adni_pairs.csv`,
+> `data/processed/adni_features.csv`, `adni_train_val.csv` / `adni_test.csv`,
+> `models/fusion_adni_v1.joblib` / `fusion_adni_v2.joblib` and
+> `models/progression_reference_v1.json` were built from the **pre-fix**
+> 10,007-pair / 2,257-subject table. Notebook 04 now builds ~6,765 pairs / 2,004 subjects,
+> so re-running 04 → 05 → 07 → 09 changes every pair and fusion number. The cross-sectional
+> stage tables and the survival table are built from `adni_clean.csv` and are **not**
+> affected by the pairing change. The rebuild is tracked in `../AUDIT_AND_PLAN.md`.
+
 ---
 
 ## 1. Environment
@@ -44,7 +53,7 @@ reports/             # metrics tables, figures, extraction results
 models/              # serialized artifacts + schema sidecars
 ```
 
-`data/` is not in version control (OASIS-2 alone is 43 GB).
+MRI scans are git-ignored (OASIS-2 alone is 43 GB). The **tabular** exports under `data/raw/` and the derived CSVs in `data/interim/` and `data/processed/` **are** tracked; treat them as restricted research data (ADNI data-use agreement / OASIS registration) and do not redistribute them.
 
 ## 3. ADNI merge table
 
@@ -76,6 +85,8 @@ cd src
 # 1. survival risk model (ships) — writes reports/survival_*.csv + models/survival_adni_v1*
 python train_survival.py cvonly     # CV only, never touches the test set
 python train_survival.py            # scores the frozen test set ONCE (flag-file guarded)
+python train_survival_stacked.py    # E8: stage-conditioned Cox, nested CV, paired bootstrap (dev only)
+python stage_imbalance.py           # SMOTE/Tomek vs class weights for the rare AD class (5-fold, grouped)
 
 # 2. stage model: notebooks/10_cross_sectional_model.ipynb (v3 = XGBoost)
 # 3. baseline reproduction: notebooks/08_baseline_oasis2.ipynb
@@ -137,7 +148,9 @@ prints which table it used per model — check that line.
   flags it.
 - **Survival model**: CV C-index 0.738 ± 0.028; test C-index 0.781 (95% CI 0.748–0.817);
   time-dependent AUC 0.848 / 0.820 / 0.868 at 1/2/3 y.
-- **Stage model**: test accuracy 67.3%, macro-F1 0.667, macro-AUC-OVR 0.842.
+- **Stage model**: test accuracy 67.61% (95% CI 64.58–70.54), macro-F1 0.670 (63.73–69.92),
+  macro-AUC-OVR 0.849 (82.80–86.78); CIs are subject-level bootstrap, `src/stage_metrics_ci.py` →
+  `reports/cross_sectional_test_metrics_ci.csv`.
 - **Fusion v2 operating point** (served as the retrospective interval head): threshold **0.2664**
   (`f1_tuned` from its schema), 888 held-out pairs / 184 positives → precision **52.1%**,
   sensitivity **59.8%**, specificity **85.7%**, accuracy 80.3%, F1 55.7%, ROC-AUC 82.5%
@@ -146,19 +159,26 @@ prints which table it used per model — check that line.
   from the same artifact; at 0.5 the artifact gives 70.5/42.9/95.3 and at 0.1223 it gives 32.7/87.5/52.8
   (precision/sensitivity/specificity). The previous table's 65.8% sensitivity at 0.5 came from the
   notebook model and is superseded.
-- **Baseline (OASIS-2)**: CV ROC-AUC 0.702 with ~37 converting pairs — protocol-level reference.
+- **Baseline (OASIS-2)**: CV ROC-AUC 0.702 with 37 converting pairs — protocol-level reference
+  (the selected eTIV/ASF configuration gives 70.8, 95% CI 59.8–79.9; 2 of 21 paired comparisons
+  exclude zero, which is about what chance alone predicts, so no feature set is demonstrably better).
 
 ## 6. Tests
 
 ```bash
-cd ml && pytest tests/ -v      # 43 passing
+cd ml && pytest tests/ -v      # 87 passing
 ```
 
 - `test_splitting.py` — group-aware splits, including a deliberately leaky split that the
   detector must raise on.
-- `test_validation.py` — clinical ranges, scale-bug errors, flat-image rejection.
+- `test_validation.py` — clinical ranges, age flag-and-allow, scale-bug errors, flat-image rejection.
+- `test_labeling.py` — stage labels and baseline-aware pair construction (ADNI2 regression).
 - `test_progression.py` — reference shape/monotonicity, interval guard, speed labels.
-- `test_overlay.py` — slice selection, empty segmentation, PNG generation, NIfTI end-to-end, missing inputs.
+- `test_extraction_schema.py` — extraction→model keys/units and one-sided-hemisphere guard.
+- `test_overlay.py` — slice selection, radiological L/R, PNG generation, NIfTI end-to-end, missing inputs.
+- `test_stage_metrics_ci.py` — point metrics, subject-level bootstrap determinism, dropped resamples.
+- `test_train_survival.py` — old split roles preserved, unseen subjects drawn per event stratum, a
+  non-estimable horizon is named instead of blanking the others, CV summary skips string columns.
 
 `pytest.ini` sets `pythonpath = src`, so tests import modules directly (`from splitting import …`).
 
@@ -170,7 +190,7 @@ cd ml && pytest tests/ -v      # 43 passing
 - **No FastSurfer-vs-FreeSurfer `recon-all` agreement run.** Its place is taken by ICV proxy
   calibration plus the sensitivity sweeps; the Bland–Altman result is still missing.
 - **DICOM needs `dcm2niix` on the worker's PATH.** A zipped series (or a single `.dcm`) is converted during the extraction job; without the binary the visit fails with an explicit message. `dcm2niix` itself is not installed by this repository.
-- `test_labeling.py`, `test_features.py` and `test_extraction_schema.py` are not written.
+- `test_features.py` is not written.
 - `src/config.py`, `data_loading.py`, `evaluate.py`, `explain.py`, `train_baseline.py`,
   `train_fusion.py` and `segmentation.py` are empty stubs — that logic currently lives in the
   notebooks and in the training/freeze scripts.

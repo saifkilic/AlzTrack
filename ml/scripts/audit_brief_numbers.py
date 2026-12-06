@@ -5,9 +5,10 @@ values stored in ml/reports/*.csv, ml/models/*_schema.json and the saved provena
 appear in several conventions (fractions vs percentages, rounded to 1 or 2 dp), so each stored value
 is registered under all of them before matching.
 
-Output is a TSV of numbers with no match, for manual review — a miss means "not found automatically",
-not necessarily "wrong": counts from the raw cohort (subjects, scans, pairs) come from notebooks and
-will legitimately show up here.
+Output is a TSV of numbers with no match, filed under the brief section they appear in, for manual
+review — a miss means "not found automatically", not necessarily "wrong": counts from the raw cohort
+(subjects, scans, pairs) come from notebooks and will legitimately show up here, and a sentence that
+quotes a superseded table on purpose ("the earlier table recorded ...") will show up too.
 
     ml/.venv311/Scripts/python.exe ml/scripts/audit_brief_numbers.py
 """
@@ -23,6 +24,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BRIEF = ROOT / "reports" / "defence_brief.html"
 OUT = ROOT / "reports" / "brief_number_audit.tsv"
+HEADING = re.compile(r"<h[1-4][^>]*>(.*?)</h[1-4]>", re.S | re.I)
+
+
+def clean_text(html: str) -> str:
+    """Strip scripts/styles/tags and normalise spacing, keeping thousands separators out of tokens."""
+    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)      # 2,257 -> 2257 so the token parses whole
+
+
+def sections(html: str) -> list[tuple[str, str]]:
+    """Split the brief on its headings. A number with no source is only actionable if the reviewer can
+    find it, so every row is filed under the heading above it."""
+    marks = [(m.start(), m.end(), clean_text(m.group(1)).strip()) for m in HEADING.finditer(html)]
+    out, prev_end, prev_title = [], 0, "(preamble)"
+    for start, end, title in marks:
+        out.append((prev_title, html[prev_end:start]))
+        prev_end, prev_title = end, title
+    out.append((prev_title, html[prev_end:]))
+    return out
 
 
 def stored_values() -> tuple[set[str], dict[str, str]]:
@@ -104,39 +126,37 @@ def stored_values() -> tuple[set[str], dict[str, str]]:
 
 def main() -> int:
     sys.stdout.reconfigure(errors="replace")
-    variants, origin = stored_values()
-    text = BRIEF.read_text(encoding="utf-8")
-    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", text, flags=re.S)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"\s+", " ", text)
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # 2,257 -> 2257 so the token parses whole
-
+    variants, _origin = stored_values()
     pattern = re.compile(r"(?<![\w.])([-\u2212]?\d+(?:[.,]\d+)?)\s*(%|pp|points|s\b|)?")
-    rows = []
-    for m in pattern.finditer(text):
-        raw = m.group(1).replace(",", "").replace("\u2212", "-")
-        try:
-            value = float(raw)
-        except ValueError:
-            continue
-        if " " in raw or raw.endswith("."):
-            continue
-        decimals = len(raw.split(".")[1]) if "." in raw else 0
-        key = f"{value:.{decimals}f}"
-        if key in variants or raw in variants:
-            continue
-        context = text[max(0, m.start() - 90):m.end() + 60].strip()
-        rows.append({"value": raw, "unit": (m.group(2) or "").strip(), "context": context})
+    rows, matched = [], 0
+    for section, body in sections(BRIEF.read_text(encoding="utf-8")):
+        text = clean_text(body)
+        for m in pattern.finditer(text):
+            raw = m.group(1).replace(",", "").replace("\u2212", "-")
+            try:
+                value = float(raw)
+            except ValueError:
+                continue
+            if " " in raw or raw.endswith("."):
+                continue
+            decimals = len(raw.split(".")[1]) if "." in raw else 0
+            key = f"{value:.{decimals}f}"
+            if key in variants or raw in variants:
+                matched += 1
+                continue
+            context = text[max(0, m.start() - 90):m.end() + 60].strip()
+            rows.append({"value": raw, "unit": (m.group(2) or "").strip(),
+                         "section": section, "context": context})
 
     with OUT.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["value", "unit", "context"], delimiter="\t")
+        writer = csv.DictWriter(fh, fieldnames=["value", "unit", "section", "context"], delimiter="\t")
         writer.writeheader()
         writer.writerows(rows)
 
     print(f"stored value variants: {len(variants)}")
-    print(f"unmatched numeric tokens: {len(rows)} -> {OUT}")
+    print(f"numeric tokens: {matched + len(rows)} ({matched} matched, {len(rows)} unmatched) -> {OUT}")
     for r in rows[:40]:
-        print(f"  {r['value']:>10} {r['unit']:<3} | {r['context'][:120]}")
+        print(f"  {r['value']:>10} {r['unit']:<3} | {r['section'][:40]:<40} | {r['context'][:90]}")
     return 0
 
 

@@ -30,6 +30,19 @@ def test_find_roi_slices_finds_correct_max_cross_section():
     assert slices["coronal_vent"] == 50
 
 
+def test_radiological_flip_puts_patient_left_on_image_right():
+    """RAS column 0 is the patient's LEFT; radiological display mirrors it so 'R' is correct."""
+    a = np.zeros((2, 4))
+    a[:, 0] = 1.0
+    flipped = overlay._orient_slice(a, flip_h=True)
+    assert flipped[:, -1].all() and not flipped[:, 0].any()
+    assert overlay._orient_slice(a, flip_h=False) is a
+    # Coronal/axial carry "R/L" edge labels and must be mirrored; sagittal carries "P/A".
+    assert overlay.VIEW_FLIP_H["coronal"] is True
+    assert overlay.VIEW_FLIP_H["axial"] is True
+    assert overlay.VIEW_FLIP_H["sagittal"] is False
+
+
 def test_find_roi_slices_handles_empty_segmentation():
     seg = np.zeros((50, 50, 50), dtype=int)
     slices = overlay.find_roi_slices(seg)

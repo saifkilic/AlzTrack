@@ -48,6 +48,17 @@ ROI_SPECS: dict[str, dict[str, Any]] = {
 
 ALL_ROI_IDS = [label_id for spec in ROI_SPECS.values() for label_id in spec["ids"]]
 
+# Radiological display: image left = patient right, the convention clinicians read.
+# Canonical RAS+ puts x=0 (patient LEFT) in image column 0, so coronal/axial panels must be
+# mirrored before the "R"/"L" edge labels are drawn. Sagittal panels are not mirrored (their
+# horizontal axis is A/P). One table, used by every panel, so labels and pixels cannot disagree.
+VIEW_FLIP_H = {"coronal": True, "axial": True, "sagittal": False}
+
+
+def _orient_slice(slice_2d: np.ndarray, flip_h: bool = False) -> np.ndarray:
+    """Mirror a slice horizontally when the view is displayed radiologically."""
+    return np.fliplr(slice_2d) if flip_h else slice_2d
+
 
 def find_roi_slices(seg_data: np.ndarray) -> dict[str, int]:
     """Find the most informative slice index along each anatomical axis in canonical RAS coordinates.
@@ -118,8 +129,16 @@ def _draw_slice_with_overlay(
     h_labels: tuple[str, str],
     v_labels: tuple[str, str],
     active_rois: list[str] | None = None,
+    flip_h: bool = False,
 ) -> None:
-    """Render a single anatomical 2D slice with semi-transparent ROI masks and boundary contours."""
+    """Render a single anatomical 2D slice with semi-transparent ROI masks and boundary contours.
+
+    flip_h mirrors the image (and its masks) so that a "R"/"L" edge label is anatomically
+    correct in radiological convention. Without it, RAS column 0 is the patient's LEFT and
+    the overlay labels both hemispheres backwards.
+    """
+    t1_slice = _orient_slice(t1_slice, flip_h)
+    seg_slice = _orient_slice(seg_slice, flip_h)
     norm_t1 = _normalize_intensity(t1_slice)
     ax.imshow(norm_t1, cmap="gray", origin="lower", aspect="equal", interpolation="bilinear")
 
@@ -181,7 +200,7 @@ def render_overlay_grid(
     _draw_slice_with_overlay(
         axes[0, 0], t1_cor_h, seg_cor_h,
         title=f"Coronal: Medial Temporal Lobe (y={y_hippo})",
-        h_labels=("R", "L"), v_labels=("I", "S"),
+        h_labels=("R", "L"), v_labels=("I", "S"), flip_h=VIEW_FLIP_H["coronal"],
     )
 
     # Panel 2: Coronal at Lateral Ventricles
@@ -191,7 +210,7 @@ def render_overlay_grid(
     _draw_slice_with_overlay(
         axes[0, 1], t1_cor_v, seg_cor_v,
         title=f"Coronal: Lateral Ventricles (y={y_vent})",
-        h_labels=("R", "L"), v_labels=("I", "S"),
+        h_labels=("R", "L"), v_labels=("I", "S"), flip_h=VIEW_FLIP_H["coronal"],
     )
 
     # Panel 3: Axial at Lateral Ventricles
@@ -201,7 +220,7 @@ def render_overlay_grid(
     _draw_slice_with_overlay(
         axes[0, 2], t1_ax_v, seg_ax_v,
         title=f"Axial: Ventricular Expansion (z={z_vent})",
-        h_labels=("R", "L"), v_labels=("P", "A"),
+        h_labels=("R", "L"), v_labels=("P", "A"), flip_h=VIEW_FLIP_H["axial"],
     )
 
     # Panel 4: Axial at Hippocampus
@@ -211,7 +230,7 @@ def render_overlay_grid(
     _draw_slice_with_overlay(
         axes[1, 0], t1_ax_h, seg_ax_h,
         title=f"Axial: Temporal Lobe (z={z_hippo})",
-        h_labels=("R", "L"), v_labels=("P", "A"),
+        h_labels=("R", "L"), v_labels=("P", "A"), flip_h=VIEW_FLIP_H["axial"],
     )
 
     # Panel 5: Sagittal - Left Hippocampus
@@ -221,7 +240,7 @@ def render_overlay_grid(
     _draw_slice_with_overlay(
         axes[1, 1], t1_sag_l, seg_sag_l,
         title=f"Sagittal: Left Hemisphere (x={x_left})",
-        h_labels=("P", "A"), v_labels=("I", "S"),
+        h_labels=("P", "A"), v_labels=("I", "S"), flip_h=VIEW_FLIP_H["sagittal"],
     )
 
     # Panel 6: Sagittal - Right Hippocampus
@@ -231,7 +250,7 @@ def render_overlay_grid(
     _draw_slice_with_overlay(
         axes[1, 2], t1_sag_r, seg_sag_r,
         title=f"Sagittal: Right Hemisphere (x={x_right})",
-        h_labels=("P", "A"), v_labels=("I", "S"),
+        h_labels=("P", "A"), v_labels=("I", "S"), flip_h=VIEW_FLIP_H["sagittal"],
     )
 
     header_text = "AlzTrack — Automated Brain MRI ROI Segmentation Overlay"

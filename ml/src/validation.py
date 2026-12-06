@@ -27,6 +27,7 @@ SOFT = {
     "ventricles_mm3": (10_141, 114_938),
     "entorhinal_mm3": (1_522, 5_512),
 }
+AGE_HARD = (18, 110)   # implausible for an adult brain scan -> error; inside this, out-of-model-range is a warning
 REQUIRED = ["hippocampus_mm3", "ventricles_mm3", "entorhinal_mm3", "mmse", "age", "sex", "education_years"]
 VOLUME_SOURCES = {"fastsurfer", "manual"}
 MANUAL_ENTRY_HINT = "You can enter the volumes manually instead."
@@ -125,8 +126,16 @@ def validate_visit_inputs(v: Mapping[str, Any], age_min: float = 50, age_max: fl
         res.errors.append(f"mmse must be between 0 and 30, got {x['mmse']}")
     if x.get("education_years") is not None and not (0 <= x["education_years"] <= 30):
         res.errors.append(f"education_years must be between 0 and 30, got {x['education_years']}")
-    if x.get("age") is not None and not (age_min <= x["age"] <= age_max):
-        res.errors.append(f"age {x['age']:g} is outside the range the models were built on ({age_min:g}-{age_max:g})")
+    if x.get("age") is not None:
+        # The design says "flag and allow", not "reject": a 49-year-old is a real patient and the
+        # score is still the model's best estimate, but it must be visibly out of the trained range.
+        # Only an implausible age (bad parse, wrong unit) is an error.
+        if not (AGE_HARD[0] <= x["age"] <= AGE_HARD[1]):
+            res.errors.append(f"age {x['age']:g} is outside the plausible adult range "
+                              f"[{AGE_HARD[0]}, {AGE_HARD[1]}]")
+        elif not (age_min <= x["age"] <= age_max):
+            res.warnings.append(f"age {x['age']:g} is outside the range the models were built on "
+                                f"({age_min:g}-{age_max:g}); the score is shown with an out-of-range flag")
     src = v.get("volume_source")
     if src is not None and src not in VOLUME_SOURCES:
         res.errors.append(f"volume_source must be one of {sorted(VOLUME_SOURCES)}, got {src!r}")

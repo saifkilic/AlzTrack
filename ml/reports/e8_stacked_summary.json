@@ -1,0 +1,72 @@
+{
+  "experiment": "E8 stage-conditioned survival (stacked two-head model)",
+  "cohort": "ADNI dev subjects only; frozen test set not read",
+  "n_subjects": 1704,
+  "n_events": 625,
+  "stage_dist": {
+    "1": 0.5311032863849765,
+    "0": 0.3720657276995305,
+    "2": 0.09683098591549295
+  },
+  "cv_c_index_mean": {
+    "baseline (7 features)": 0.7377095943645886,
+    "stacked (+ P stage)": 0.7378824985219387
+  },
+  "cv_c_index_sd": {
+    "baseline (7 features)": 0.028354457865035203,
+    "stacked (+ P stage)": 0.0288581921651032
+  },
+  "cv_auc_mean": {
+    "baseline (7 features)": {
+      "auc_1y": 0.7421114845343079,
+      "auc_2y": 0.7947899934297662,
+      "auc_3y": 0.8069991045772266
+    },
+    "stacked (+ P stage)": {
+      "auc_1y": 0.7429039538631622,
+      "auc_2y": 0.7959974399009573,
+      "auc_3y": 0.8072548748737518
+    }
+  },
+  "pooled_c_index": {
+    "baseline": 0.7366487540814006,
+    "stacked": 0.7365070788208664
+  },
+  "paired_bootstrap_delta_c": {
+    "delta_c": -0.0001416752605342131,
+    "ci_low": -0.002633759121364032,
+    "ci_high": 0.002311074360372316,
+    "p_two_sided": 0.93,
+    "n_boot": 1000
+  },
+  "alphas": [
+    {
+      "fold": 0,
+      "alpha_baseline": 10.0,
+      "alpha_stacked": 10.0
+    },
+    {
+      "fold": 1,
+      "alpha_baseline": 1.0,
+      "alpha_stacked": 10.0
+    },
+    {
+      "fold": 2,
+      "alpha_baseline": 10.0,
+      "alpha_stacked": 10.0
+    },
+    {
+      "fold": 3,
+      "alpha_baseline": 10.0,
+      "alpha_stacked": 10.0
+    },
+    {
+      "fold": 4,
+      "alpha_baseline": 10.0,
+      "alpha_stacked": 10.0
+    }
+  ],
+  "stage_head": "XGBoost, fixed hyperparameters, custom weights 1/1.5/1.5",
+  "rule": "improves only if the paired 95% CI for delta C-index excludes 0 and delta > 0",
+  "runtime_seconds": 142.2
+}

@@ -9,7 +9,19 @@ def test_good_input_ok():
     assert v.validate_visit_inputs(GOOD).ok
 
 
-@pytest.mark.parametrize("key,val", [("age", 40), ("age", 110), ("mmse", 35), ("mmse", -1), ("education_years", 40),
+def test_age_outside_model_range_is_flagged_but_still_scored():
+    """Design says 'flag and allow': a 49-year-old is a real patient, not an error."""
+    for age in (40, 49, 105):
+        r = v.validate_visit_inputs({**GOOD, "age": age})
+        assert r.ok, age
+        assert any("outside the range the models were built on" in w for w in r.warnings), age
+
+
+def test_implausible_age_is_an_error():
+    assert not v.validate_visit_inputs({**GOOD, "age": 12}).ok
+
+
+@pytest.mark.parametrize("key,val", [("age", 12), ("age", 200), ("mmse", 35), ("mmse", -1), ("education_years", 40),
                                      ("hippocampus_mm3", 7.0), ("icv_mm3", 1500), ("sex", "other"), ("volume_source", "scan")])
 def test_bad_values_are_errors(key, val):
     assert not v.validate_visit_inputs({**GOOD, key: val}).ok

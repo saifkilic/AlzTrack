@@ -91,6 +91,9 @@ alztrack/
 │   │   ├── leakage_demo.py       # random vs group split, CDR ablation, shuffled labels
 │   │   ├── ablation_ladder.py    # MMSE → demographics → volumes → deltas, with bootstrap CIs
 │   │   ├── train_survival.py     # Prospective time-to-conversion (CoxPH / RSF / GB survival); ships survival_adni_v1
+│   │   ├── train_survival_stacked.py  # E8: stage-conditioned Cox (stacked two-head), nested CV + paired bootstrap
+│   │   ├── stage_imbalance.py    # SMOTE/Tomek vs class weights for the rare AD class (3-class stage model)
+│   │   ├── stage_metrics_ci.py   # subject-level bootstrap CIs for the shipped stage model's frozen test metrics
 │   │   ├── freeze_models.py      # Adds training_ranges to schemas, retrains the OASIS-2 baseline, smoke-loads artifacts
 │   │   ├── train_baseline.py     # empty stub: OASIS-2 baseline is trained in notebook 08 / freeze_models.py
 │   │   ├── train_fusion.py       # empty stub: fusion v2 is trained and evaluated in notebook 09
@@ -106,13 +109,17 @@ alztrack/
 │   │   ├── cross_sectional_adni_v2.joblib  # previous stage model (kept for comparison) + _schema.json
 │   │   └── cross_sectional_v1.joblib / fusion_adni_v1.joblib  # first versions, kept for the write-up
 │   ├── reports/                  # Metrics tables, SHAP plots, calibration curves, agreement plots, figures
-│   ├── tests/                    # 43 passing tests
+│   ├── tests/                    # 87 passing tests
 │   │   ├── conftest.py           # puts ml/src on sys.path for all tests
 │   │   ├── test_splitting.py     # group-aware splits + a test that proves the leak detector fires
 │   │   ├── test_validation.py    # clinical ranges, scale-bug errors, flat-image and scan-format rules
 │   │   ├── test_progression.py   # reference shape/monotonicity, interval guard, speed labels
-│   │   └── test_overlay.py       # slice selection, empty segmentation, PNG generation, NIfTI end-to-end
-│   │                             # NOT yet written: test_labeling.py, test_features.py, test_extraction_schema.py
+│   │   ├── test_labeling.py      # stage labels + baseline-aware pair construction (ADNI2 regression)
+│   │   ├── test_extraction_schema.py # extraction→model keys/units, one-sided hemisphere guard
+│   │   ├── test_stage_metrics_ci.py  # point metrics, subject-level bootstrap, stage-loss handling
+│   │   ├── test_train_survival.py    # old split roles + stratified unseen draw, horizon estimability
+│   │   └── test_overlay.py       # slice selection, radiological L/R, PNG generation, NIfTI end-to-end
+│   │                             # NOT yet written: test_features.py
 │   ├── pytest.ini
 │   ├── requirements.txt
 │   └── README.md                 # How to run the ml pipeline end to end
@@ -142,7 +149,7 @@ alztrack/
 │   │       └── tasks.py            # claim (FOR UPDATE SKIP LOCKED), extraction + analysis task bodies
 │   ├── alembic/                    # alembic.ini + env.py + versions/0001_initial.py
 │   ├── scripts/                    # check_oasis_scans.py, try_scoring.py (manual end-to-end checks)
-│   ├── tests/                      # 57 passing tests (test_scoring.py, test_api.py)
+│   ├── tests/                      # 70 passing tests (test_scoring.py, test_api.py, test_explain.py)
 │   ├── requirements.txt
 │   └── Dockerfile                  # NOT yet written (Phase 7)
 │                                   # NOT yet written: services/pdf_report.py, routers/reports.py
@@ -182,7 +189,7 @@ This is the seam most likely to break silently, so it is written down explicitly
 - Those exact files are what `backend/app/services/scoring.py` loads (`ScoringService.from_dir`). The OASIS-2 baseline and the fusion model are research artifacts and are not loaded by the app.
 - The feature vector built at inference time in `backend/app/services/scoring.py` **must** use the exact same column order and preprocessing as `ml/src/features.py` produced during training. Do not reimplement feature engineering twice — import or port the same function, do not hand-write a second version in the backend.
 - If a model is retrained and its feature schema changes, the version suffix must change (`_v2`), and `scoring.py` must validate the incoming feature vector's shape/columns against what the loaded model expects, failing loudly on mismatch rather than silently proceeding.
-- **Extraction output is part of that contract.** `extraction.py` must emit volumes in the same names, units, and definitions as the model's training columns (ADNIMERGE schema). Only features the extraction step can actually produce at inference may be in the model's feature set (see pipeline doc Section 11, feature-availability audit). `scoring.py` enforces this at load time and on every score; the planned `test_extraction_schema.py` is still missing.
+- **Extraction output is part of that contract.** `extraction.py` must emit volumes in the same names, units, and definitions as the model's training columns (ADNIMERGE schema). Only features the extraction step can actually produce at inference may be in the model's feature set (see pipeline doc Section 11, feature-availability audit). `scoring.py` enforces this at load time and on every score, and `test_extraction_schema.py` locks the contract (keys, mm³ units, both labels of each structure).
 - **Volume provenance is stored.** Each visit's `VisitFeatures` records `volume_source` (`fastsurfer` or `manual`), shown in the UI and the PDF report, so a reviewer always knows whether numbers were extracted or typed in.
 - **One scoring path, with history-dependent extras** (the binary fusion model was evaluated and then replaced by a survival model — pipeline doc 8.2b):
   1. Every visit with volumes (extracted or manual) → cross-sectional **stage** (Normal / MCI / Alzheimer's-consistent, probabilities, borderline flag when the top two are within 0.15, decision rule saved with the artifact).
@@ -260,9 +267,9 @@ This should bring up `db`, `api`, and `worker`. The frontend is run separately i
 
 ## 8. Testing expectations
 
-- **`ml/tests/` (43 passing) is the current suite**: `test_splitting.py` (group-aware splits, plus a test that deliberately constructs a leaky split and asserts the detector raises on it — keep that test), `test_validation.py` (clinical ranges, scale-bug errors, flat-image and scan-format rules), `test_progression.py` (reference shape, interval guard, speed labels) and `test_overlay.py` (slice selection, empty segmentation, PNG generation, NIfTI end-to-end, missing inputs).
-- **Still missing from `ml/tests/`**: `test_labeling.py`, `test_features.py` and `test_extraction_schema.py` (the columns/units contract between `extraction.py` and `scoring.py`). They remain the highest-value gaps, especially the extraction schema test.
+- **`ml/tests/` (87 passing) is the current suite**: `test_splitting.py` (group-aware splits, plus a test that deliberately constructs a leaky split and asserts the detector raises on it — keep that test), `test_validation.py` (clinical ranges, age flag-and-allow, scale-bug errors, flat-image and scan-format rules), `test_labeling.py` (stage labels and baseline-aware pair construction, including the ADNI2 regression), `test_progression.py` (reference shape, interval guard, speed labels), `test_extraction_schema.py` (extraction→model keys/units and the one-sided-hemisphere guard), `test_overlay.py` (slice selection, radiological L/R orientation, PNG generation, NIfTI end-to-end, missing inputs), `test_survival_stacked.py` (stage labels, out-of-fold stacking, Cox alpha selection, paired bootstrap), `test_stage_imbalance.py` (schema path follows `data_dir`, per-class metrics, subject-level paired delta), `test_stage_metrics_ci.py` (point metrics, subject-level bootstrap determinism, dropped resamples) and `test_train_survival.py` (old split roles preserved, unseen subjects drawn per event stratum, non-estimable horizon named and NaN, CV summary skips non-numeric columns).
+- **Still missing from `ml/tests/`**: `test_features.py`.
 - `ml/tests/conftest.py` puts `ml/src` on `sys.path` so test files can `from splitting import ...` without per-file path hacking. `pytest.ini` sets `pythonpath = src` and `testpaths = tests`. Run tests with the venv active: `cd ml && pytest tests/ -v`.
-- **`backend/tests/` (57 passing)**: `test_scoring.py` (schema mismatch, volume scales, ICV rule, stage/risk output, progression, validation errors, artifact unwrapping) and `test_api.py` (auth, patient CRUD, manual visit → queued job, flat-image rejection with the manual-entry offer, scan upload queuing extraction, worker success → `ready` with a prediction, extraction failure → `failed` with the offer, upload size cap, DICOM/zip conversion, lone `.hdr`/`.img` rejection, work-dir cleanup, review only after `ready`, and the ROI overlay endpoint: 404 without one, PNG with one, worker recording the path).
+- **`backend/tests/` (70 passing)**: `test_scoring.py` (schema mismatch, volume scales, ICV rule, stage/risk output, progression, validation errors and age flag-and-allow, artifact unwrapping), `test_explain.py` (additive stage/risk attribution) and `test_api.py` (auth, patient CRUD, manual visit → queued job, flat-image rejection with the manual-entry offer, scan upload queuing extraction, worker success → `ready` with a prediction, extraction failure → `failed` with the offer, upload size cap, DICOM/zip conversion, lone `.hdr`/`.img` rejection, work-dir cleanup, review only after `ready`, and the ROI overlay endpoint: 404 without one, PNG with one, worker recording the path).
 - The API tests run against a throwaway SQLite database with the `get_session` dependency overridden; `alembic upgrade head` is verified separately against SQLite. Postgres-specific behaviour (`FOR UPDATE SKIP LOCKED`) is exercised only in the worker code path, so run one real Postgres smoke test before deploying.
 - Do not aim for high coverage everywhere; aim for tests on the parts that are easy to silently break (leakage, schema drift, extraction/model mismatch, wrong routing) and expensive to discover late.

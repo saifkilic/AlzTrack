@@ -164,7 +164,10 @@ def volumes_from_seg(seg_path):
         have = [i for i in ids if i in present]
         if len(have) < len(ids):
             missing.append(f"{name} (labels absent: {[i for i in ids if i not in present]})")
-        out[name] = float(sum((data == i).sum() for i in have) * vox) if have else None
+        # Both hemispheres are required: a one-sided count is HALF the structure, so returning
+        # it as the total would halve the hippocampus and silently shift the model input.
+        # None makes the caller fail loudly with the reason instead.
+        out[name] = float(sum((data == i).sum() for i in have) * vox) if len(have) == len(ids) else None
     out["_missing"] = missing
     return out
 
@@ -198,7 +201,9 @@ def scan_summary(subject_dir):
     seg, stats = find_segmentation(subject_dir), find_stats(subject_dir)
     if seg is None:
         raise FileNotFoundError(f"no segmentation in {subject_dir}/mri (looked for {SEG_NAMES})")
-    row = {k: v for k, v in volumes_from_seg(seg).items() if not k.startswith("_")}
+    volumes = volumes_from_seg(seg)
+    row = {k: v for k, v in volumes.items() if not k.startswith("_")}
+    row["_missing"] = volumes["_missing"]      # reason a structure is None, for the caller's error
     meas = stats_measures(stats)
     for k in PROXY_KEYS:
         row[k] = meas.get(k)

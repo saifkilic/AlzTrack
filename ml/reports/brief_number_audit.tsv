@@ -1,3 +1,3 @@
-value	unit	context
-51.9		sensitivity 59.8%, specificity 85.7% at 0.2664. The earlier table recorded 81.9% AUC and 51.9/59.8/85.5, because it was produced from the notebook's in-m
-85.5		ty 59.8%, specificity 85.7% at 0.2664. The earlier table recorded 81.9% AUC and 51.9/59.8/85.5, because it was produced from the notebook's in-memory mode
+value	unit	section	context
+51.9		10 · Likely questions, with answers you can defend	sensitivity 59.8%, specificity 85.7% at 0.2664. The earlier table recorded 81.9% AUC and 51.9/59.8/85.5, because it was produced from the notebook's in-m
+85.5		10 · Likely questions, with answers you can defend	ty 59.8%, specificity 85.7% at 0.2664. The earlier table recorded 81.9% AUC and 51.9/59.8/85.5, because it was produced from the notebook's in-memory mode
